@@ -250,4 +250,4 @@ run_cmd do
 #print axioms MWZ.Central.main
 #print axioms MWZ.CommonOrder.results
 
-#print axioms MWZ.SyncedPast.complete
+#print axioms MWZ.ScalarExchange.clock_signals

@@ -1,5 +1,6 @@
 Wrote the typed dependency rows of 11882 project declarations.
-MWZ.SyncedPast.complete : ∀ (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave),
+MWZ.ScalarExchange.clock_signals : ∀ (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
+  (pot : Clock.Wave),
   @Eq Complex
       (g
         (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
@@ -14,7 +15,7 @@ MWZ.SyncedPast.complete : ∀ (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g :
                 MWZ.SyncedPast.Combined D (MWZ.Central.scale p n) g pot)
             (@LT.lt Real Real.instLT p.m p.l →
               ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : Nat), MWZ.Central.Leading D p K j))
-'MWZ.SyncedPast.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ScalarExchange.clock_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
 structure MWZ.SyncedPast.Combined (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
   (pot : Clock.Wave) : Prop
 number of parameters: 4

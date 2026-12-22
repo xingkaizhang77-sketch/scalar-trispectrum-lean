@@ -1,6 +1,6 @@
 module
 public import MWZ.StripRestore
-/-! Joint readout of the local signal from the complete samples. Includes the previously checked nonlocal part at each reference phase. -/
+/-! Joint readout of the local signal from the complete samples. Includes the nonlocal part at each reference phase. -/
 open Complex Set Filter Asymptotics MeasureTheory Clock Clock.Bulk Clock.InIn
 open scoped Topology
 @[expose] public noncomputable section

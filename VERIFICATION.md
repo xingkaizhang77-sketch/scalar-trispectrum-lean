@@ -1,82 +1,90 @@
-# From a paper equation to its Lean proof
+# Verification guide
 
-[Project overview](README.md) · [Physical inputs and scope](ASSUMPTIONS.md) · [中文导读](README.zh.md)
+[Project overview](README.md) · [Physical setup and scope of the proof](PHYSICAL_SETUP.md)
 
-## Start with one signal
+## 1. Verified results
 
-For the collapsed trispectrum, follow the local and nonlocal terms through these four steps.
+The main theorem, [`MWZ.ScalarExchange.clock_signals`](Lean/MWZ/SyncedPastBridge.lean#L77-L83), verifies the leading clock signals from soft heavy-scalar exchange in the three limits discussed in Section 6 of the paper.
 
-1. In [main.tex](main.tex), find `eq:b-collapsed-local` and `eq:b-collapsed-nonlocal`. The [finite-parameter targets](Lean/Clock/ManuscriptFinite.lean) encode their sum as `Clock.TeX.collapsedFinite`.
-2. [`Clock.Paper.FiniteMatch.collapsed_eq`](Lean/Clock/FiniteMatch.lean) is an algebraic identification. The theorem `collapsed` in the same file also evaluates the regulated integral. The ordered versions retain the subtraction index.
-3. [`SyncedPast.Predictions.a`](Lean/MWZ/SyncedPastMain.lean) treats the actual momentum path. It proves that the difference between the physical reading and the printed prediction tends to zero. [`Combined.a`](Lean/MWZ/SyncedPastBridge.lean) compares the same reading with `Central.A` for every allowed subtraction index.
-4. [`Central.asymptotic`](Lean/MWZ/CentralLarge.lean) takes the subsequent large-parameter limit. [`Clock.Paper.match_collapsed`](Lean/Clock/WaveMatch.lean) identifies the resulting leading expression with (3.32). This step requires $\lambda>\mu$.
+### 1.1 Finite parameters
 
-## Map of the three results
+At fixed $\lambda$ and $\mu$, [`MWZ.SyncedPast.predictions`](Lean/MWZ/SyncedPastMain.lean#L73-L110) proves agreement with the formulas in Appendices A–C to leading order in the soft momentum.
 
-The column headed “finite theorem” uses the namespace [`Clock.Paper.FiniteMatch`](Lean/Clock/FiniteMatch.lean). The final column names the corresponding field of [`MWZ.SyncedPast.Combined`](Lean/MWZ/SyncedPastBridge.lean).
+| Physical result | Paper equations | Lean reference |
+|---|---|---|
+| Collapsed trispectrum | [(A.23)](main.tex#L177-L189) + [(A.24)](main.tex#L191-L198) | [`MWZ.SyncedPast.Predictions.a`](Lean/MWZ/SyncedPastMain.lean#L56-L60) |
+| External single-soft trispectrum | [(B.18)](main.tex#L255-L260) with coefficients from [(B.19)](main.tex#L262-L272) | [`MWZ.SyncedPast.Predictions.b`](Lean/MWZ/SyncedPastMain.lean#L61-L65) |
+| Squeezed bispectrum | [(C.7)](main.tex#L285-L291) with coefficients from [(C.6)](main.tex#L276-L283) | [`MWZ.SyncedPast.Predictions.c`](Lean/MWZ/SyncedPastMain.lean#L66-L71) |
 
-| Signal | Paper | Finite theorem | Leading theorem | Common initial cutoff |
-|---|---|---|---|---|
-| A · collapsed four-point | (A.23)–(A.24), (3.32) | `collapsed` | [`Clock.AppendixA.leading`](Lean/Clock/AppendixA.lean) | `a` |
-| B · external single-soft four-point | (B.18)–(B.19), (3.46) | `single` | [`Clock.Paper.AppendixB.leading`](Lean/Clock/ExternalLimit.lean) | `b` |
-| C · squeezed three-point | (C.6)–(C.7), (C.8) | `squeezed` | [`Clock.Paper.AppendixC.leading`](Lean/Clock/AppendixC.lean) | `c` |
+Let $E$ denote the difference between the calculated signal and the corresponding expression in the table.
 
-In all three comparisons the difference tends to zero as $q\to0^+$. Pay attention to the factors used to remove the leading soft power. With $S=x+y+z$ from `Central.Data`, the expressions subtracted in `Combined.a/b/c` are
+- **Collapsed trispectrum.** The comparison includes the sum of the local and nonlocal signals. Lean proves that $E\to0$ as the exchanged momentum goes to zero.
+- **External single-soft trispectrum.** The leading oscillations scale as $k_4^{-3/2}$. Lean proves that $k_4^{3/2}E\to0$ as $k_4\to0$.
+- **Squeezed bispectrum.** The leading oscillations scale as $k_3^{-3/2}$. Lean proves that $k_3^{3/2}E\to0$ as $k_3\to0$.
 
-| Field | Quantity subtracted from the corresponding reading |
-|---|---|
-| `a` | `Central.A (General.setS D q) p j` |
-| `b` | $q^{3/2}$ times the real part of `Central.B (General.setR D (S*q)) p K` |
-| `c` | $q^{3/2}$ times `Central.C D p q` |
+### 1.2 Large-parameter limit
 
-The B path uses $q=k_4/S$. The C comparison in `Predictions.c` keeps the actual hard magnitudes in the paper formula, whereas `Combined.c` uses their common limit. The proof controls the resulting difference. The three comparisons do not require the oscillating terms themselves to have limits. The [large-parameter error statement](Lean/MWZ/CentralLarge.lean) refers to the subsequent limit at fixed momenta.
+Lean then verifies the leading terms of these finite-parameter expressions as $\lambda,\mu\to\infty$. The reference momenta and the ratio $0<\mu/\lambda<1$ remain fixed.
 
-## What the combined theorem supplies
+| Physical result | Paper equation | Lean reference |
+|---|---|---|
+| Leading local signal in the collapsed trispectrum | [(3.32)](main.tex#L42-L61) | [`Clock.AppendixA.leading`](Lean/Clock/AppendixA.lean#L326-L360) |
+| External single-soft trispectrum | [(3.46)](main.tex#L108-L124) | [`Clock.Paper.AppendixB.leading`](Lean/Clock/ExternalLimit.lean#L88-L96) |
+| Squeezed bispectrum | [(C.8)](main.tex#L293-L304) | [`Clock.Paper.AppendixC.leading`](Lean/Clock/AppendixC.lean#L329-L342) |
 
-[`MWZ.SyncedPast.complete`](Lean/MWZ/SyncedPastBridge.lean) proves three conclusions. The first gives `Combined` at the input parameters. The second supplies it for every positive rescaling. The third gives `Central.Leading` when $\mu<\lambda$, for each admissible hard triangle and every subtraction index. See the [definition of the scaling and error](ASSUMPTIONS.md).
+[`MWZ.Central.asymptotic`](Lean/MWZ/CentralLarge.lean#L37-L60) establishes the [absolute error bounds](Lean/MWZ/CentralLarge.lean#L32-L35) for all three expressions.
 
-- [`Combined.finiteWindows`](Lean/MWZ/SyncedPastCurve.lean) identifies the ordered integrals on a finite contour, including the change of variables.
-- [`Combined.synced`](Lean/MWZ/SyncedPastMain.lean) includes the existence and comparison results for a common initial cutoff. Its `old` field retains the [common observation time calculation](Lean/MWZ/CommonReadouts.lean).
-- [`Combined.routes`](Lean/MWZ/SyncedPastBridge.lean) supplies `Signals` and `Matches` for each of the five [routes](Lean/MWZ/CommonOrderReadings.lean). Here `=ᶠ[pos0]` means equality for all sufficiently small positive $q$ on the given path. This statement compares the prescribed readings. The three waveform comparisons above are asymptotic.
+See [Physical Setup and Scope of the Proof](PHYSICAL_SETUP.md) for the physical inputs, boundary prescriptions and order of limits.
 
-[ConsumeSynced.lean](Lean/ConsumeSynced.lean) uses only `import MWZ`. Start with `IntegrationTest.syncedA` for a route comparison and `IntegrationTest.sameScale` for the common rescaling. [GeneralRegression.lean](Lean/MWZ/GeneralRegression.lean) also exercises a path with a second soft diagonal and a threshold example.
+## 2. Reproducing the verification
 
-## Reproduce and inspect
-
-Run `sh verify-central.command` at the repository root. This invokes [verify.py](verify.py) with the full set of checks. The driver stages the sources in a temporary project. For a separate, direct build in your checkout, use the following commands from the root. A separate checkout build may fetch dependencies again.
+After installing the [required software](README.md#requirements), run the following command from the repository root.
 
 ```sh
-cd Lean
-lake exe cache get
-lake build MWZ.GeneralRegression MWZ.CommonOrderReadings MWZ.SyncedPastBridge MWZ
-printf '%s\n' 'import MWZ' '#check MWZ.SyncedPast.complete' '#print axioms MWZ.SyncedPast.complete' | lake env lean --stdin
+sh verify-central.command
 ```
 
-Three additional audit files can be run manually after this build, still inside `Lean/`. They are outside the default driver.
+The script builds the Lean proofs, checks their dependencies, compares the formalized expressions with the LaTeX equations and runs 138 negative tests.
 
-```sh
-lake env lean -DwarningAsError=true ../AssumptionAudit.lean
-lake env lean -DwarningAsError=true RotatedAudit.lean
-lake env lean -DwarningAsError=true ../ProofDependencies.lean
+Each negative test deliberately modifies a copy of the Lean code and checks that Lean rejects the modification. The corresponding `REJECTED` messages are therefore expected.
+
+A successful run exits with status zero and prints the following final message.
+
+```text
+All scalar-exchange clock signal checks passed.
 ```
 
-### Formula comparison
+[View the full verification log](evidence/synced-verification.log).
 
-`python3 -B Lean/sync.py` reads the bundled [LaTeX excerpt](main.tex). [sync.py](Lean/sync.py) and [finite_tex.py](Lean/finite_tex.py) compare the expressions they recognize with [Manuscript](Lean/Clock/Manuscript.lean), [ManuscriptFinite](Lean/Clock/ManuscriptFinite.lean) and [ManuscriptWave](Lean/Clock/ManuscriptWave.lean). The check includes the phases of the leading expressions and selected individual factors. It covers the supported displays and conventions in the excerpt. The parser and the correspondence between the excerpt and the published paper require human review outside the Lean kernel.
+## 3. Verification details
 
-### Dependency audits
+### Comparison with the paper’s equations
 
-[CentralAudit](Lean/CentralAudit.lean) checks the selection and input dependencies, including exclusions of `Clock.TeX`. [BoundaryAudit](Lean/BoundaryAudit.lean) and [SyncedPastAudit](Lean/SyncedPastAudit.lean) follow proof bodies from the boundary and common-cutoff theorems. The latter requires 102 named dependencies. It checks the final theorem against the allowed axioms `propext`, `Classical.choice` and `Quot.sound`.
+A [Python script](Lean/sync.py) reads selected equations from the manuscript excerpt in [`main.tex`](main.tex) and translates them into Lean definitions. It checks that the generated definitions match those used in the proofs, including the amplitudes and phases of all three signals.
 
-Set `SCP_AUDIT_DIR` to a fresh directory to save the three input reports and dependency tables. See [instructions and file names](evidence/README.md). These tables also follow types and constructors, so their counts can exceed the proof-body counts.
+Python checks the transcription of the equations, while Lean verifies the mathematical proofs.
+
+### Proof dependencies and axioms
+
+Two checks help guard against circular reasoning.
+
+- **Physical inputs and diagram selection.** The first check ensures that the formulas we aim to prove are not used to define the [physical inputs](Lean/CentralAudit.lean#L161-L182) or to [select the contributing Feynman diagrams](Lean/CentralAudit.lean#L137-L152).
+- **Proof of the main theorem.** The [second check](Lean/SyncedPastAudit.lean) traces the proof of the main theorem to confirm that it uses the specified intermediate results, including those for the time integrals and the soft limits.
+
+Lean reports that the main theorem depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+### Boundary prescriptions and order of limits
+
+Lean compares the boundary prescriptions in [Section 3 of *Physical Setup and Scope of the Proof*](PHYSICAL_SETUP.md#3-boundary-prescriptions-and-order-of-limits) with [alternative treatments](Lean/MWZ/CommonOrderReadings.lean#L16-L31) of the early- and late-time boundaries. It proves that all of these treatments yield [the same leading clock signal](Lean/MWZ/SyncedPastBridge.lean#L39-L54) in each of the [three soft limits](PHYSICAL_SETUP.md#2-momentum-configurations-and-soft-limits).
 
 ### Negative tests
 
-| Script | Deliberate changes | What is tested |
-|---|---:|---|
-| [check-orders.py](check-orders.py) | 20 | Limit orders and endpoint prescriptions, with positive controls |
-| [check_boundaries.py](Lean/check_boundaries.py) | 28 | Boundary operations and contour comparisons |
-| [check_central.py](Lean/check_central.py) | 70 | Graph selection, signs, normalization, momenta and physical signal formulas |
-| [check_synced.py](Lean/check_synced.py) | 20 | The common past cutoff and its comparison with the other readings |
+The negative tests check whether Lean detects deliberate changes to the calculation. For example, [one test](check-orders.py#L48-L49) reverses the sign of the collapsed signal in the statement to be proved. The original proof no longer establishes the modified statement, so Lean rejects it.
 
-A successful full run rejects all 138 changes and exits with status zero. A failed build or a missing dependency is a verification error. The [supplied log](evidence/synced-verification.log) records the collaborator's run. Each test probes a specific change to a statement or proof.
+| Scope of the tests | Number of tests |
+|---|---:|
+| [Order of limits and time cutoffs](check-orders.py) | 20 |
+| [Boundary terms and contour prescriptions](Lean/check_boundaries.py) | 28 |
+| [Diagram selection, signs, normalization and momenta](Lean/check_central.py) | 70 |
+| [Shared time cutoffs, contour angles and signs](Lean/check_synced.py) | 20 |
+| **Total** | **138** |

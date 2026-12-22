@@ -2,7 +2,7 @@ module
 public import MWZ.RateAll
 public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
-/-! The new comparison integral is built directly from common-maximum weights, without using any hypothetical waveform or coefficient. The contour and the two full Hankel modes occur on the other side. -/
+/-! The comparison integral is built directly from common-maximum weights, without using any hypothetical waveform or coefficient. The contour and the two full Hankel modes occur on the other side. -/
 open Complex hiding eta
 open Filter Set MeasureTheory Clock Clock.Bulk Clock.InIn
 open scoped Topology ComplexConjugate

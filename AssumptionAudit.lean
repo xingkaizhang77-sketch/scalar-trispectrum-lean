@@ -1,7 +1,7 @@
 import Clock.Waveforms
 import Clock.Dips
-/-! Historical equivalence of two moment formulations. Section 6 now derives the response independently.
-Run from scalar_chemical_potential/Lean with lake env lean ../AssumptionAudit.lean. -/
+/-! Equivalence of two moment formulations. Section 6 derives the response independently.
+Run from Lean/ with lake env lean ../AssumptionAudit.lean. -/
 open Complex Filter
 open scoped Topology
 noncomputable section
@@ -10,7 +10,7 @@ open Bulk
 
 variable {l m p q r : ℝ} (L : Family l m p q r) (W : Wave)
 
-/-- The earlier three-estimate condition. -/
+/-- The three-estimate condition. -/
 def priorSaddle (l m r t u : ℝ) (H : Wave) : Prop :=
   ∃ (W : Wave) (R : Bulk.Family l m t u r) (T : Bulk.Family l m u r t)
       (U : Bulk.Family l m r t u),

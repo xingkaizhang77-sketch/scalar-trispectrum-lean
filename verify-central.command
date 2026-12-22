@@ -5,12 +5,7 @@ cd "$(dirname "$0")"
 if [ -n "${SCP_LEAN_BIN:-}" ]; then
     PATH="$SCP_LEAN_BIN:$PATH"
 elif ! command -v lake >/dev/null 2>&1; then
-    for bindir in "$HOME/.elan/bin" "$HOME/Library/Caches/ScalarChemicalPotential/appendix-first-4.36.0/toolchain/bin"; do
-        if [ -x "$bindir/lake" ]; then
-            PATH="$bindir:$PATH"
-            break
-        fi
-    done
+    PATH="$HOME/.elan/bin:$PATH"
 fi
 export PATH
 if ! command -v lake >/dev/null 2>&1; then

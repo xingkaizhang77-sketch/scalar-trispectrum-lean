@@ -74,7 +74,7 @@ theorem both_channels (h : EOM M g pot f v₀) (w : Cutoffs) (X : Late.Legs) :
     channel h w X _ _ hs ht (single_part w M (f 0) _)⟩
 
 /-- End-to-end certificate for the prescribed rotated four-light-leg
-tree sector. Both lines in the finite-window part use the old §6.2
+tree sector. Both lines in the finite-window part use the §6.2
 lists themselves. No limit of an incomplete list is required. -/
 theorem certificate (M : Model) (g : Action.Grad) (pot : Wave) (hg : g 0 = -1) :
     (Complete blocksA labelsA ∧ Complete blocksB labelsB ∧ Complete fullC labelsC ∧

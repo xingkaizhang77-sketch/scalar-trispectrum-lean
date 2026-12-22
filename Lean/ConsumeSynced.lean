@@ -36,19 +36,19 @@ theorem sameC (r r' : CommonOrder.Route) (R : ℝ) (i j s : ℝ → Vec)
 theorem syncedA (r : CommonOrder.Route) (X : ℝ → Mom) (x : General.Path D.k D.t X) :
     (fun q => SyncedPast.read (SyncedPast.collapsed p (X q) q)) =ᶠ[pos0]
       CommonOrder.collapsed r p X :=
-  ((SyncedPast.complete D p g pot hg ha hl).1.routes r).2.a X x
+  ((ScalarExchange.clock_signals D p g pot hg ha hl).1.routes r).2.a X x
 
 theorem syncedB (r : CommonOrder.Route) (X : ℝ → Mom) (s : ℝ → Vec)
     (x : GeneralB.Path D X s) :
     SyncedPast.signalB D p (GeneralB.frame X s) =ᶠ[pos0] CommonOrder.single r D p (GeneralB.frame X s) := by
-  filter_upwards [((SyncedPast.complete D p g pot hg ha hl).1.routes r).2.b X s x] with q h
+  filter_upwards [((ScalarExchange.clock_signals D p g pot hg ha hl).1.routes r).2.b X s x] with q h
   unfold SyncedPast.signalB CommonOrder.single
   rw [h]
 
 theorem syncedC (r : CommonOrder.Route) (R : ℝ) (i j s : ℝ → Vec)
     (hr : 0 < R) (x : Moving R i j s) :
     SyncedPast.signalC p i j s =ᶠ[pos0] CommonOrder.squeezed r p i j s := by
-  filter_upwards [((SyncedPast.complete D p g pot hg ha hl).1.routes r).2.c R i j s hr x] with q h
+  filter_upwards [((ScalarExchange.clock_signals D p g pot hg ha hl).1.routes r).2.c R i j s hr x] with q h
   unfold SyncedPast.signalC CommonOrder.squeezed
   rw [h]
 

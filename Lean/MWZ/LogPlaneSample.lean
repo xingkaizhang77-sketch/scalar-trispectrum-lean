@@ -2,7 +2,7 @@ module
 public import MWZ.LogPlaneGraph
 public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
-/-! Canonical real contour equals the previous full finite-window sample, including every SK phase and both switches. -/
+/-! Canonical real contour equals the full finite-window sample, including every SK phase and both switches. -/
 open Complex Filter Set MeasureTheory Clock Clock.Bulk Clock.InIn
 open scoped Topology ComplexConjugate
 @[expose] public noncomputable section

@@ -2,7 +2,7 @@ module
 public import MWZ.SyncedPastMain
 public import MWZ.SyncedPastCurve
 public import MWZ.CommonOrderReadings
-/-! Comparison with the existing readings 01–04 and BD. The new common
+/-! Comparison with the readings 01–04 and BD. The common
 lower endpoint belongs to the tilted integrals. This theorem does not
 introduce any alternative joint average of real initial times. -/
 open Complex hiding eta
@@ -67,7 +67,14 @@ theorem combine (v : Predictions D p g pot) : Combined D p g pot := by
     unfold signalC CommonOrder.squeezed
     rw [l]
 
-theorem complete (D : Central.Data) (p : Model) (g : Action.Grad) (pot : Wave)
+end MWZ.SyncedPast
+
+namespace MWZ.ScalarExchange
+open MWZ.Window MWZ.SyncedPast
+
+/-- The leading clock signals from scalar exchange in the three soft limits of Section 6,
+at finite parameters and under the common large-parameter scaling. -/
+theorem clock_signals (D : Central.Data) (p : Model) (g : Action.Grad) (pot : Wave)
     (hg : g 0 = -1) (ha : p.α≠0) (hl : 0<p.l) :
     Combined D p g pot ∧
     (∀ n : ℝ, 0<n → Combined D (Central.scale p n) g pot) ∧
@@ -75,4 +82,4 @@ theorem complete (D : Central.Data) (p : Model) (g : Action.Grad) (pot : Wave)
   obtain ⟨v,w,x⟩ := results D p g pot hg ha hl
   exact ⟨combine v,fun n h => combine (w n h),x⟩
 
-end MWZ.SyncedPast
+end MWZ.ScalarExchange

@@ -22,7 +22,7 @@ private def kind : ConstantInfo → String
 set_option maxHeartbeats 30000000 in
 run_cmd do
   let env ← getEnv
-  let mut queue := [`MWZ.SyncedPast.complete]
+  let mut queue := [`MWZ.ScalarExchange.clock_signals]
   let mut seen : NameSet := {}
   let mut buf := "name\tkind\ttype_dependencies\tbody_dependencies\tconstructors\n"
   let fmt (ns : List Name) := String.intercalate " " ((ns.map toString).mergeSort)
@@ -42,8 +42,8 @@ run_cmd do
   logInfo m!"Wrote the typed dependency rows of {seen.toList.length} project declarations."
 
 set_option pp.explicit true in
-#check @MWZ.SyncedPast.complete
-#print axioms MWZ.SyncedPast.complete
+#check @MWZ.ScalarExchange.clock_signals
+#print axioms MWZ.ScalarExchange.clock_signals
 #print MWZ.SyncedPast.Combined
 #print MWZ.SyncedPast.Matches
 #print MWZ.SyncedPast.Predictions

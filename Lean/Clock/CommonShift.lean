@@ -2,7 +2,7 @@ module
 public import Clock.CommonLate
 import all Clock.PairShift
 
-/-! Direct check of the old shift identity with a moving future endpoint.
+/-! Direct check of the shift identity with a moving future endpoint.
 This route takes C to the past with the B past endpoint held fixed.
 The common-endpoint graph calculation does not need this order. -/
 open Complex Set Filter MeasureTheory

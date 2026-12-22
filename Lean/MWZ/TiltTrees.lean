@@ -2,7 +2,7 @@ module
 public import MWZ.TiltGlobal
 public import MWZ.TiltOrder
 /-! Global bound uniform over the 98 momentum/charge/derivative assignments.
-The regulator now acts at *every* vertex, including both mixing vertices. -/
+The regulator acts at *every* vertex, including both mixing vertices. -/
 open Complex Set Filter MeasureTheory Clock Clock.Bulk Clock.BD.Schlafli
 open scoped Topology
 @[expose] public noncomputable section

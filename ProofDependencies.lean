@@ -1315,7 +1315,7 @@ run_cmd do
       logInfo m!"Both waveform proofs use {n}"
 
 
-/- Both old endpoints must remain available independently. The shared
+/- Both endpoints must remain available independently. The shared
 model theorem has to use both, including the time-ordered hard line. -/
 run_cmd do
   let env ← getEnv

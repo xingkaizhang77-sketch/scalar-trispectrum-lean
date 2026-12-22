@@ -2,7 +2,7 @@ module
 public import MWZ.SampleMask
 /-! Keep the same error constant independently of the extra damping on
 either side of a rerouted graph. At zero extra damping the entire channel
-is the previously tested full Hankel channel. -/
+is the full Hankel channel. -/
 open Complex Set Filter MeasureTheory Clock Clock.Bulk Clock.BD.Schlafli
 open scoped Topology
 @[expose] public noncomputable section

@@ -11,10 +11,10 @@ root = Path(__file__).resolve().parent
 source = root / "Lean"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--negative", action="store_true", help="also run all 138 negative checks")
-parser.add_argument("--central", action="store_true", help="accepted for compatibility, now the default")
+parser.add_argument("--central", action="store_true", help="verify the main theorem (default)")
 args = parser.parse_args()
-base = Path.home() / "Library/Caches/ScalarChemicalPotential"
-default = base / "v3-central-common-past-integrated-4.36.0" if sys.platform == "darwin" else Path.home() / ".cache/scp-central-common-past-integrated-4.36.0"
+base = Path.home() / "Library/Caches"
+default = base / "scalar-trispectrum-lean-4.36.0" if sys.platform == "darwin" else Path.home() / ".cache/scalar-trispectrum-lean-4.36.0"
 cache = Path(os.environ.get("SCP_LEAN_CACHE_DIR", default)).expanduser().resolve()
 cache = cache / "review"
 cache.mkdir(parents=True, exist_ok=True)
@@ -75,4 +75,4 @@ with tempfile.TemporaryDirectory(dir=cache, prefix="run-") as temp:
         run("lake", "env", sys.executable, "-B", "check_boundaries.py")
         run("lake", "env", sys.executable, "-B", "check_central.py")
         run("lake", "env", sys.executable, "-B", "check_synced.py")
-    print("Central common-past, common-surface and contour verification passed.", flush=True)
+    print("All scalar-exchange clock signal checks passed.", flush=True)

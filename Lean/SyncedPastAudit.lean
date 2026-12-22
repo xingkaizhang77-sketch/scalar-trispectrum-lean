@@ -23,7 +23,7 @@ private def proofDeps (env : Environment) (root : Name) : CommandElabM NameSet :
 set_option maxHeartbeats 60000000 in
 run_cmd do
   let env ← getEnv
-  let root := `MWZ.SyncedPast.complete
+  let root := `MWZ.ScalarExchange.clock_signals
   let ds ← proofDeps env root
   let checks := [`MWZ.BDOrderBC.order_driven,`MWZ.BDOrderBC.order_seam,`MWZ.BDOrderBC.node_jump,
     `MWZ.BoundaryFlat.raw_eq,`MWZ.BoundaryFlat.linked,`MWZ.BDOrderBC.charged_reduction,
@@ -96,11 +96,11 @@ run_cmd do
       throwError "{root} uses {ax}"
   logInfo m!"Proof-body traversal reached {ds.toList.length} project declarations. Checked {checks.length} mandatory dependencies."
 
-#check MWZ.SyncedPast.complete
+#check MWZ.ScalarExchange.clock_signals
 #check MWZ.SyncedPast.Matches.a
 #check MWZ.SyncedPast.Matches.b
 #check MWZ.SyncedPast.Matches.c
 #check MWZ.SyncedPast.Combined.a
 #check MWZ.SyncedPast.Combined.b
 #check MWZ.SyncedPast.Combined.c
-#print axioms MWZ.SyncedPast.complete
+#print axioms MWZ.ScalarExchange.clock_signals

@@ -1,10 +1,10 @@
-+ /opt/homebrew/opt/python@3.15/bin/python3.15 -B sync.py
++ python3 -B sync.py
 Matched 2.8, A.21, B.7, B.11, B.13, B.16 and the full leading expressions in 3.32, 3.46, C.8 including the phase shift. Matched individual factors in 3.17, 3.27, 3.28, 3.42, 3.44, 3.45.
 Matched the finite-parameter signals in A.23–24, B.18–19 and C.6–7.
 + lake env lean --version
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 + lake build MWZ.GeneralRegression MWZ.CommonOrderReadings MWZ.SyncedPastBridge MWZ
-ℹ [7260/9076] Replayed MWZ.ExchangeSqueezedPathMomentsExpand
+ℹ [7209/8939] Replayed MWZ.ExchangeSqueezedPathMomentsExpand
 info: MWZ/ExchangeSqueezedPathMomentsExpand.lean:37:2: Try this:
   [apply] ring_nf
   
@@ -17,28 +17,28 @@ info: MWZ/ExchangeSqueezedPathMomentsExpand.lean:46:2: Try this:
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [7368/9076] Replayed MWZ.ExchangeChargedMoments
+ℹ [7317/8939] Replayed MWZ.ExchangeChargedMoments
 info: MWZ/ExchangeChargedMoments.lean:72:2: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [7474/9076] Replayed MWZ.ExchangeSurfaceExpand
+ℹ [7419/8939] Replayed MWZ.ExchangeSurfaceExpand
 info: MWZ/ExchangeSurfaceExpand.lean:53:2: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [7496/9076] Replayed MWZ.ExchangeGradientSum
+ℹ [7441/8939] Replayed MWZ.ExchangeGradientSum
 info: MWZ/ExchangeGradientSum.lean:41:2: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [7706/9076] Replayed Clock
+ℹ [8076/9076] Replayed Clock
 info: Clock.lean:145:0: 'Clock.InIn.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Clock.lean:146:0: 'Clock.InIn.mixed_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Clock.lean:147:0: 'Clock.InIn.ordered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -105,28 +105,28 @@ info: MWZ/GeneralMoment.lean:50:2: Try this:
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [8383/9076] Replayed MWZ.OrdersPower
+ℹ [8502/9076] Replayed MWZ.OrdersPower
 info: MWZ/OrdersPower.lean:34:2: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [8658/9076] Replayed MWZ.CommonBCMixed
-info: MWZ/CommonBCMixed.lean:71:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [8696/9076] Replayed MWZ.OrdersFlat
+ℹ [8532/9076] Replayed MWZ.OrdersFlat
 info: MWZ/OrdersFlat.lean:50:2: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-ℹ [8988/9076] Replayed MWZ.CommonBCAnchorLines
+ℹ [8750/9076] Replayed MWZ.CommonBCMixed
+info: MWZ/CommonBCMixed.lean:71:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [8906/9076] Replayed MWZ.CommonBCAnchorLines
 info: MWZ/CommonBCAnchorLines.lean:76:2: Try this:
   [apply] ring_nf
   
@@ -262,7 +262,7 @@ info: MWZ.lean:247:0: 'MWZ.Link.normalized' depends on axioms: [propext, Classic
 info: MWZ.lean:248:0: 'MWZ.Link.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: MWZ.lean:250:0: 'MWZ.Central.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: MWZ.lean:251:0: 'MWZ.CommonOrder.results' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MWZ.lean:253:0: 'MWZ.SyncedPast.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:253:0: 'MWZ.ScalarExchange.clock_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9076 jobs).
 + lake env lean -DwarningAsError=true CentralAudit.lean
 Checked 4837 declarations across the central, selection and endpoint modules.
@@ -474,7 +474,7 @@ MWZ.CommonOuter.product (p : MWZ.Window.Model) (k : ℝ) (N : ℂ) {b : ℝ} (hb
 'MWZ.Orders.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 + lake env lean -DwarningAsError=true SyncedPastAudit.lean
 Proof-body traversal reached 11835 project declarations. Checked 102 mandatory dependencies.
-MWZ.SyncedPast.complete (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave)
+MWZ.ScalarExchange.clock_signals (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave)
   (hg : g 0 = -1) (ha : p.α ≠ 0) (hl : 0 < p.l) :
   MWZ.SyncedPast.Combined D p g pot ∧
     (∀ (n : ℝ), 0 < n → MWZ.SyncedPast.Combined D (MWZ.Central.scale p n) g pot) ∧
@@ -517,7 +517,7 @@ MWZ.SyncedPast.Combined.c {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ
   MWZ.ExchangeSqueezed.Moving D.k i j s →
     Filter.Tendsto (fun q => MWZ.SyncedPast.signalC p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q) MWZ.Spectrum.pos0
       (nhds 0)
-'MWZ.SyncedPast.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ScalarExchange.clock_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
 + lake env lean -DwarningAsError=true ConsumeSynced.lean
 'IntegrationTest.sameA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegrationTest.sameB' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -532,7 +532,7 @@ Wrote the typed dependency rows of 9656 project declarations.
 Wrote the typed dependency rows of 11713 project declarations.
 + lake env lean -DwarningAsError=true SyncedPastInputs.lean
 Wrote the typed dependency rows of 11882 project declarations.
-+ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B ../check-orders.py
++ lake env python3 -B ../check-orders.py
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 'MWZ.Orders.completeMain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MWZ.Orders.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -583,7 +583,7 @@ REJECTED  E ray  (Type mismatch)
 REJECTED  U ray  (Type mismatch)
 REJECTED  gradient ray  (Type mismatch)
 20 targeted mutations rejected.
-+ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B check_boundaries.py
++ lake env python3 -B check_boundaries.py
 REJECTED move past endpoint to zero in the linked path - Variant01OrdersCore.lean:102:2: error: Type mismatch
 REJECTED subtract the Abel density integral - Variant02OrdersAverage.lean:15:36: error: Tactic `rfl` failed: The left-hand side
 REJECTED reverse the past boundary sign in contour IBP - Variant03BoundaryFlatGreen.lean:112:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
@@ -613,7 +613,7 @@ REJECTED change the collapsed momentum passed to the finite family - Variant26Co
 REJECTED drop the hard energy scale from the finite single-soft family - Variant27CommonOrderReadings.lean:172:2: error: unsolved goals
 REJECTED change the squeezed momentum in the bridge to the finite family - Variant28CommonOrderReadings.lean:113:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
 Rejected all 28 boundary source mutations.
-+ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B check_central.py
++ lake env python3 -B check_central.py
 REJECTED drop B from four-point scan - Variant01SelectionScan.lean:140:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
 REJECTED include hard D unconditionally - Variant02SelectionScan.lean:140:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
 REJECTED wrong external soft leg - Variant03SelectionScan.lean:132:53: error: Tactic `decide` proved that the proposition
@@ -685,7 +685,7 @@ REJECTED duplicate the cyclic representative of d - Variant68GeneralCyclic.lean:
 REJECTED subtract instead of restoring the common hard kernels - Variant69GeneralPrescription.lean:67:66: error: unsolved goals
 REJECTED change the sign of the contact subtraction in the finite kernel list - Variant70GeneralPrescription.lean:47:52: error: unsolved goals
 Rejected all 70 source mutations.
-+ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B check_synced.py
++ lake env python3 -B check_synced.py
 REJECTED reverse branch angle inside the incoming estimate - <stdin>:49:2: error: Tactic `apply` failed: could not unify the conclusion of `LE.le.trans
 REJECTED unpair the incoming lower bound and moving amplitude - <stdin>:49:26: error: unsolved goals
 REJECTED shift deepest charged cutoff independently in graph c - <stdin>:94:15: error: Application type mismatch: The argument
@@ -707,4 +707,4 @@ REJECTED send the signed past endpoint to the future - <stdin>:34:2: error: Type
 REJECTED reverse the finite signal sign in B - <stdin>:59:2: error: unsolved goals
 REJECTED reverse the finite signal sign in C - <stdin>:64:2: error: unsolved goals
 Rejected all 20 common-cutoff mutations.
-Central common-past, common-surface and contour verification passed.
+All scalar-exchange clock signal checks passed.

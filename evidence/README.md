@@ -14,4 +14,4 @@ The verifier writes the input reports and dependency tables into that directory.
 | Boundary prescriptions | [BoundaryInputs](../Lean/BoundaryInputs.lean) | [Inputs](boundary-inputs.log) | `boundary-deps.tsv` | 11,713 |
 | Common past cutoff | [SyncedPastInputs](../Lean/SyncedPastInputs.lean) | [Inputs](synced-inputs.log) | `synced-deps.tsv` | 11,882 |
 
-The [full verification log](synced-verification.log) records the build, proof audits and all four sets of negative tests for this release. The general-momentum reports describe an earlier stage of the same proof. The dependency tables include types and constructors, so their counts can differ from those in the proof-body audits.
+The [full verification log](synced-verification.log) records the build, proof audits and all four sets of negative tests for this release. The dependency tables include types and constructors, so their counts can differ from those in the proof-body audits.

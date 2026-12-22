@@ -190,7 +190,7 @@ theorem measuredAt_eval {H : ℂ} (hp : 0 < P) (hr : 0 < r) (ht : 0 < t) (hu : 0
 
 end Dyson
 
-/-- Both primitives of the triangle reduction now use the physical
+/-- Both primitives of the triangle reduction use the physical
 momentum ratio. The second carries its own iterated regulator limits. -/
 def singleAt (α c l m r t u P : ℝ) : Reg := fun e a =>
   Bulk.sum (Paper.routed α c l m (-m) (diagramDAt α c l m r t u P e a)

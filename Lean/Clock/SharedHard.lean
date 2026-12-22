@@ -49,7 +49,7 @@ theorem sum_read {F : Bulk.Cutoffs → Bulk.Four} {v : Bulk.Four} (h : ReadsFour
   ((h.1.add h.2.1).add h.2.2.1).add h.2.2.2
 
 /-- All four graphs are added on the same window, before a single
-past average. The old iterated values agree at every positive mass. -/
+past average. The iterated values agree at every positive mass. -/
 theorem coherent_read (ha : α ≠ 0) (hm : 0 < m) (hl : m < l)
     (hr : 0 < r) (ht : 0 < t) (hu : 0 < u) (hs : r+t+u=1)
     (ar : 2*r < 1) (at' : 2*t < 1) (au : 2*u < 1) :

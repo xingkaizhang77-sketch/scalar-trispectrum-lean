@@ -1,6 +1,6 @@
 module
 public import MWZ.CommonABDArm
-/-! Both physical arms and the complete 12|34 remainder now use one
+/-! Both physical arms and the complete 12|34 remainder use one
 real final slice. Only the initial integrations of the moving nested
 propagators are performed before their outer time integrals. -/
 open Complex hiding eta

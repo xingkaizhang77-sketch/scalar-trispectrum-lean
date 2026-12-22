@@ -2,7 +2,7 @@ module
 public import MWZ.SyncedPastSame
 /-! Place the initial points of the entire A graph at exactly the same
 opening angle as the auxiliary hard arms, even at finite cutoffs.
-The new restricted-path version of dominated convergence uses the
+The restricted-path form of dominated convergence uses the
 unmodified costs, time-ordering and graph bounds of RayDCT and RayTrees. -/
 open Complex hiding eta
 open Filter Set MeasureTheory Clock Clock.Bulk

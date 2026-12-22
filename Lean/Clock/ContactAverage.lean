@@ -49,7 +49,7 @@ theorem contact_avg (hp : p+q+r=1) (hp' : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0)
   rw [intervalIntegral.integral_sub (i _) (i _)]
 
 /-- The same time average applied to the physical pair of SK samples
-has exactly the previously computed value of the quartic contact. -/
+has exactly the value of the quartic contact. -/
 theorem normalization (hp : p+q+r=1) (hp' : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) :
     Evaluates (observation (fun c => extract l p q L c Sample.Q)) (Q (l+m) r p q) := by
   have h (j : ℂ) (hj : j.re=0) (hi : j.im≠0) :=

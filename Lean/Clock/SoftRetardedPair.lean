@@ -84,7 +84,7 @@ private lemma ray_flip : conj (BD.ray (-l) m 1) = BD.ray l m (-1) := by
     show conj (ix m) = -ix m by simp [ix],ofReal_neg]
   ring_nf
 
-/-- Comparison with the physical real-time finite part now requires
+/-- Comparison with the physical real-time finite part requires
 one radial identity, applied at both signs of λ. -/
 def momentAgreement (H : Vacuum k m) (l : ℝ) : Prop :=
   incomingMoment H l = (k:ℂ)^(BD.a (-l))*BD.ray l m 1

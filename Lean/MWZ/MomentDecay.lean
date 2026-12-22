@@ -8,7 +8,7 @@ namespace MWZ.Moment
 open MWZ.LogPlane MWZ.Window MWZ.Sector MWZ.Pure MWZ.Spectrum
 open MWZ.OpenEnd MWZ.Moving MWZ.Probe MWZ.FiniteCollapsed MWZ.Past MWZ.Window.Split
 
-/-- Decay on the moving final strip, with the old uniform exponential allowance for the remote past. -/
+/-- Decay on the moving final strip, with the uniform exponential allowance for the remote past. -/
 def decay (V : ℝ → Wave) : Prop :=
   ∃ C : ℝ, 0≤C ∧ ∀ᶠ b in future, ∀ t, t≤b →
     Rate.weight 1 t true * ‖V b t‖ ≤ C * |t|^((1:ℝ)/8)
