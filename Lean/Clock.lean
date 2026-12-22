@@ -18,7 +18,7 @@ public import Clock.Normalize
 /-! The statements in section 6. l=λ, m=μ, d=1−c.
 The time integrals use the Abel prescription specified by InIn.Evaluates.
 Only the leading resonant formulas require l>m.
-The accompanying README gives the equation numbers and normalization. -/
+The main results table in README.md lists the equation numbers and momentum ratios. -/
 open Complex Filter
 open scoped Topology ComplexConjugate
 @[expose] public noncomputable section

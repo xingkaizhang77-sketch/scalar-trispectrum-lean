@@ -281,8 +281,8 @@ namespace Clock.TeX
                     r"T_{(d)}^{123|4}" + ("." if k == "c" else ","))
         args = "c l m" if k == "b" else "c l m r t u"
         out.append(f"def weight_{k} ({args} : ℝ) :=\n  " + Parser(rhs).parse())
-    # The response is described in README.md. Only its triangle sum
-    # is in the paper, as the last sum of the class-(c) expression (3.45).
+    # Extract the last sum in Eq. (3.45) for comparison with
+    # Clock.InIn.response in Lean/Clock/HardResponse.lean.
     rhs = eq("single-soft-c")
     branch = split1(split1(rhs, r"+c\sum_{j=1}^{3}")[1], r"\right]")[0]
     out.append("\n-- (3.45). Comparison target for the triangle sum.\n"
