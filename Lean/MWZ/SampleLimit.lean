@@ -1,0 +1,71 @@
+module
+public import MWZ.SampleProject
+/-! The full Hankel channel is sampled at six physical configurations. The common and additional rates may vary with the samples as a group. -/
+open Complex Filter Set MeasureTheory Clock Clock.Bulk Clock.BD.Schlafli
+open scoped Topology ComplexConjugate
+@[expose] public noncomputable section
+namespace MWZ.Sample
+open MWZ.Window MWZ.Window.Split MWZ.Window.Late MWZ.Probe
+open MWZ.Tilt (tilt)
+variable (w : Cutoffs) (p : Model) {s d D : ℝ} {k : Mom} (e δ : ℝ)
+
+open MWZ.Angle MWZ.Moving MWZ.Spectrum MWZ.FiniteCollapsed
+variable {Y : ℝ → MWZ.Late.Legs} {X : ℝ → Mom} {a : ℝ} (H : Family Y X a d D)
+  {ι : Type} {l : Filter ι} {E S J : ι → ℝ} (soft : Tendsto S l pos0)
+  (limit : ∀ᶠ x in l, 0<E x ∧ E x ≤ 1)
+  (rate : Tendsto (fun x => Tilt.rate (S x) (E x)) l (𝓝 0)) (W : ι → Cutoffs)
+  (fresh : ∀ᶠ x in l, 0≤J x)
+
+open MWZ.Switch (Sampling next)
+
+include H soft limit rate fresh in
+lemma small {f : ℝ → ℝ} (z : Sampling f) :
+    Tendsto (fun x => error p (X (f (S x))) (f (S x)) (E x) (J x) (W x)) l (𝓝 0) := by
+  obtain ⟨C,_,t⟩ := uniform p H.lower H.upper
+  obtain ⟨c,b⟩ := z.relative
+  have s := rate.const_mul (C*c^2)
+  rw [mul_zero] at s
+  apply squeeze_zero_norm' _ s
+  filter_upwards [limit,fresh,(z.soft.comp soft).eventually (Tilt.physical H),
+    (z.soft.comp soft).eventually self_mem_nhdsWithin] with x he hx l hf
+  have n := (t _ he.1 he.2 _ hx _ (mem_Ioi.mp hf) _ l.1 l.2.1 l.2.2).finite (W x)
+  exact n.trans_eq (by simp only [Function.comp_apply];rw [b (S x),Tilt.rate,Tilt.rate];ring)
+
+include H soft limit rate fresh in
+theorem raw {f : ℝ → ℝ} (z : Sampling f) :
+    Tendsto (fun x => read (W x) p (E x) (J x) X (f (S x)) -
+      together (W x) p (E x) (J x) (X 0) (f (S x))) l (𝓝 0) := by
+  have u := next (next z p.m) p.m
+  have v := next (next u p.m) p.m
+  have t := (((small p H soft limit rate W fresh v).sub ((small p H soft limit rate W fresh u).const_mul
+    ((gain p.m:ℂ)^2+(gain p.m:ℂ)^4))).add
+      ((small p H soft limit rate W fresh z).const_mul ((gain p.m:ℂ)^6))).div_const (den p.m)
+  simp only [mul_zero,sub_zero,add_zero,zero_div] at t
+  apply t.congr'
+  filter_upwards [(z.soft.comp soft).eventually (nearby p.m (data H)),(z.soft.comp soft).eventually self_mem_nhdsWithin]
+    with x m n
+  change 0 < f (S x) at n
+  rw [exact_difference _ _ _ _ (mem_Ioi.mp n) H.lower H.refband
+    (by rw [H.zero.1,H.zero.2,add_zero])
+    (fun t ht => (m t (List.mem_append_left _ ht)).2.2.2.2)]
+  rfl
+
+def channelPart (w : Cutoffs) (p : Model) (e δ : ℝ) (X : ℝ → Mom) (s : ℝ)
+    (b : Bool) :=
+  (read w p e δ X s + (if b then -1 else 1) *
+    read w p e δ X (shift p.m s)) / 2
+
+include H soft limit rate fresh in
+theorem extraction (b : Bool) :
+    Tendsto (fun s => channelPart (W s) p (E s) (J s) X (S s) b -
+      (if b then bothSoft (W s) p (E s) (J s) (X 0) (S s) else independent (W s) p (E s) (J s) (X 0)))
+      l (𝓝 0) := by
+  have j : Sampling (fun s => s) := ⟨tendsto_id,1,fun x => (mul_one x).symm⟩
+  have v := (((raw p H soft limit rate W fresh j).add
+    ((raw p H soft limit rate W fresh (next j p.m)).const_mul (if b then (-1:ℂ) else 1)))).div_const (2:ℂ)
+  rw [mul_zero,add_zero,zero_div] at v
+  apply v.congr'
+  filter_upwards [soft.eventually self_mem_nhdsWithin] with s hs
+  rw [channelPart,roll _ _ _ _ (mem_Ioi.mp hs),initial]
+  cases b <;> simp only [Bool.false_eq_true,ite_true,ite_false] <;> ring
+end MWZ.Sample

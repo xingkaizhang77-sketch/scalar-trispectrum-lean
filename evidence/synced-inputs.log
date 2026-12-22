@@ -1,0 +1,2568 @@
+Wrote the typed dependency rows of 11882 project declarations.
+MWZ.SyncedPast.complete : ∀ (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave),
+  @Eq Complex
+      (g
+        (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+      (@Neg.neg Complex Complex.instNeg (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))) →
+    @Ne Real p.α (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) p.l →
+        And (MWZ.SyncedPast.Combined D p g pot)
+          (And
+            (∀ (n : Real),
+              @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) n →
+                MWZ.SyncedPast.Combined D (MWZ.Central.scale p n) g pot)
+            (@LT.lt Real Real.instLT p.m p.l →
+              ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : Nat), MWZ.Central.Leading D p K j))
+'MWZ.SyncedPast.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure MWZ.SyncedPast.Combined (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
+  (pot : Clock.Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.SyncedPast.Combined.finiteWindows : MWZ.SyncedPast.Windows
+  MWZ.SyncedPast.Combined.synced : MWZ.SyncedPast.Predictions D p g pot
+  MWZ.SyncedPast.Combined.routes : ∀ (r : MWZ.CommonOrder.Route),
+      MWZ.CommonOrder.Signals r D p ∧ MWZ.SyncedPast.Matches r D p
+  MWZ.SyncedPast.Combined.a : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        ∀ (j : ℕ),
+          Filter.Tendsto
+            (fun q =>
+              MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q) - MWZ.Central.A (MWZ.General.setS D q) p j)
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.SyncedPast.Combined.b : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        ∀ (K : MWZ.Window.Mom),
+          MWZ.Central.route D K →
+            Filter.Tendsto
+              (fun q =>
+                MWZ.SyncedPast.signalB D p (MWZ.GeneralB.frame X s) q -
+                  q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+              MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.SyncedPast.Combined.c : ∀ (i j s : ℝ → MWZ.Window.Vec),
+      MWZ.ExchangeSqueezed.Moving D.k i j s →
+        Filter.Tendsto (fun q => MWZ.SyncedPast.signalC p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+          MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.SyncedPast.Combined.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (finiteWindows : MWZ.SyncedPast.Windows) (synced : MWZ.SyncedPast.Predictions D p g pot)
+    (routes : ∀ (r : MWZ.CommonOrder.Route), MWZ.CommonOrder.Signals r D p ∧ MWZ.SyncedPast.Matches r D p)
+    (a :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          ∀ (j : ℕ),
+            Filter.Tendsto
+              (fun q =>
+                MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q) - MWZ.Central.A (MWZ.General.setS D q) p j)
+              MWZ.Spectrum.pos0 (nhds 0))
+    (b :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          ∀ (K : MWZ.Window.Mom),
+            MWZ.Central.route D K →
+              Filter.Tendsto
+                (fun q =>
+                  MWZ.SyncedPast.signalB D p (MWZ.GeneralB.frame X s) q -
+                    q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+                MWZ.Spectrum.pos0 (nhds 0))
+    (c :
+      ∀ (i j s : ℝ → MWZ.Window.Vec),
+        MWZ.ExchangeSqueezed.Moving D.k i j s →
+          Filter.Tendsto (fun q => MWZ.SyncedPast.signalC p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+            MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.SyncedPast.Combined D p g pot
+structure MWZ.SyncedPast.Matches (r : MWZ.CommonOrder.Route) (D : MWZ.Central.Data) (p : MWZ.Window.Model) : Prop
+number of parameters: 3
+fields:
+  MWZ.SyncedPast.Matches.a : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q)) =ᶠ[MWZ.Spectrum.pos0]
+          MWZ.CommonOrder.collapsed r p X
+  MWZ.SyncedPast.Matches.b : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.fourth D p (MWZ.GeneralB.frame X s q) q)) =ᶠ[MWZ.Spectrum.pos0]
+          MWZ.CommonOrder.rawB r D p (MWZ.GeneralB.frame X s)
+  MWZ.SyncedPast.Matches.c : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.squeezed p i j s q)) =ᶠ[MWZ.Spectrum.pos0]
+            MWZ.CommonOrder.rawC r p i j s
+constructor:
+  MWZ.SyncedPast.Matches.mk {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+    (a :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q)) =ᶠ[MWZ.Spectrum.pos0]
+            MWZ.CommonOrder.collapsed r p X)
+    (b :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.fourth D p (MWZ.GeneralB.frame X s q) q)) =ᶠ[MWZ.Spectrum.pos0]
+            MWZ.CommonOrder.rawB r D p (MWZ.GeneralB.frame X s))
+    (c :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.squeezed p i j s q)) =ᶠ[MWZ.Spectrum.pos0]
+              MWZ.CommonOrder.rawC r p i j s) :
+    MWZ.SyncedPast.Matches r D p
+structure MWZ.SyncedPast.Predictions (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
+  (pot : Clock.Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.SyncedPast.Predictions.old : MWZ.CommonEnd.Predictions D p g pot
+  MWZ.SyncedPast.Predictions.a : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            MWZ.SyncedPast.Pass (MWZ.SyncedPast.collapsed p (X q) q) (MWZ.CommonA.pure p (X q) q)
+              (MWZ.General.read p (X q) q)) ∧
+          Filter.Tendsto
+            (fun q =>
+              MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q) -
+                ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.SyncedPast.Predictions.b : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            let Z := MWZ.GeneralB.frame X s;
+            MWZ.SyncedPast.Pass (MWZ.SyncedPast.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+              (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)) ∧
+          Filter.Tendsto
+            (fun q =>
+              MWZ.SyncedPast.signalB D p (MWZ.GeneralB.frame X s) q -
+                q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.SyncedPast.Predictions.c : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.SyncedPast.Pass (MWZ.SyncedPast.squeezed p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+                (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)) ∧
+            Filter.Tendsto
+              (fun q =>
+                MWZ.SyncedPast.signalC p i j s q -
+                  ↑(q ^ (3 / 2) *
+                      Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+              MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.SyncedPast.Predictions.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (old : MWZ.CommonEnd.Predictions D p g pot)
+    (a :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.SyncedPast.Pass (MWZ.SyncedPast.collapsed p (X q) q) (MWZ.CommonA.pure p (X q) q)
+                (MWZ.General.read p (X q) q)) ∧
+            Filter.Tendsto
+              (fun q =>
+                MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q) -
+                  ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+              MWZ.Spectrum.pos0 (nhds 0))
+    (b :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              let Z := MWZ.GeneralB.frame X s;
+              MWZ.SyncedPast.Pass (MWZ.SyncedPast.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+                (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)) ∧
+            Filter.Tendsto
+              (fun q =>
+                MWZ.SyncedPast.signalB D p (MWZ.GeneralB.frame X s) q -
+                  q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+              MWZ.Spectrum.pos0 (nhds 0))
+    (c :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+                MWZ.SyncedPast.Pass (MWZ.SyncedPast.squeezed p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+                  (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)) ∧
+              Filter.Tendsto
+                (fun q =>
+                  MWZ.SyncedPast.signalC p i j s q -
+                    ↑(q ^ (3 / 2) *
+                        Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+                MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.SyncedPast.Predictions D p g pot
+structure MWZ.SyncedPast.Pass (X Y : MWZ.Orders.Field) (v : ℂ) : Prop
+number of parameters: 3
+fields:
+  MWZ.SyncedPast.Pass.fixed : ∀ᶠ (b : ℝ) in Clock.Bulk.future, MWZ.SyncedPast.Same b X Y
+  MWZ.SyncedPast.Pass.limits : MWZ.SyncedPast.physical X v
+  MWZ.SyncedPast.Pass.equal : MWZ.SyncedPast.read X = MWZ.CommonEnd.observe Y
+constructor:
+  MWZ.SyncedPast.Pass.mk {X Y : MWZ.Orders.Field} {v : ℂ}
+    (fixed : ∀ᶠ (b : ℝ) in Clock.Bulk.future, MWZ.SyncedPast.Same b X Y) (limits : MWZ.SyncedPast.physical X v)
+    (equal : MWZ.SyncedPast.read X = MWZ.CommonEnd.observe Y) : MWZ.SyncedPast.Pass X Y v
+def MWZ.SyncedPast.Same : ℝ → MWZ.Orders.Field → MWZ.Orders.Field → Prop :=
+fun b X Y =>
+  ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0,
+    ∃ z,
+      Filter.Tendsto (fun T => X θ (T, b)) Filter.atBot (nhds z) ∧
+        Filter.Tendsto (fun T => Y θ (T, b)) Filter.atBot (nhds z)
+def MWZ.SyncedPast.physical : MWZ.Orders.Field → ℂ → Prop :=
+fun X v => MWZ.Orders.Three Clock.Bulk.future MWZ.Spectrum.pos0 Filter.atBot (fun b θ T => X θ (T, b)) v
+def MWZ.SyncedPast.read : MWZ.Orders.Field → ℂ :=
+fun X =>
+  Clock.Bulk.future.limUnder fun b => MWZ.Spectrum.pos0.limUnder fun θ => Filter.atBot.limUnder fun T => X θ (T, b)
+structure MWZ.SyncedPast.Windows : Prop
+number of parameters: 0
+fields:
+  MWZ.SyncedPast.Windows.outer : ∀ {w : Clock.Bulk.Cutoffs},
+      w.a < w.b →
+        ∀ (θ : ℝ) {a : Bool} {r : ℝ} {F : MWZ.BDOrderBC.Hol} {H : ℝ → MWZ.SyncedPast.Family},
+          MWZ.SyncedPast.Tracks a r (H w.b) F →
+            MWZ.SyncedPast.drawn a H θ (w.a, w.b) =
+              ∫ (x : ℝ),
+                (MWZ.BDOrderBC.sloped w θ).jac a x *
+                  MWZ.BDOrderBC.vol (H w.b θ w.a) ((MWZ.BDOrderBC.sloped w θ).z a x) ∂MWZ.Window.window w
+  MWZ.SyncedPast.Windows.arm : ∀ {w : Clock.Bulk.Cutoffs} {t : ℝ},
+      w.a < w.b →
+        t ∈ Set.Icc w.a w.b →
+          ∀ (θ : ℝ) (p : MWZ.Window.Model) {k : ℝ},
+            0 < k →
+              ∀ (u a : Bool),
+                MWZ.SyncedPast.line p k u a w.b θ w.a ((MWZ.BDOrderBC.sloped w θ).z a t) =
+                  if u = true then
+                    (starRingEnd ℂ) (MWZ.External.pref p * MWZ.BDOrderBC.insert p k (!a) (MWZ.BDOrderBC.soft p k) θ t w)
+                  else MWZ.External.pref p * MWZ.BDOrderBC.insert p k a (MWZ.BDOrderBC.soft p k) θ t w
+  MWZ.SyncedPast.Windows.charged : ∀ {w : Clock.Bulk.Cutoffs} {t : ℝ},
+      w.a < w.b →
+        t ∈ Set.Icc w.a w.b →
+          ∀ (θ : ℝ) {p : MWZ.Window.Model} {P : Bool → Clock.Wave} {K : MWZ.Window.Mom} {q : ℝ},
+            MWZ.External.Physical p P →
+              p.α ≠ 0 →
+                MWZ.BDOrderBC.OpenLegs K q →
+                  0 < q →
+                    ∀ (o : Option Bool) (a : Bool),
+                      MWZ.SyncedPast.current p K q o a w.b θ w.a ((MWZ.BDOrderBC.sloped w θ).z a t) =
+                        MWZ.BDOrderBC.connected p K o a ((MWZ.BDOrderBC.sloped w θ).z a t)
+                          (MWZ.BDOrderBC.insert p (MWZ.ExchangeCharged.diagonal K q o) a
+                            (fun d => MWZ.SyncedPast.drive p K q o w.b d θ w.a) θ t w)
+                          (MWZ.BDOrderBC.subtractLine p q ((MWZ.BDOrderBC.sloped w θ).z a t)
+                            (MWZ.External.pref p * MWZ.BDOrderBC.insert p q a (MWZ.BDOrderBC.soft p q) θ t w))
+  MWZ.SyncedPast.Windows.source : ∀ {w : Clock.Bulk.Cutoffs} {t : ℝ},
+      w.a < w.b →
+        t ∈ Set.Icc w.a w.b →
+          ∀ (θ : ℝ) (p : MWZ.Window.Model) {K : MWZ.Window.Mom} {q : ℝ},
+            MWZ.BDOrderBC.OpenLegs K q →
+              ∀ (o d : Bool),
+                MWZ.SyncedPast.drive p K q (some o) w.b d θ w.a ((MWZ.BDOrderBC.sloped w θ).z d t) =
+                  MWZ.BDOrderBC.extend (Clock.Bulk.vel (MWZ.Dyson.leg (MWZ.ExchangeCharged.currentT K (some o)) d).v)
+                      ((MWZ.BDOrderBC.sloped w θ).z d t) *
+                    (starRingEnd ℂ)
+                      (MWZ.External.pref p *
+                        MWZ.BDOrderBC.insert p (MWZ.Window.mag (K 1)) (!d) (MWZ.BDOrderBC.soft p (MWZ.Window.mag (K 1)))
+                          θ t w)
+constructor:
+  MWZ.SyncedPast.Windows.mk
+    (outer :
+      ∀ {w : Clock.Bulk.Cutoffs},
+        w.a < w.b →
+          ∀ (θ : ℝ) {a : Bool} {r : ℝ} {F : MWZ.BDOrderBC.Hol} {H : ℝ → MWZ.SyncedPast.Family},
+            MWZ.SyncedPast.Tracks a r (H w.b) F →
+              MWZ.SyncedPast.drawn a H θ (w.a, w.b) =
+                ∫ (x : ℝ),
+                  (MWZ.BDOrderBC.sloped w θ).jac a x *
+                    MWZ.BDOrderBC.vol (H w.b θ w.a) ((MWZ.BDOrderBC.sloped w θ).z a x) ∂MWZ.Window.window w)
+    (arm :
+      ∀ {w : Clock.Bulk.Cutoffs} {t : ℝ},
+        w.a < w.b →
+          t ∈ Set.Icc w.a w.b →
+            ∀ (θ : ℝ) (p : MWZ.Window.Model) {k : ℝ},
+              0 < k →
+                ∀ (u a : Bool),
+                  MWZ.SyncedPast.line p k u a w.b θ w.a ((MWZ.BDOrderBC.sloped w θ).z a t) =
+                    if u = true then
+                      (starRingEnd ℂ)
+                        (MWZ.External.pref p * MWZ.BDOrderBC.insert p k (!a) (MWZ.BDOrderBC.soft p k) θ t w)
+                    else MWZ.External.pref p * MWZ.BDOrderBC.insert p k a (MWZ.BDOrderBC.soft p k) θ t w)
+    (charged :
+      ∀ {w : Clock.Bulk.Cutoffs} {t : ℝ},
+        w.a < w.b →
+          t ∈ Set.Icc w.a w.b →
+            ∀ (θ : ℝ) {p : MWZ.Window.Model} {P : Bool → Clock.Wave} {K : MWZ.Window.Mom} {q : ℝ},
+              MWZ.External.Physical p P →
+                p.α ≠ 0 →
+                  MWZ.BDOrderBC.OpenLegs K q →
+                    0 < q →
+                      ∀ (o : Option Bool) (a : Bool),
+                        MWZ.SyncedPast.current p K q o a w.b θ w.a ((MWZ.BDOrderBC.sloped w θ).z a t) =
+                          MWZ.BDOrderBC.connected p K o a ((MWZ.BDOrderBC.sloped w θ).z a t)
+                            (MWZ.BDOrderBC.insert p (MWZ.ExchangeCharged.diagonal K q o) a
+                              (fun d => MWZ.SyncedPast.drive p K q o w.b d θ w.a) θ t w)
+                            (MWZ.BDOrderBC.subtractLine p q ((MWZ.BDOrderBC.sloped w θ).z a t)
+                              (MWZ.External.pref p * MWZ.BDOrderBC.insert p q a (MWZ.BDOrderBC.soft p q) θ t w)))
+    (source :
+      ∀ {w : Clock.Bulk.Cutoffs} {t : ℝ},
+        w.a < w.b →
+          t ∈ Set.Icc w.a w.b →
+            ∀ (θ : ℝ) (p : MWZ.Window.Model) {K : MWZ.Window.Mom} {q : ℝ},
+              MWZ.BDOrderBC.OpenLegs K q →
+                ∀ (o d : Bool),
+                  MWZ.SyncedPast.drive p K q (some o) w.b d θ w.a ((MWZ.BDOrderBC.sloped w θ).z d t) =
+                    MWZ.BDOrderBC.extend (Clock.Bulk.vel (MWZ.Dyson.leg (MWZ.ExchangeCharged.currentT K (some o)) d).v)
+                        ((MWZ.BDOrderBC.sloped w θ).z d t) *
+                      (starRingEnd ℂ)
+                        (MWZ.External.pref p *
+                          MWZ.BDOrderBC.insert p (MWZ.Window.mag (K 1)) (!d)
+                            (MWZ.BDOrderBC.soft p (MWZ.Window.mag (K 1))) θ t w)) :
+    MWZ.SyncedPast.Windows
+def MWZ.SyncedPast.collapsed : MWZ.Window.Model → MWZ.Window.Mom → ℝ → MWZ.Orders.Field :=
+fun p K s θ w => MWZ.SyncedPast.exactRays p K s θ w + MWZ.SyncedPast.restored p K s θ w
+def MWZ.SyncedPast.exactRays : MWZ.Window.Model → MWZ.Window.Mom → ℝ → MWZ.Orders.Field :=
+fun p K s θ w =>
+  MWZ.SyncedPast.exactA (MWZ.ExchangeDiff.surface (-w.2)) p K θ s w.1 - MWZ.SyncedPast.exactReference p K s θ w.2
+def MWZ.SyncedPast.exactA : Clock.Bulk.Cutoffs → MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℝ → ℝ → ℂ :=
+fun w p K θ s T => MWZ.LogPlane.channel (MWZ.BDOrderBC.sloped (MWZ.Sector.clip w T) θ) p K s 0 0 MWZ.Window.collapsed
+def MWZ.SyncedPast.side : MWZ.Window.Model → MWZ.Window.Vec → MWZ.Window.Vec → Bool → Bool → ℝ → MWZ.Orders.Field :=
+fun p i j q a v θ w =>
+  MWZ.General.average2 (MWZ.BoundaryFlat.raw p j q a v θ w) (MWZ.BoundaryFlat.raw p i q a v θ w) +
+        (MWZ.BDOrderA.Native.direct p i j q a v θ w -
+          MWZ.General.average2 (MWZ.BDOrderA.Native.direct p (-j) j q a v θ w)
+            (MWZ.BDOrderA.Native.direct p (-i) i q a v θ w)) +
+      (MWZ.SyncedPast.drawn a (MWZ.SyncedPast.mixed p i j q a v) θ w -
+        MWZ.SyncedPast.drawn a (MWZ.SyncedPast.mixed p (-j) j q a v) θ w) +
+    (MWZ.SyncedPast.drawn a (MWZ.SyncedPast.mixed p j i q a v) θ w -
+      MWZ.SyncedPast.drawn a (MWZ.SyncedPast.mixed p (-i) i q a v) θ w)
+def MWZ.SyncedPast.fourth : MWZ.Central.Data → MWZ.Window.Model → MWZ.Window.Mom → ℝ → MWZ.Orders.Field :=
+fun D p K q =>
+  MWZ.SyncedPast.single p K (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+    (D.z / MWZ.ExchangeSingle.total D) q
+def MWZ.SyncedPast.single : MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℝ → ℝ → ℝ → MWZ.Orders.Field :=
+fun p K r t u q =>
+  have Y := MWZ.Attach.cycle K;
+  have Z := MWZ.Attach.cycle Y;
+  fun θ w =>
+  Clock.Bulk.SK.Triangle.norm r t u *
+          MWZ.SyncedPast.direct p (MWZ.Triad.ray q) (fun a => MWZ.BDOrderBC.lightD p a Z)
+            (MWZ.ExchangeDirect.constantAt Z) θ w +
+        Clock.Bulk.SK.Triangle.norm r t u *
+          (MWZ.SyncedPast.row p K q none θ w + MWZ.SyncedPast.row p Y q none θ w + MWZ.SyncedPast.row p Z q none θ w) +
+      (MWZ.SyncedPast.neutral p K r t u q θ w + MWZ.SyncedPast.neutral p Y t u r q θ w +
+        MWZ.SyncedPast.neutral p Z u r t q θ w) +
+    Clock.Bulk.SK.Triangle.norm r t u *
+      (MWZ.SyncedPast.pair p Y q θ w + MWZ.SyncedPast.pair p Z q θ w + MWZ.SyncedPast.pair p K q θ w)
+def MWZ.SyncedPast.squeezed : MWZ.Window.Model →
+  (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → MWZ.Orders.Field :=
+fun p i j s q θ w =>
+  MWZ.SyncedPast.direct p (s q) (fun a => MWZ.BDOrderBC.lightC p a (i q) (j q)) (MWZ.ExchangeArm.normC (i q) (j q)) θ
+        w +
+      (MWZ.SyncedPast.drawn false (MWZ.SyncedPast.graphG p i j s false q) θ w +
+        MWZ.SyncedPast.drawn true (MWZ.SyncedPast.graphG p i j s true q) θ w) +
+    (MWZ.SyncedPast.drawn false (MWZ.SyncedPast.graphU p i j s false q) θ w +
+        MWZ.SyncedPast.drawn true (MWZ.SyncedPast.graphU p i j s true q) θ w +
+      (MWZ.SyncedPast.drawn false (MWZ.SyncedPast.graphU p j i s false q) θ w +
+        MWZ.SyncedPast.drawn true (MWZ.SyncedPast.graphU p j i s true q) θ w))
+def MWZ.SyncedPast.current : MWZ.Window.Model → MWZ.Window.Mom → ℝ → Option Bool → Bool → ℝ → MWZ.SyncedPast.Family :=
+fun p K q o a b θ T z =>
+  MWZ.BDOrderBC.connected p K o a z
+    (MWZ.BDOrderBC.ordered p (MWZ.ExchangeCharged.diagonal K q o) a (fun d => MWZ.SyncedPast.drive p K q o b d θ T) θ T
+      b z)
+    (MWZ.SyncedPast.center p q a b θ T z)
+def MWZ.SyncedPast.drive : MWZ.Window.Model → MWZ.Window.Mom → ℝ → Option Bool → ℝ → Bool → MWZ.SyncedPast.Family :=
+fun p K q o b d =>
+  if o.isSome = true then fun θ T z =>
+    MWZ.BDOrderBC.extend (Clock.Bulk.vel (MWZ.Dyson.leg (MWZ.ExchangeCharged.currentT K o) d).v) z *
+      MWZ.SyncedPast.line p (MWZ.Window.mag (K 1)) true d b θ T z
+  else fun x x_1 =>
+    MWZ.BDOrderBC.extend
+      (MWZ.ExchangeCharged.source p false (MWZ.ExchangeCharged.diagonal K q o) (MWZ.ExchangeCharged.currentT K o) (K 1)
+        d)
+def MWZ.SyncedPast.center : MWZ.Window.Model → ℝ → Bool → ℝ → MWZ.SyncedPast.Family :=
+fun p q a b θ T z => MWZ.BDOrderBC.subtractLine p q z (MWZ.SyncedPast.line p q false a b θ T z)
+def MWZ.SyncedPast.drawn : Bool → (ℝ → MWZ.SyncedPast.Family) → MWZ.Orders.Field :=
+fun a U θ w => MWZ.BDOrderBC.contour a (U w.2 θ w.1) θ w.1 w.2
+def MWZ.SyncedPast.signalB : MWZ.Central.Data → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → ℝ → ℝ :=
+fun D p Z q =>
+  MWZ.ExchangeSingle.prefactor D p *
+    (MWZ.Spectrum.tone p.l q * MWZ.SyncedPast.read (MWZ.SyncedPast.fourth D p (Z q) q)).re
+def MWZ.SyncedPast.signalC : MWZ.Window.Model →
+  (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → ℂ :=
+fun p i j s q =>
+  have V :=
+    MWZ.Spectrum.tone p.l q *
+      (MWZ.ExchangeGradient.amplitude p * MWZ.SyncedPast.read (MWZ.SyncedPast.squeezed p i j s q));
+  V + (starRingEnd ℂ) V
+structure MWZ.SyncedPast.Tracks (a : Bool) (r : ℝ) (U : MWZ.SyncedPast.Family) (F : MWZ.BDOrderBC.Hol) : Prop
+number of parameters: 4
+fields:
+  MWZ.SyncedPast.Tracks.grade : MWZ.BDOrderBC.Grade a F r
+  MWZ.SyncedPast.Tracks.error : MWZ.SyncedPast.Err a r fun θ T z => U θ T z - F z
+constructor:
+  MWZ.SyncedPast.Tracks.mk {a : Bool} {r : ℝ} {U : MWZ.SyncedPast.Family} {F : MWZ.BDOrderBC.Hol}
+    (grade : MWZ.BDOrderBC.Grade a F r) (error : MWZ.SyncedPast.Err a r fun θ T z => U θ T z - F z) :
+    MWZ.SyncedPast.Tracks a r U F
+inductive MWZ.SyncedPast.Err : Bool → ℝ → MWZ.SyncedPast.Family → Prop
+number of parameters: 2
+constructors:
+MWZ.SyncedPast.Err.atom : ∀ {a : Bool} {r : ℝ} {c : MWZ.SyncedPast.Coeff} {F : MWZ.BDOrderBC.Hol} {d s : ℝ},
+  MWZ.SyncedPast.Rate c d →
+    d < 0 → MWZ.BDOrderBC.Grade a F s → d + s ≤ r → MWZ.SyncedPast.Err a r fun θ T z => c θ T * F z
+MWZ.SyncedPast.Err.zero : ∀ {a : Bool} {r : ℝ}, MWZ.SyncedPast.Err a r fun x x_1 x_2 => 0
+MWZ.SyncedPast.Err.plus : ∀ {a : Bool} {r : ℝ} {U V : MWZ.SyncedPast.Family},
+  MWZ.SyncedPast.Err a r U → MWZ.SyncedPast.Err a r V → MWZ.SyncedPast.Err a r fun θ T z => U θ T z + V θ T z
+def MWZ.SyncedPast.Rate : MWZ.SyncedPast.Coeff → ℝ → Prop :=
+fun c r =>
+  ∀ (d : ℝ), 0 < d → ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0, ∀ᶠ (T : ℝ) in Filter.atBot, ‖c θ T‖ ≤ Real.exp ((r + d) * θ * -T)
+MWZ.CommonOrder.results : ∀ (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave),
+  @Eq Complex
+      (g
+        (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+      (@Neg.neg Complex Complex.instNeg (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))) →
+    @Ne Real p.α (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) p.l →
+        And (MWZ.CommonOrder.Verified D p g pot)
+          (And
+            (∀ (n : Real),
+              @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) n →
+                MWZ.CommonOrder.Verified D (MWZ.Central.scale p n) g pot)
+            (@LT.lt Real Real.instLT p.m p.l →
+              ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : Nat), MWZ.Central.Leading D p K j))
+'MWZ.CommonOrder.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive MWZ.CommonOrder.Route : Type
+number of parameters: 0
+constructors:
+MWZ.CommonOrder.Route.lateFirst : MWZ.CommonOrder.Route
+MWZ.CommonOrder.Route.pastFirst : MWZ.CommonOrder.Route
+MWZ.CommonOrder.Route.switchBeforeLate : MWZ.CommonOrder.Route
+MWZ.CommonOrder.Route.linked : MWZ.CommonOrder.Route
+MWZ.CommonOrder.Route.bd : MWZ.CommonOrder.Route
+def MWZ.CommonOrder.read : MWZ.CommonOrder.Route → MWZ.Orders.Field → MWZ.Orders.Field → ℂ :=
+fun r F G =>
+  match r with
+  | MWZ.CommonOrder.Route.lateFirst =>
+    MWZ.Spectrum.pos0.limUnder fun e => Filter.atBot.limUnder fun T => Clock.Bulk.future.limUnder fun b => F e (T, b)
+  | MWZ.CommonOrder.Route.pastFirst =>
+    MWZ.Spectrum.pos0.limUnder fun e => Clock.Bulk.future.limUnder fun b => Filter.atBot.limUnder fun T => F e (T, b)
+  | MWZ.CommonOrder.Route.switchBeforeLate =>
+    Clock.Bulk.future.limUnder fun b => MWZ.Spectrum.pos0.limUnder fun e => Filter.atBot.limUnder fun T => F e (T, b)
+  | MWZ.CommonOrder.Route.linked =>
+    MWZ.Spectrum.pos0.limUnder fun e => MWZ.Spectrum.pos0.limUnder fun t => F e (MWZ.Orders.diagonal t)
+  | MWZ.CommonOrder.Route.bd =>
+    Clock.Bulk.future.limUnder fun b => MWZ.Spectrum.pos0.limUnder fun θ => Filter.atBot.limUnder fun T => G θ (T, b)
+def MWZ.CommonOrder.collapsed : MWZ.CommonOrder.Route → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → ℝ → ℂ :=
+fun r p X q => MWZ.CommonOrder.read r (MWZ.CommonA.fromTree p (X q) q) (MWZ.CommonA.pure p (X q) q)
+def MWZ.CommonOrder.rawB : MWZ.CommonOrder.Route → MWZ.Central.Data → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → ℝ → ℂ :=
+fun r D p Z q => MWZ.CommonOrder.read r (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+def MWZ.CommonOrder.rawC : MWZ.CommonOrder.Route →
+  MWZ.Window.Model → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → ℂ :=
+fun r p i j s q => MWZ.CommonOrder.read r (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+def MWZ.CommonOrder.single : MWZ.CommonOrder.Route →
+  MWZ.Central.Data → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → ℝ → ℝ :=
+fun r D p Z q => MWZ.ExchangeSingle.prefactor D p * (MWZ.Spectrum.tone p.l q * MWZ.CommonOrder.rawB r D p Z q).re
+def MWZ.CommonOrder.squeezed : MWZ.CommonOrder.Route →
+  MWZ.Window.Model → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → ℂ :=
+fun r p i j s q =>
+  have V := MWZ.Spectrum.tone p.l q * (MWZ.ExchangeGradient.amplitude p * MWZ.CommonOrder.rawC r p i j s q);
+  V + (starRingEnd ℂ) V
+structure MWZ.CommonOrder.Signals (r : MWZ.CommonOrder.Route) (D : MWZ.Central.Data) (p : MWZ.Window.Model) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonOrder.Signals.a : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonOrder.collapsed r p X q = MWZ.General.read p (X q) q) ∧
+          Filter.Tendsto
+              (fun q =>
+                MWZ.CommonOrder.collapsed r p X q - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+              MWZ.Spectrum.pos0 (nhds 0) ∧
+            ∀ (j : ℕ),
+              Filter.Tendsto (fun q => MWZ.CommonOrder.collapsed r p X q - MWZ.Central.A (MWZ.General.setS D q) p j)
+                MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonOrder.Signals.b : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            let Z := MWZ.GeneralB.frame X s;
+            MWZ.CommonOrder.rawB r D p Z q = MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q) ∧
+          Filter.Tendsto (MWZ.CommonOuter.offsetB D p (MWZ.GeneralB.frame X s)) MWZ.Spectrum.pos0 (nhds 0) ∧
+            Filter.Tendsto
+                (fun q =>
+                  MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame X s) q -
+                    q ^ (3 / 2) *
+                      Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+                MWZ.Spectrum.pos0 (nhds 0) ∧
+              ∀ (K : MWZ.Window.Mom),
+                MWZ.Central.route D K →
+                  Filter.Tendsto
+                    (fun q =>
+                      MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame X s) q -
+                        q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+                    MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonOrder.Signals.dimensionalB : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.GeneralB.Dimensional D X →
+        Filter.Tendsto
+          (fun w =>
+            MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame (MWZ.GeneralB.normalized D X) (MWZ.GeneralB.fourth D X))
+                (w / MWZ.ExchangeSingle.total D) -
+              (w / MWZ.ExchangeSingle.total D) ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z w)
+          MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonOrder.Signals.c : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.CommonOrder.rawC r p i j s q = MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q) ∧
+            Filter.Tendsto (MWZ.CommonOuter.offsetC p i j) MWZ.Spectrum.pos0 (nhds 0) ∧
+              Filter.Tendsto
+                (fun q =>
+                  MWZ.CommonOrder.squeezed r p i j s q -
+                    ↑(q ^ (3 / 2) *
+                        Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+                MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonOrder.Signals.centralC : ∀ (i j s : ℝ → MWZ.Window.Vec),
+      MWZ.ExchangeSqueezed.Moving D.k i j s →
+        Filter.Tendsto (fun q => MWZ.CommonOrder.squeezed r p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+          MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.CommonOrder.Signals.mk {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+    (a :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonOrder.collapsed r p X q = MWZ.General.read p (X q) q) ∧
+            Filter.Tendsto
+                (fun q =>
+                  MWZ.CommonOrder.collapsed r p X q -
+                    ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+                MWZ.Spectrum.pos0 (nhds 0) ∧
+              ∀ (j : ℕ),
+                Filter.Tendsto (fun q => MWZ.CommonOrder.collapsed r p X q - MWZ.Central.A (MWZ.General.setS D q) p j)
+                  MWZ.Spectrum.pos0 (nhds 0))
+    (b :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              let Z := MWZ.GeneralB.frame X s;
+              MWZ.CommonOrder.rawB r D p Z q = MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q) ∧
+            Filter.Tendsto (MWZ.CommonOuter.offsetB D p (MWZ.GeneralB.frame X s)) MWZ.Spectrum.pos0 (nhds 0) ∧
+              Filter.Tendsto
+                  (fun q =>
+                    MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame X s) q -
+                      q ^ (3 / 2) *
+                        Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+                  MWZ.Spectrum.pos0 (nhds 0) ∧
+                ∀ (K : MWZ.Window.Mom),
+                  MWZ.Central.route D K →
+                    Filter.Tendsto
+                      (fun q =>
+                        MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame X s) q -
+                          q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+                      MWZ.Spectrum.pos0 (nhds 0))
+    (dimensionalB :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.GeneralB.Dimensional D X →
+          Filter.Tendsto
+            (fun w =>
+              MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame (MWZ.GeneralB.normalized D X) (MWZ.GeneralB.fourth D X))
+                  (w / MWZ.ExchangeSingle.total D) -
+                (w / MWZ.ExchangeSingle.total D) ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z w)
+            MWZ.Spectrum.pos0 (nhds 0))
+    (c :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+                MWZ.CommonOrder.rawC r p i j s q =
+                  MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q) ∧
+              Filter.Tendsto (MWZ.CommonOuter.offsetC p i j) MWZ.Spectrum.pos0 (nhds 0) ∧
+                Filter.Tendsto
+                  (fun q =>
+                    MWZ.CommonOrder.squeezed r p i j s q -
+                      ↑(q ^ (3 / 2) *
+                          Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+                  MWZ.Spectrum.pos0 (nhds 0))
+    (centralC :
+      ∀ (i j s : ℝ → MWZ.Window.Vec),
+        MWZ.ExchangeSqueezed.Moving D.k i j s →
+          Filter.Tendsto (fun q => MWZ.CommonOrder.squeezed r p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+            MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonOrder.Signals r D p
+structure MWZ.CommonOrder.Verified (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
+  (pot : Clock.Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.CommonOrder.Verified.verifiedSurface : MWZ.CommonEnd.Predictions D p g pot
+  MWZ.CommonOrder.Verified.routes : ∀ (r : MWZ.CommonOrder.Route), MWZ.CommonOrder.Signals r D p
+constructor:
+  MWZ.CommonOrder.Verified.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (verifiedSurface : MWZ.CommonEnd.Predictions D p g pot)
+    (routes : ∀ (r : MWZ.CommonOrder.Route), MWZ.CommonOrder.Signals r D p) : MWZ.CommonOrder.Verified D p g pot
+MWZ.CommonEnd.results : ∀ (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave),
+  @Eq Complex
+      (g
+        (@OfNat.ofNat (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯ (nat_lit 0))))
+      (@Neg.neg Complex Complex.instNeg (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))) →
+    @Ne Real p.α (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) →
+      @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) p.l →
+        And (MWZ.CommonEnd.Predictions D p g pot)
+          (And
+            (∀ (n : Real),
+              @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) n →
+                MWZ.CommonEnd.Predictions D (MWZ.Central.scale p n) g pot)
+            (@LT.lt Real Real.instLT p.m p.l →
+              ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : Nat), MWZ.Central.Leading D p K j))
+'MWZ.CommonEnd.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure MWZ.Window.Model : Type
+number of parameters: 0
+fields:
+  MWZ.Window.Model.α : ℝ
+  MWZ.Window.Model.Λ : ℝ
+  MWZ.Window.Model.c : ℝ
+  MWZ.Window.Model.l : ℝ
+  MWZ.Window.Model.M2 : ℝ
+  MWZ.Window.Model.scale_pos : 0 < self.Λ
+  MWZ.Window.Model.principal : 9 / 4 < self.M2 + (1 - self.c) * self.l ^ 2
+constructor:
+  MWZ.Window.Model.mk (α Λ c l M2 : ℝ) (scale_pos : 0 < Λ) (principal : 9 / 4 < M2 + (1 - c) * l ^ 2) : MWZ.Window.Model
+structure MWZ.Central.Data : Type
+number of parameters: 0
+fields:
+  MWZ.Central.Data.k : ℝ
+  MWZ.Central.Data.t : ℝ
+  MWZ.Central.Data.s : ℝ
+  MWZ.Central.Data.x : ℝ
+  MWZ.Central.Data.y : ℝ
+  MWZ.Central.Data.z : ℝ
+  MWZ.Central.Data.r : ℝ
+  MWZ.Central.Data.hk : 0 < self.k
+  MWZ.Central.Data.ht : 0 < self.t
+  MWZ.Central.Data.hs : 0 < self.s
+  MWZ.Central.Data.hx : 0 < self.x
+  MWZ.Central.Data.hy : 0 < self.y
+  MWZ.Central.Data.hz : 0 < self.z
+  MWZ.Central.Data.hr : 0 < self.r
+  MWZ.Central.Data.ax : 2 * (self.x / (self.x + self.y + self.z)) < 1
+  MWZ.Central.Data.ay : 2 * (self.y / (self.x + self.y + self.z)) < 1
+  MWZ.Central.Data.az : 2 * (self.z / (self.x + self.y + self.z)) < 1
+constructor:
+  MWZ.Central.Data.mk (k t s x y z r : ℝ) (hk : 0 < k) (ht : 0 < t) (hs : 0 < s) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (hr : 0 < r) (ax : 2 * (x / (x + y + z)) < 1) (ay : 2 * (y / (x + y + z)) < 1) (az : 2 * (z / (x + y + z)) < 1) :
+    MWZ.Central.Data
+def MWZ.Central.route : MWZ.Central.Data → MWZ.Window.Mom → Prop :=
+fun D K =>
+  have S := D.x + D.y + D.z;
+  MWZ.Attach.Triplet K (D.x / S) (D.y / S) (D.z / S) ∧ K 0 + K 1 + K 2 = 0
+structure MWZ.General.Verified (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) :
+  Prop
+number of parameters: 4
+fields:
+  MWZ.General.Verified.paths : MWZ.General.Inputs D p g pot
+  MWZ.General.Verified.projected : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        MWZ.General.PairSelection X ∧ ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.General.Recovery p (X s) s
+  MWZ.General.Verified.protocol : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X → ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.General.Protocol.Same p (X s) s
+  MWZ.General.Verified.allHardBands : MWZ.General.Uniform p
+  MWZ.General.Verified.orderedLimit : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X → MWZ.GeneralOrder.Reference p X (MWZ.Probe.Geometry.quad D.k D.t 0)
+  MWZ.General.Verified.movingReference : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X → MWZ.GeneralOrder.MovingReference p X (MWZ.Probe.Geometry.quad D.k D.t 0)
+  MWZ.General.Verified.units : ↑(MWZ.ExchangeSingle.prefactor D p) *
+              Clock.Bulk.SK.Triangle.norm (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+                (D.z / MWZ.ExchangeSingle.total D) *
+            MWZ.Attach.norm p /
+          MWZ.External.pref p =
+        2 / ↑(MWZ.ExchangeSingle.total D) ^ 9 ∧
+      MWZ.ExchangeGradient.amplitude p * (↑p.Λ ^ 2 / (Complex.I * ↑p.α)) / MWZ.External.pref p = 1
+  MWZ.General.Verified.physicalB : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.GeneralB.Dimensional D X → MWZ.GeneralB.PhysicalResult D p X
+  MWZ.General.Verified.cyclic : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+          ∀ (w : Clock.Bulk.Cutoffs),
+            MWZ.Window.orders (MWZ.Selection.selected MWZ.Selection.fourth MWZ.Link.full) w p p.BG
+                (MWZ.General.withSoft (MWZ.GeneralB.keep X q) (s q)) =
+              MWZ.Window.integrals MWZ.GeneralB.cyclicLedger w p (MWZ.Attach.route (MWZ.GeneralB.frame X s q) q)
+  MWZ.General.Verified.single : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        MWZ.GeneralB.Fourth X s ∧
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.General.WickEquivalent (MWZ.Attach.route (MWZ.GeneralB.frame X s q) q)
+                (MWZ.General.withSoft (MWZ.GeneralB.keep X q) (s q))) ∧
+            MWZ.GeneralB.Signal D p (MWZ.GeneralB.frame X s) ∧
+              ∀ (K : MWZ.Window.Mom),
+                MWZ.Central.route D K →
+                  Filter.Tendsto
+                    (fun q =>
+                      MWZ.ExchangeSingle.observable D p p.BG (MWZ.GeneralB.frame X s) q -
+                        q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+                    MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Verified.endsB : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s → ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.GeneralB.EndsAt p (MWZ.GeneralB.frame X s q) q
+  MWZ.General.Verified.hardBandC : MWZ.GeneralC.Uniform p
+  MWZ.General.Verified.squeezed : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          MWZ.General.Third i j s ∧
+            MWZ.ExchangeGradient.Combined p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) R ∧
+              Filter.Tendsto
+                (fun q =>
+                  MWZ.ExchangeGradient.sumC p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) q -
+                    ↑(q ^ (3 / 2) *
+                        Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+                MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.General.Verified.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (paths : MWZ.General.Inputs D p g pot)
+    (projected :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          MWZ.General.PairSelection X ∧ ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.General.Recovery p (X s) s)
+    (protocol :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X → ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.General.Protocol.Same p (X s) s)
+    (allHardBands : MWZ.General.Uniform p)
+    (orderedLimit :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X → MWZ.GeneralOrder.Reference p X (MWZ.Probe.Geometry.quad D.k D.t 0))
+    (movingReference :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X → MWZ.GeneralOrder.MovingReference p X (MWZ.Probe.Geometry.quad D.k D.t 0))
+    (units :
+      ↑(MWZ.ExchangeSingle.prefactor D p) *
+                Clock.Bulk.SK.Triangle.norm (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+                  (D.z / MWZ.ExchangeSingle.total D) *
+              MWZ.Attach.norm p /
+            MWZ.External.pref p =
+          2 / ↑(MWZ.ExchangeSingle.total D) ^ 9 ∧
+        MWZ.ExchangeGradient.amplitude p * (↑p.Λ ^ 2 / (Complex.I * ↑p.α)) / MWZ.External.pref p = 1)
+    (physicalB : ∀ (X : ℝ → MWZ.Window.Mom), MWZ.GeneralB.Dimensional D X → MWZ.GeneralB.PhysicalResult D p X)
+    (cyclic :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            ∀ (w : Clock.Bulk.Cutoffs),
+              MWZ.Window.orders (MWZ.Selection.selected MWZ.Selection.fourth MWZ.Link.full) w p p.BG
+                  (MWZ.General.withSoft (MWZ.GeneralB.keep X q) (s q)) =
+                MWZ.Window.integrals MWZ.GeneralB.cyclicLedger w p (MWZ.Attach.route (MWZ.GeneralB.frame X s q) q))
+    (single :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          MWZ.GeneralB.Fourth X s ∧
+            (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+                MWZ.General.WickEquivalent (MWZ.Attach.route (MWZ.GeneralB.frame X s q) q)
+                  (MWZ.General.withSoft (MWZ.GeneralB.keep X q) (s q))) ∧
+              MWZ.GeneralB.Signal D p (MWZ.GeneralB.frame X s) ∧
+                ∀ (K : MWZ.Window.Mom),
+                  MWZ.Central.route D K →
+                    Filter.Tendsto
+                      (fun q =>
+                        MWZ.ExchangeSingle.observable D p p.BG (MWZ.GeneralB.frame X s) q -
+                          q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+                      MWZ.Spectrum.pos0 (nhds 0))
+    (endsB :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s → ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.GeneralB.EndsAt p (MWZ.GeneralB.frame X s q) q)
+    (hardBandC : MWZ.GeneralC.Uniform p)
+    (squeezed :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            MWZ.General.Third i j s ∧
+              MWZ.ExchangeGradient.Combined p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) R ∧
+                Filter.Tendsto
+                  (fun q =>
+                    MWZ.ExchangeGradient.sumC p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) q -
+                      ↑(q ^ (3 / 2) *
+                          Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+                  MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.General.Verified D p g pot
+structure MWZ.General.Inputs (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) :
+  Prop
+number of parameters: 4
+fields:
+  MWZ.General.Inputs.built : MWZ.Exchange.Verified D p g pot
+  MWZ.General.Inputs.anyCollapsed : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X → MWZ.General.Result p D.k D.t X
+  MWZ.General.Inputs.A : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        ∀ (n : ℕ),
+          Filter.Tendsto (fun q => MWZ.General.read p (X q) q - MWZ.Central.A (MWZ.General.setS D q) p n)
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Inputs.B : ∀ (K : MWZ.Window.Mom) (X : ℝ → MWZ.Window.Mom),
+      MWZ.Central.route D K →
+        MWZ.ExchangeBox.PhysicalPath X K →
+          Filter.Tendsto
+            (fun q =>
+              MWZ.ExchangeSingle.observable D p p.BG X q -
+                q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Inputs.C : ∀ (i j s : ℝ → MWZ.Window.Vec),
+      MWZ.ExchangeSqueezed.Moving D.k i j s →
+        Filter.Tendsto
+          (fun q =>
+            MWZ.ExchangeGradient.sumC p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) q -
+              ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+          MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.General.Inputs.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (built : MWZ.Exchange.Verified D p g pot)
+    (anyCollapsed : ∀ (X : ℝ → MWZ.Window.Mom), MWZ.General.Path D.k D.t X → MWZ.General.Result p D.k D.t X)
+    (A :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          ∀ (n : ℕ),
+            Filter.Tendsto (fun q => MWZ.General.read p (X q) q - MWZ.Central.A (MWZ.General.setS D q) p n)
+              MWZ.Spectrum.pos0 (nhds 0))
+    (B :
+      ∀ (K : MWZ.Window.Mom) (X : ℝ → MWZ.Window.Mom),
+        MWZ.Central.route D K →
+          MWZ.ExchangeBox.PhysicalPath X K →
+            Filter.Tendsto
+              (fun q =>
+                MWZ.ExchangeSingle.observable D p p.BG X q -
+                  q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+              MWZ.Spectrum.pos0 (nhds 0))
+    (C :
+      ∀ (i j s : ℝ → MWZ.Window.Vec),
+        MWZ.ExchangeSqueezed.Moving D.k i j s →
+          Filter.Tendsto
+            (fun q =>
+              MWZ.ExchangeGradient.sumC p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) q -
+                ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+            MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.General.Inputs D p g pot
+structure MWZ.Exchange.Verified (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) :
+  Prop
+number of parameters: 4
+fields:
+  MWZ.Exchange.Verified.tree : MWZ.Central.Verified D p g pot
+  MWZ.Exchange.Verified.collapsed : MWZ.Exchange.BothEnds p (MWZ.Probe.Geometry.quad D.k D.t)
+  MWZ.Exchange.Verified.collapsedOrder : MWZ.ExchangeDiff.PhysicalOrder p D.k D.t
+  MWZ.Exchange.Verified.collapsedRead : MWZ.ExchangeDiff.Restored p D.k D.t
+  MWZ.Exchange.Verified.collapsedEnds : MWZ.ExchangeDiff.OrderedEnds p D.k D.t
+  MWZ.Exchange.Verified.softMoments : ∀ (P : Bool → Clock.Wave),
+      MWZ.External.Physical p P → MWZ.ExchangeAbel.Prepared p P
+  MWZ.Exchange.Verified.weightedMoments : ∀ (P : Bool → Clock.Wave),
+      MWZ.External.Physical p P → ∀ (z : ℂ), z.re = 0 → MWZ.ExchangeAbel.General p P z
+  MWZ.Exchange.Verified.squeezedAll : MWZ.ExchangeSqueezed.AllPaths D p
+  MWZ.Exchange.Verified.directLate : MWZ.ExchangeLate.Both p
+  MWZ.Exchange.Verified.ray : MWZ.Exchange.PastOnly D p
+  MWZ.Exchange.Verified.contact : MWZ.Exchange.Reference p
+  MWZ.Exchange.Verified.externalPast : MWZ.ExchangeBox.AllPast p p.BG
+  MWZ.Exchange.Verified.externalEnds : MWZ.ExchangeBox.AllEnds p p.BG
+  MWZ.Exchange.Verified.squeezedEnds : MWZ.ExchangeArm.AllEnds p p.BG
+  MWZ.Exchange.Verified.externalConserving : MWZ.ExchangeBox.Conserving D p p.BG
+  MWZ.Exchange.Verified.squeezedConserving : MWZ.ExchangeSqueezed.Verified D p
+  MWZ.Exchange.Verified.squeezedPaths : MWZ.ExchangeSqueezed.AllMovingEnds p p.BG
+  MWZ.Exchange.Verified.squeezedFinite : MWZ.ExchangeArm.MovingDirect p p.BG
+  MWZ.Exchange.Verified.externalFinite : ∀ (K : MWZ.Window.Mom) (i j k v : ℝ),
+      MWZ.Attach.Triplet K i j k →
+        i + j + k = 1 →
+          v ^ 2 = p.m ^ 2 →
+            ∀ (X : ℝ → MWZ.Window.Mom), MWZ.ExchangeBox.PhysicalPath X K → MWZ.ExchangeDirect.Placed p p.BG K v i j k X
+  MWZ.Exchange.Verified.innerLines : MWZ.ExchangeBox.InnerPaths D p
+  MWZ.Exchange.Verified.externalOrder : ∀ (K : MWZ.Window.Mom) (i j k v : ℝ),
+      MWZ.Attach.Triplet K i j k →
+        i + j + k = 1 →
+          v ^ 2 = p.m ^ 2 →
+            ∀ (X : ℝ → MWZ.Window.Mom),
+              MWZ.ExchangeBox.PhysicalPath X K → MWZ.ExchangeDirect.OrderedD p p.BG K v i j k X
+  MWZ.Exchange.Verified.squeezedOrder : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          ∀ (v : ℝ), v ^ 2 = p.m ^ 2 → MWZ.ExchangeArm.OrderedDirect p p.BG i j s R v
+  MWZ.Exchange.Verified.squeezedGradient : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s → ∀ (v : ℝ), v ^ 2 = p.m ^ 2 → MWZ.ExchangeGradient.Ordered p p.BG i j s R v
+  MWZ.Exchange.Verified.squeezedRead : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          MWZ.ExchangeGradient.Combined p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) R
+  MWZ.Exchange.Verified.singleRead : ∀ (K : MWZ.Window.Mom) (X : ℝ → MWZ.Window.Mom),
+      MWZ.Central.route D K → MWZ.ExchangeBox.PhysicalPath X K → MWZ.ExchangeSingle.Combined D p p.BG K X
+constructor:
+  MWZ.Exchange.Verified.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (tree : MWZ.Central.Verified D p g pot) (collapsed : MWZ.Exchange.BothEnds p (MWZ.Probe.Geometry.quad D.k D.t))
+    (collapsedOrder : MWZ.ExchangeDiff.PhysicalOrder p D.k D.t) (collapsedRead : MWZ.ExchangeDiff.Restored p D.k D.t)
+    (collapsedEnds : MWZ.ExchangeDiff.OrderedEnds p D.k D.t)
+    (softMoments : ∀ (P : Bool → Clock.Wave), MWZ.External.Physical p P → MWZ.ExchangeAbel.Prepared p P)
+    (weightedMoments :
+      ∀ (P : Bool → Clock.Wave), MWZ.External.Physical p P → ∀ (z : ℂ), z.re = 0 → MWZ.ExchangeAbel.General p P z)
+    (squeezedAll : MWZ.ExchangeSqueezed.AllPaths D p) (directLate : MWZ.ExchangeLate.Both p)
+    (ray : MWZ.Exchange.PastOnly D p) (contact : MWZ.Exchange.Reference p)
+    (externalPast : MWZ.ExchangeBox.AllPast p p.BG) (externalEnds : MWZ.ExchangeBox.AllEnds p p.BG)
+    (squeezedEnds : MWZ.ExchangeArm.AllEnds p p.BG) (externalConserving : MWZ.ExchangeBox.Conserving D p p.BG)
+    (squeezedConserving : MWZ.ExchangeSqueezed.Verified D p) (squeezedPaths : MWZ.ExchangeSqueezed.AllMovingEnds p p.BG)
+    (squeezedFinite : MWZ.ExchangeArm.MovingDirect p p.BG)
+    (externalFinite :
+      ∀ (K : MWZ.Window.Mom) (i j k v : ℝ),
+        MWZ.Attach.Triplet K i j k →
+          i + j + k = 1 →
+            v ^ 2 = p.m ^ 2 →
+              ∀ (X : ℝ → MWZ.Window.Mom),
+                MWZ.ExchangeBox.PhysicalPath X K → MWZ.ExchangeDirect.Placed p p.BG K v i j k X)
+    (innerLines : MWZ.ExchangeBox.InnerPaths D p)
+    (externalOrder :
+      ∀ (K : MWZ.Window.Mom) (i j k v : ℝ),
+        MWZ.Attach.Triplet K i j k →
+          i + j + k = 1 →
+            v ^ 2 = p.m ^ 2 →
+              ∀ (X : ℝ → MWZ.Window.Mom),
+                MWZ.ExchangeBox.PhysicalPath X K → MWZ.ExchangeDirect.OrderedD p p.BG K v i j k X)
+    (squeezedOrder :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            ∀ (v : ℝ), v ^ 2 = p.m ^ 2 → MWZ.ExchangeArm.OrderedDirect p p.BG i j s R v)
+    (squeezedGradient :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            ∀ (v : ℝ), v ^ 2 = p.m ^ 2 → MWZ.ExchangeGradient.Ordered p p.BG i j s R v)
+    (squeezedRead :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            MWZ.ExchangeGradient.Combined p p.BG i j s (MWZ.ExchangeSqueezed.integratedU p p.BG i j s) R)
+    (singleRead :
+      ∀ (K : MWZ.Window.Mom) (X : ℝ → MWZ.Window.Mom),
+        MWZ.Central.route D K → MWZ.ExchangeBox.PhysicalPath X K → MWZ.ExchangeSingle.Combined D p p.BG K X) :
+    MWZ.Exchange.Verified D p g pot
+def MWZ.Central.Leading : MWZ.Central.Data → MWZ.Window.Model → MWZ.Window.Mom → ℕ → Prop :=
+fun D p K j =>
+  Filter.Tendsto (fun n => n * ((MWZ.Central.A D (MWZ.Central.scale p n) j).re - MWZ.Central.leadingA D p n))
+      Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (fun n => n * ((MWZ.Central.B D (MWZ.Central.scale p n) K).re - MWZ.Central.leadingB D p n))
+        Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun n => n ^ 2 * ((MWZ.Central.C D (MWZ.Central.scale p n) D.s).re - MWZ.Central.leadingC D p n))
+        Filter.atTop (nhds 0)
+structure MWZ.General.Path (k l : ℝ) (X : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.General.Path.physical : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+      X s 0 + X s 1 + (X s 2 + X s 3) = 0 ∧ MWZ.Window.mag (X s 0 + X s 1) = s
+  MWZ.General.Path.left : Filter.Tendsto (fun s => MWZ.Window.mag (X s 0) + MWZ.Window.mag (X s 1)) MWZ.Spectrum.pos0
+      (nhds (k + k))
+  MWZ.General.Path.right : Filter.Tendsto (fun s => MWZ.Window.mag (X s 2) + MWZ.Window.mag (X s 3)) MWZ.Spectrum.pos0
+      (nhds (l + l))
+constructor:
+  MWZ.General.Path.mk {k l : ℝ} {X : ℝ → MWZ.Window.Mom}
+    (physical :
+      ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, X s 0 + X s 1 + (X s 2 + X s 3) = 0 ∧ MWZ.Window.mag (X s 0 + X s 1) = s)
+    (left : Filter.Tendsto (fun s => MWZ.Window.mag (X s 0) + MWZ.Window.mag (X s 1)) MWZ.Spectrum.pos0 (nhds (k + k)))
+    (right :
+      Filter.Tendsto (fun s => MWZ.Window.mag (X s 2) + MWZ.Window.mag (X s 3)) MWZ.Spectrum.pos0 (nhds (l + l))) :
+    MWZ.General.Path k l X
+def MWZ.General.Uniform : MWZ.Window.Model → Prop :=
+fun p =>
+  ∀ (d D : ℝ),
+    0 < d →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+            ∀ (K : MWZ.Window.Mom),
+              MWZ.General.admissible d D s K →
+                MWZ.General.Fixed p K s ∧
+                  MWZ.General.Recovery p K s ∧ ‖MWZ.General.read p K s - MWZ.General.actual p K s‖ < ε
+def MWZ.General.admissible : ℝ → ℝ → ℝ → MWZ.Window.Mom → Prop :=
+fun d D s K =>
+  MWZ.General.means K ∈ Set.Icc d D ×ˢ Set.Icc d D ∧ K 0 + K 1 + (K 2 + K 3) = 0 ∧ MWZ.Window.mag (K 0 + K 1) = s
+structure MWZ.General.PairSelection (X : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 1
+fields:
+  MWZ.General.PairSelection.wick : ∀ i ∈ MWZ.Link.ledger,
+      ∀ (u : Equiv.Perm (Fin (i.job 0).n)),
+        i ∈ MWZ.Window.collapsed ↔
+          MWZ.Selection.fromWick MWZ.Selection.pair (i.job 0).L (i.job 0).side (i.job 0).both i.place u
+  MWZ.General.PairSelection.cuts : ∀ i ∈ MWZ.Link.ledger,
+      ∀ G ∈ (i.job 0).L.target,
+        MWZ.Window.useGraph (i.job 0).both G = true →
+          (i ∈ MWZ.Window.collapsed ↔ MWZ.Selection.cut MWZ.Selection.pair i.place G) ∧
+            (i ∈ MWZ.Selection.rest MWZ.Selection.pair MWZ.Link.ledger ↔
+                ¬MWZ.Selection.cut MWZ.Selection.pair i.place G) ∧
+              (i ∈ MWZ.Window.collapsed ↔
+                ∃ a r x y,
+                  List.filter (MWZ.Window.passes a) G = [MWZ.Window.Bond.link r x y] ∧
+                    List.Perm (MWZ.Selection.labels i.place a G) MWZ.Selection.pair ∧ MWZ.General.PairLine X i r)
+  MWZ.General.PairSelection.routes : ∀ i ∈ MWZ.Link.ledger,
+      ∀ G ∈ (i.job 0).L.target,
+        MWZ.Window.useGraph (i.job 0).both G = true →
+          ∀ (a : Fin (i.job 0).n → Bool) (r : ℕ) (x y : Fin (i.job 0).n),
+            List.filter (MWZ.Window.passes a) G = [MWZ.Window.Bond.link r x y] →
+              List.Perm (MWZ.Selection.labels i.place a G) MWZ.Selection.pair → MWZ.General.PairLine X i r
+constructor:
+  MWZ.General.PairSelection.mk {X : ℝ → MWZ.Window.Mom}
+    (wick :
+      ∀ i ∈ MWZ.Link.ledger,
+        ∀ (u : Equiv.Perm (Fin (i.job 0).n)),
+          i ∈ MWZ.Window.collapsed ↔
+            MWZ.Selection.fromWick MWZ.Selection.pair (i.job 0).L (i.job 0).side (i.job 0).both i.place u)
+    (cuts :
+      ∀ i ∈ MWZ.Link.ledger,
+        ∀ G ∈ (i.job 0).L.target,
+          MWZ.Window.useGraph (i.job 0).both G = true →
+            (i ∈ MWZ.Window.collapsed ↔ MWZ.Selection.cut MWZ.Selection.pair i.place G) ∧
+              (i ∈ MWZ.Selection.rest MWZ.Selection.pair MWZ.Link.ledger ↔
+                  ¬MWZ.Selection.cut MWZ.Selection.pair i.place G) ∧
+                (i ∈ MWZ.Window.collapsed ↔
+                  ∃ a r x y,
+                    List.filter (MWZ.Window.passes a) G = [MWZ.Window.Bond.link r x y] ∧
+                      List.Perm (MWZ.Selection.labels i.place a G) MWZ.Selection.pair ∧ MWZ.General.PairLine X i r))
+    (routes :
+      ∀ i ∈ MWZ.Link.ledger,
+        ∀ G ∈ (i.job 0).L.target,
+          MWZ.Window.useGraph (i.job 0).both G = true →
+            ∀ (a : Fin (i.job 0).n → Bool) (r : ℕ) (x y : Fin (i.job 0).n),
+              List.filter (MWZ.Window.passes a) G = [MWZ.Window.Bond.link r x y] →
+                List.Perm (MWZ.Selection.labels i.place a G) MWZ.Selection.pair → MWZ.General.PairLine X i r) :
+    MWZ.General.PairSelection X
+structure MWZ.General.Result (p : MWZ.Window.Model) (k l : ℝ) (X : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 4
+fields:
+  MWZ.General.Result.orderedEnds : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.General.Fixed p (X s) s
+  MWZ.General.Result.fullError : Filter.Tendsto (fun s => MWZ.GeneralDiff.value p (X s) s) MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Result.branches : ∃ j r, MWZ.Window.mag j = k ∧ MWZ.Window.mag r = l ∧ MWZ.General.Components p X j r
+  MWZ.General.Result.finite : Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.General.printed p k l s)
+      MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Result.varying : Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.General.actual p (X s) s)
+      MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Result.sampled : ∀ (n : ℕ),
+      Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.ExchangeDiff.restoredTree p k l n s) MWZ.Spectrum.pos0
+        (nhds 0)
+  MWZ.General.Result.unsampled : ∀ (n : ℕ),
+      Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.Central.wave p n (MWZ.Probe.Geometry.quad k l 0) s)
+        MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.General.Result.mk {p : MWZ.Window.Model} {k l : ℝ} {X : ℝ → MWZ.Window.Mom}
+    (orderedEnds : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.General.Fixed p (X s) s)
+    (fullError : Filter.Tendsto (fun s => MWZ.GeneralDiff.value p (X s) s) MWZ.Spectrum.pos0 (nhds 0))
+    (branches : ∃ j r, MWZ.Window.mag j = k ∧ MWZ.Window.mag r = l ∧ MWZ.General.Components p X j r)
+    (finite :
+      Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.General.printed p k l s) MWZ.Spectrum.pos0 (nhds 0))
+    (varying :
+      Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.General.actual p (X s) s) MWZ.Spectrum.pos0 (nhds 0))
+    (sampled :
+      ∀ (n : ℕ),
+        Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.ExchangeDiff.restoredTree p k l n s) MWZ.Spectrum.pos0
+          (nhds 0))
+    (unsampled :
+      ∀ (n : ℕ),
+        Filter.Tendsto (fun s => MWZ.General.read p (X s) s - MWZ.Central.wave p n (MWZ.Probe.Geometry.quad k l 0) s)
+          MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.General.Result p k l X
+structure MWZ.General.Fixed (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (s : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.General.Fixed.ledger : ∀ (w : Clock.Bulk.Cutoffs), MWZ.GeneralDyson.Readout w p p.BG K s
+  MWZ.General.Fixed.identity : ∀ (w : Clock.Bulk.Cutoffs),
+      MWZ.Window.orders (MWZ.Selection.selected MWZ.Selection.pair MWZ.Link.ledger) w p p.BG K =
+        MWZ.Sample.error p K s 0 0 w + MWZ.General.cut w p K s + MWZ.General.ordered w p K
+  MWZ.General.Fixed.terms : ∀ (w : Clock.Bulk.Cutoffs) (i j : MWZ.Window.Vec) (q a : Bool) (v : ℝ),
+      MWZ.General.placed p i j q w a v = MWZ.Window.Split.rawAt w p i j q a v + MWZ.General.fix p i j q w a v ∧
+        (0 < MWZ.Window.mag j →
+            MWZ.General.mix w p i j q a v = ∫ (t : ℝ), MWZ.General.piece p i j q a v w t ∂MWZ.Window.window w) ∧
+          MWZ.Window.Split.triplet w p i j q a v = ∫ (t : ℝ), MWZ.General.directFn p i j q a v t ∂MWZ.Window.window w
+  MWZ.General.Fixed.left : MWZ.General.armOK p (K 0) (K 1)
+  MWZ.General.Fixed.right : MWZ.General.armOK p (K 2) (K 3)
+  MWZ.General.Fixed.restored : Clock.InIn.Evaluates (MWZ.General.atEnds p K s) (MWZ.General.rect p K s)
+  MWZ.General.Fixed.physical : ∃ L,
+      (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+          (∀ (x : ℝ),
+              0 < x →
+                Filter.Tendsto (fun y => MWZ.General.raw p K s e x y + MWZ.General.atEnds p K s e x) Filter.atBot
+                  (nhds (MWZ.General.stage p K s e x))) ∧
+            Filter.Tendsto (MWZ.General.stage p K s e) MWZ.Spectrum.pos0 (nhds (L e))) ∧
+        Filter.Tendsto L MWZ.Spectrum.pos0 (nhds (MWZ.General.read p K s))
+constructor:
+  MWZ.General.Fixed.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {s : ℝ}
+    (ledger : ∀ (w : Clock.Bulk.Cutoffs), MWZ.GeneralDyson.Readout w p p.BG K s)
+    (identity :
+      ∀ (w : Clock.Bulk.Cutoffs),
+        MWZ.Window.orders (MWZ.Selection.selected MWZ.Selection.pair MWZ.Link.ledger) w p p.BG K =
+          MWZ.Sample.error p K s 0 0 w + MWZ.General.cut w p K s + MWZ.General.ordered w p K)
+    (terms :
+      ∀ (w : Clock.Bulk.Cutoffs) (i j : MWZ.Window.Vec) (q a : Bool) (v : ℝ),
+        MWZ.General.placed p i j q w a v = MWZ.Window.Split.rawAt w p i j q a v + MWZ.General.fix p i j q w a v ∧
+          (0 < MWZ.Window.mag j →
+              MWZ.General.mix w p i j q a v = ∫ (t : ℝ), MWZ.General.piece p i j q a v w t ∂MWZ.Window.window w) ∧
+            MWZ.Window.Split.triplet w p i j q a v = ∫ (t : ℝ), MWZ.General.directFn p i j q a v t ∂MWZ.Window.window w)
+    (left : MWZ.General.armOK p (K 0) (K 1)) (right : MWZ.General.armOK p (K 2) (K 3))
+    (restored : Clock.InIn.Evaluates (MWZ.General.atEnds p K s) (MWZ.General.rect p K s))
+    (physical :
+      ∃ L,
+        (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+            (∀ (x : ℝ),
+                0 < x →
+                  Filter.Tendsto (fun y => MWZ.General.raw p K s e x y + MWZ.General.atEnds p K s e x) Filter.atBot
+                    (nhds (MWZ.General.stage p K s e x))) ∧
+              Filter.Tendsto (MWZ.General.stage p K s e) MWZ.Spectrum.pos0 (nhds (L e))) ∧
+          Filter.Tendsto L MWZ.Spectrum.pos0 (nhds (MWZ.General.read p K s))) :
+    MWZ.General.Fixed p K s
+structure MWZ.General.Recovery (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (s : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.General.Recovery.split : ∀ (w : Clock.Bulk.Cutoffs),
+      MWZ.General.reference w p K s 0 = MWZ.General.cut w p K s + MWZ.General.rest w p K
+  MWZ.General.Recovery.full : ∀ (w : Clock.Bulk.Cutoffs) (e : ℝ),
+      MWZ.General.original w p K e = MWZ.Sample.error p K s e 0 w + MWZ.General.reference w p K s e
+  MWZ.General.Recovery.restored : ∀ (w : Clock.Bulk.Cutoffs) (e x : ℝ),
+      MWZ.General.adjusted w p K s e x = MWZ.Sample.error p K s e 0 w + MWZ.General.atEnds p K s e x
+  MWZ.General.Recovery.ends : ∃ L,
+      (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+          (∀ (x : ℝ),
+              0 < x → Filter.Tendsto (MWZ.General.past p K s e x) Filter.atBot (nhds (MWZ.General.stage p K s e x))) ∧
+            Filter.Tendsto (MWZ.General.stage p K s e) MWZ.Spectrum.pos0 (nhds (L e))) ∧
+        Filter.Tendsto L MWZ.Spectrum.pos0 (nhds (MWZ.General.read p K s))
+constructor:
+  MWZ.General.Recovery.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {s : ℝ}
+    (split :
+      ∀ (w : Clock.Bulk.Cutoffs), MWZ.General.reference w p K s 0 = MWZ.General.cut w p K s + MWZ.General.rest w p K)
+    (full :
+      ∀ (w : Clock.Bulk.Cutoffs) (e : ℝ),
+        MWZ.General.original w p K e = MWZ.Sample.error p K s e 0 w + MWZ.General.reference w p K s e)
+    (restored :
+      ∀ (w : Clock.Bulk.Cutoffs) (e x : ℝ),
+        MWZ.General.adjusted w p K s e x = MWZ.Sample.error p K s e 0 w + MWZ.General.atEnds p K s e x)
+    (ends :
+      ∃ L,
+        (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+            (∀ (x : ℝ),
+                0 < x → Filter.Tendsto (MWZ.General.past p K s e x) Filter.atBot (nhds (MWZ.General.stage p K s e x))) ∧
+              Filter.Tendsto (MWZ.General.stage p K s e) MWZ.Spectrum.pos0 (nhds (L e))) ∧
+          Filter.Tendsto L MWZ.Spectrum.pos0 (nhds (MWZ.General.read p K s))) :
+    MWZ.General.Recovery p K s
+def MWZ.General.adjusted : Clock.Bulk.Cutoffs → MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℝ → ℝ → ℂ :=
+fun w p K s e x =>
+  MWZ.General.original w p K e - (MWZ.General.reference w p K s e - MWZ.General.reference w p K s 0) -
+      MWZ.General.rest w p K +
+    (MWZ.General.atEnds p K s e x - MWZ.General.cut w p K s)
+def MWZ.General.rect : MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℂ :=
+fun p K s => MWZ.General.combine p K s (MWZ.General.side p (K 0) (K 1)) (MWZ.General.side p (K 2) (K 3))
+def MWZ.General.response : MWZ.Window.Model → MWZ.Window.Vec → MWZ.Window.Vec → Bool → Bool → ℝ → Clock.InIn.Reg :=
+fun p i j q a v e r =>
+  MWZ.General.average2 (MWZ.General.baseReg p j q a v e r) (MWZ.General.baseReg p i q a v e r) +
+        MWZ.General.directChange p i j q a v e r +
+      MWZ.General.mixDifference p i j q a v e +
+    MWZ.General.mixDifference p j i q a v e
+def MWZ.General.rest : Clock.Bulk.Cutoffs → MWZ.Window.Model → MWZ.Window.Mom → ℂ :=
+fun w p K => MWZ.GeneralOrder.wedge w p (MWZ.Order.sortedMom K) - MWZ.GeneralOrder.boundary w p (MWZ.Order.sortedMom K)
+structure MWZ.General.Components (p : MWZ.Window.Model) (X : ℝ → MWZ.Window.Mom) (j r : MWZ.Window.Vec) : Prop
+number of parameters: 4
+fields:
+  MWZ.General.Components.lhs : MWZ.GeneralSew.Converges p j (MWZ.General.legs X 0 p)
+  MWZ.General.Components.rhs : MWZ.GeneralSew.Converges p r (MWZ.General.legs X 2 p)
+  MWZ.General.Components.nonlocalTerms : ∀ (q u : Bool),
+      Filter.Tendsto
+        (fun s =>
+          MWZ.Moving.joinedAt s p.m u (MWZ.General.legs X 0 p s q) (MWZ.General.legs X 2 p s !q) -
+            MWZ.Moving.joinedAt s p.m u (MWZ.Moving.out p j q) (MWZ.Moving.out p r !q))
+        MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Components.localTerms : ∀ (q u : Bool),
+      Filter.Tendsto
+        (fun s =>
+          MWZ.Window.Split.tensor (MWZ.Moving.column 1 p.m u (MWZ.General.legs X 0 p s q))
+              (MWZ.Moving.column 1 p.m (!u) (MWZ.General.legs X 2 p s !q)) (MWZ.Window.Split.flipAt (X s)) -
+            MWZ.Window.Split.tensor (MWZ.Moving.column 1 p.m u (MWZ.Moving.out p j q))
+              (MWZ.Moving.column 1 p.m (!u) (MWZ.Moving.out p r !q)) (MWZ.Window.Split.flipAt (X s)))
+        MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Components.assembled : Filter.Tendsto (fun s => MWZ.General.rect p (X s) s - MWZ.Moving.paper p j r s)
+      MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.General.Components.sameAtTie : MWZ.Window.mag j = MWZ.Window.mag r →
+      ∀ (s : ℝ) (f : Bool),
+        ∑ q, MWZ.Window.Split.tensor (MWZ.Moving.answer p s j q) (MWZ.Moving.answer p s r !q) f =
+          MWZ.Moving.foldedValue p j r s
+constructor:
+  MWZ.General.Components.mk {p : MWZ.Window.Model} {X : ℝ → MWZ.Window.Mom} {j r : MWZ.Window.Vec}
+    (lhs : MWZ.GeneralSew.Converges p j (MWZ.General.legs X 0 p))
+    (rhs : MWZ.GeneralSew.Converges p r (MWZ.General.legs X 2 p))
+    (nonlocalTerms :
+      ∀ (q u : Bool),
+        Filter.Tendsto
+          (fun s =>
+            MWZ.Moving.joinedAt s p.m u (MWZ.General.legs X 0 p s q) (MWZ.General.legs X 2 p s !q) -
+              MWZ.Moving.joinedAt s p.m u (MWZ.Moving.out p j q) (MWZ.Moving.out p r !q))
+          MWZ.Spectrum.pos0 (nhds 0))
+    (localTerms :
+      ∀ (q u : Bool),
+        Filter.Tendsto
+          (fun s =>
+            MWZ.Window.Split.tensor (MWZ.Moving.column 1 p.m u (MWZ.General.legs X 0 p s q))
+                (MWZ.Moving.column 1 p.m (!u) (MWZ.General.legs X 2 p s !q)) (MWZ.Window.Split.flipAt (X s)) -
+              MWZ.Window.Split.tensor (MWZ.Moving.column 1 p.m u (MWZ.Moving.out p j q))
+                (MWZ.Moving.column 1 p.m (!u) (MWZ.Moving.out p r !q)) (MWZ.Window.Split.flipAt (X s)))
+          MWZ.Spectrum.pos0 (nhds 0))
+    (assembled :
+      Filter.Tendsto (fun s => MWZ.General.rect p (X s) s - MWZ.Moving.paper p j r s) MWZ.Spectrum.pos0 (nhds 0))
+    (sameAtTie :
+      MWZ.Window.mag j = MWZ.Window.mag r →
+        ∀ (s : ℝ) (f : Bool),
+          ∑ q, MWZ.Window.Split.tensor (MWZ.Moving.answer p s j q) (MWZ.Moving.answer p s r !q) f =
+            MWZ.Moving.foldedValue p j r s) :
+    MWZ.General.Components p X j r
+structure MWZ.GeneralOrder.Reference (p : MWZ.Window.Model) (X : ℝ → MWZ.Window.Mom) (K : MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralOrder.Reference.window : ∀ (w : Clock.Bulk.Cutoffs),
+      w.a ≤ w.b →
+        Filter.Tendsto (fun s => MWZ.General.ordered w p (X s)) MWZ.Spectrum.pos0
+          (nhds
+            (MWZ.Central.orderedBulk w p (MWZ.Central.low K) (MWZ.Central.high K) 0 +
+              MWZ.Central.boundary w p (MWZ.Order.sortedMom K)))
+  MWZ.GeneralOrder.Reference.faces : ∀ (w : Clock.Bulk.Cutoffs),
+      MWZ.Central.boundary w p (MWZ.Order.sortedMom K) =
+        MWZ.Central.account w p (MWZ.Order.sortedMom K) (MWZ.Central.diagonalRev w) +
+          MWZ.Central.account w p (MWZ.Order.sortedMom K) (MWZ.Central.facesRev w)
+  MWZ.GeneralOrder.Reference.range : 0 < MWZ.Central.ratio K ∧ MWZ.Central.ratio K ≤ 1
+  MWZ.GeneralOrder.Reference.split : ∀ (n : ℕ) (e x y : ℝ),
+      MWZ.Central.sumKernel p (MWZ.Central.ratio K) e x y =
+        (MWZ.Central.plusConjugate fun u =>
+            MWZ.Central.finiteKernel p n u (MWZ.Central.ratio K) e x y +
+              MWZ.Central.removed p n u (MWZ.Central.ratio K) e x y) /
+          MWZ.Central.factor (MWZ.Central.ratio K)
+  MWZ.GeneralOrder.Reference.powers : ∀ (n : ℕ) (u : Bool),
+      MWZ.Central.RatioRead p n u (MWZ.Central.ratio K) (MWZ.Central.regularValue p n u (MWZ.Central.ratio K))
+  MWZ.GeneralOrder.Reference.regulator : ∀ (n : ℕ),
+      Filter.Tendsto (MWZ.Central.orderedFP p n (MWZ.Central.ratio K)) MWZ.Spectrum.pos0
+        (nhds (MWZ.Central.regularTerm p n (MWZ.Central.ratio K)))
+  MWZ.GeneralOrder.Reference.value : ∀ (n : ℕ),
+      Clock.InIn.Evaluates (MWZ.Central.orderedPart p K n) (MWZ.Central.tailValue p K n)
+constructor:
+  MWZ.GeneralOrder.Reference.mk {p : MWZ.Window.Model} {X : ℝ → MWZ.Window.Mom} {K : MWZ.Window.Mom}
+    (window :
+      ∀ (w : Clock.Bulk.Cutoffs),
+        w.a ≤ w.b →
+          Filter.Tendsto (fun s => MWZ.General.ordered w p (X s)) MWZ.Spectrum.pos0
+            (nhds
+              (MWZ.Central.orderedBulk w p (MWZ.Central.low K) (MWZ.Central.high K) 0 +
+                MWZ.Central.boundary w p (MWZ.Order.sortedMom K))))
+    (faces :
+      ∀ (w : Clock.Bulk.Cutoffs),
+        MWZ.Central.boundary w p (MWZ.Order.sortedMom K) =
+          MWZ.Central.account w p (MWZ.Order.sortedMom K) (MWZ.Central.diagonalRev w) +
+            MWZ.Central.account w p (MWZ.Order.sortedMom K) (MWZ.Central.facesRev w))
+    (range : 0 < MWZ.Central.ratio K ∧ MWZ.Central.ratio K ≤ 1)
+    (split :
+      ∀ (n : ℕ) (e x y : ℝ),
+        MWZ.Central.sumKernel p (MWZ.Central.ratio K) e x y =
+          (MWZ.Central.plusConjugate fun u =>
+              MWZ.Central.finiteKernel p n u (MWZ.Central.ratio K) e x y +
+                MWZ.Central.removed p n u (MWZ.Central.ratio K) e x y) /
+            MWZ.Central.factor (MWZ.Central.ratio K))
+    (powers :
+      ∀ (n : ℕ) (u : Bool),
+        MWZ.Central.RatioRead p n u (MWZ.Central.ratio K) (MWZ.Central.regularValue p n u (MWZ.Central.ratio K)))
+    (regulator :
+      ∀ (n : ℕ),
+        Filter.Tendsto (MWZ.Central.orderedFP p n (MWZ.Central.ratio K)) MWZ.Spectrum.pos0
+          (nhds (MWZ.Central.regularTerm p n (MWZ.Central.ratio K))))
+    (value : ∀ (n : ℕ), Clock.InIn.Evaluates (MWZ.Central.orderedPart p K n) (MWZ.Central.tailValue p K n)) :
+    MWZ.GeneralOrder.Reference p X K
+structure MWZ.GeneralOrder.MovingReference (p : MWZ.Window.Model) (X : ℝ → MWZ.Window.Mom) (K : MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralOrder.MovingReference.reference : ∀ (n : ℕ),
+      MWZ.GeneralOrder.observed p K n = MWZ.Central.orderedPart p K n
+  MWZ.GeneralOrder.MovingReference.released : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+      0 < MWZ.GeneralOrder.scaleRatio (X s) ∧
+        MWZ.GeneralOrder.scaleRatio (X s) ≤ 1 ∧
+          ∀ (n : ℕ),
+            Clock.InIn.Evaluates (MWZ.GeneralOrder.observed p (X s) n) (MWZ.GeneralOrder.evaluated p (X s) n) ∧
+              ∀ (u : Bool),
+                MWZ.Central.RatioRead p n u (MWZ.GeneralOrder.scaleRatio (X s))
+                  (MWZ.Central.regularValue p n u (MWZ.GeneralOrder.scaleRatio (X s)))
+  MWZ.GeneralOrder.MovingReference.soft : ∀ (n : ℕ),
+      Filter.Tendsto (fun s => Clock.Bulk.SK.abel (MWZ.GeneralOrder.observed p (X s) n)) MWZ.Spectrum.pos0
+        (nhds (MWZ.Central.tailValue p K n))
+constructor:
+  MWZ.GeneralOrder.MovingReference.mk {p : MWZ.Window.Model} {X : ℝ → MWZ.Window.Mom} {K : MWZ.Window.Mom}
+    (reference : ∀ (n : ℕ), MWZ.GeneralOrder.observed p K n = MWZ.Central.orderedPart p K n)
+    (released :
+      ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+        0 < MWZ.GeneralOrder.scaleRatio (X s) ∧
+          MWZ.GeneralOrder.scaleRatio (X s) ≤ 1 ∧
+            ∀ (n : ℕ),
+              Clock.InIn.Evaluates (MWZ.GeneralOrder.observed p (X s) n) (MWZ.GeneralOrder.evaluated p (X s) n) ∧
+                ∀ (u : Bool),
+                  MWZ.Central.RatioRead p n u (MWZ.GeneralOrder.scaleRatio (X s))
+                    (MWZ.Central.regularValue p n u (MWZ.GeneralOrder.scaleRatio (X s))))
+    (soft :
+      ∀ (n : ℕ),
+        Filter.Tendsto (fun s => Clock.Bulk.SK.abel (MWZ.GeneralOrder.observed p (X s) n)) MWZ.Spectrum.pos0
+          (nhds (MWZ.Central.tailValue p K n))) :
+    MWZ.GeneralOrder.MovingReference p X K
+structure MWZ.GeneralB.Dimensional (D : MWZ.Central.Data) (X : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 2
+fields:
+  MWZ.GeneralB.Dimensional.conserved : ∀ᶠ (r : ℝ) in MWZ.Spectrum.pos0, MWZ.Window.Conserved (X r)
+  MWZ.GeneralB.Dimensional.soft : ∀ᶠ (r : ℝ) in MWZ.Spectrum.pos0, MWZ.Window.mag (X r 3) = r
+  MWZ.GeneralB.Dimensional.first : Filter.Tendsto (fun r => MWZ.Window.mag (X r 0)) MWZ.Spectrum.pos0 (nhds D.y)
+  MWZ.GeneralB.Dimensional.second : Filter.Tendsto (fun r => MWZ.Window.mag (X r 1)) MWZ.Spectrum.pos0 (nhds D.z)
+  MWZ.GeneralB.Dimensional.third : Filter.Tendsto (fun r => MWZ.Window.mag (X r 2)) MWZ.Spectrum.pos0 (nhds D.x)
+constructor:
+  MWZ.GeneralB.Dimensional.mk {D : MWZ.Central.Data} {X : ℝ → MWZ.Window.Mom}
+    (conserved : ∀ᶠ (r : ℝ) in MWZ.Spectrum.pos0, MWZ.Window.Conserved (X r))
+    (soft : ∀ᶠ (r : ℝ) in MWZ.Spectrum.pos0, MWZ.Window.mag (X r 3) = r)
+    (first : Filter.Tendsto (fun r => MWZ.Window.mag (X r 0)) MWZ.Spectrum.pos0 (nhds D.y))
+    (second : Filter.Tendsto (fun r => MWZ.Window.mag (X r 1)) MWZ.Spectrum.pos0 (nhds D.z))
+    (third : Filter.Tendsto (fun r => MWZ.Window.mag (X r 2)) MWZ.Spectrum.pos0 (nhds D.x)) :
+    MWZ.GeneralB.Dimensional D X
+structure MWZ.GeneralB.Path (D : MWZ.Central.Data) (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralB.Path.soft : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.Window.mag (s q) = q
+  MWZ.GeneralB.Path.conserved : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, X q 0 + X q 1 + X q 2 + s q = 0
+  MWZ.GeneralB.Path.first : Filter.Tendsto (fun q => MWZ.Window.mag (X q 0)) MWZ.Spectrum.pos0
+      (nhds (D.y / MWZ.ExchangeSingle.total D))
+  MWZ.GeneralB.Path.second : Filter.Tendsto (fun q => MWZ.Window.mag (X q 1)) MWZ.Spectrum.pos0
+      (nhds (D.z / MWZ.ExchangeSingle.total D))
+  MWZ.GeneralB.Path.third : Filter.Tendsto (fun q => MWZ.Window.mag (X q 2)) MWZ.Spectrum.pos0
+      (nhds (D.x / MWZ.ExchangeSingle.total D))
+constructor:
+  MWZ.GeneralB.Path.mk {D : MWZ.Central.Data} {X : ℝ → MWZ.Window.Mom} {s : ℝ → MWZ.Window.Vec}
+    (soft : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.Window.mag (s q) = q)
+    (conserved : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, X q 0 + X q 1 + X q 2 + s q = 0)
+    (first :
+      Filter.Tendsto (fun q => MWZ.Window.mag (X q 0)) MWZ.Spectrum.pos0 (nhds (D.y / MWZ.ExchangeSingle.total D)))
+    (second :
+      Filter.Tendsto (fun q => MWZ.Window.mag (X q 1)) MWZ.Spectrum.pos0 (nhds (D.z / MWZ.ExchangeSingle.total D)))
+    (third :
+      Filter.Tendsto (fun q => MWZ.Window.mag (X q 2)) MWZ.Spectrum.pos0 (nhds (D.x / MWZ.ExchangeSingle.total D))) :
+    MWZ.GeneralB.Path D X s
+structure MWZ.GeneralB.Signal (D : MWZ.Central.Data) (p : MWZ.Window.Model) (Z : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralB.Signal.abel : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      Filter.Tendsto (MWZ.GeneralB.sum D p Z q) MWZ.Spectrum.pos0
+        (nhds (MWZ.Spectrum.pos0.limUnder (MWZ.GeneralB.sum D p Z q)))
+  MWZ.GeneralB.Signal.complex : Filter.Tendsto
+      (fun q => MWZ.Spectrum.pos0.limUnder (MWZ.GeneralB.sum D p Z q) - MWZ.GeneralB.envelope D p q) MWZ.Spectrum.pos0
+      (nhds 0)
+  MWZ.GeneralB.Signal.finite : Filter.Tendsto
+      (fun q => MWZ.ExchangeSingle.observable D p p.BG Z q - MWZ.ExchangeSingle.target D p q) MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.GeneralB.Signal.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {Z : ℝ → MWZ.Window.Mom}
+    (abel :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        Filter.Tendsto (MWZ.GeneralB.sum D p Z q) MWZ.Spectrum.pos0
+          (nhds (MWZ.Spectrum.pos0.limUnder (MWZ.GeneralB.sum D p Z q))))
+    (complex :
+      Filter.Tendsto (fun q => MWZ.Spectrum.pos0.limUnder (MWZ.GeneralB.sum D p Z q) - MWZ.GeneralB.envelope D p q)
+        MWZ.Spectrum.pos0 (nhds 0))
+    (finite :
+      Filter.Tendsto (fun q => MWZ.ExchangeSingle.observable D p p.BG Z q - MWZ.ExchangeSingle.target D p q)
+        MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.GeneralB.Signal D p Z
+structure MWZ.GeneralB.EndsAt (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (q : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralB.EndsAt.first : MWZ.GeneralB.HardAt p p.BG K q
+  MWZ.GeneralB.EndsAt.second : MWZ.GeneralB.HardAt p p.BG (MWZ.Attach.cycle K) q
+  MWZ.GeneralB.EndsAt.third : MWZ.GeneralB.HardAt p p.BG (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q
+  MWZ.GeneralB.EndsAt.direct : MWZ.GeneralB.DirectAt p p.BG (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q
+constructor:
+  MWZ.GeneralB.EndsAt.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {q : ℝ} (first : MWZ.GeneralB.HardAt p p.BG K q)
+    (second : MWZ.GeneralB.HardAt p p.BG (MWZ.Attach.cycle K) q)
+    (third : MWZ.GeneralB.HardAt p p.BG (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q)
+    (direct : MWZ.GeneralB.DirectAt p p.BG (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q) : MWZ.GeneralB.EndsAt p K q
+def MWZ.GeneralB.PhysicalResult : MWZ.Central.Data → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → Prop :=
+fun D p X =>
+  MWZ.GeneralB.Path D (MWZ.GeneralB.normalized D X) (MWZ.GeneralB.fourth D X) ∧
+    Filter.Tendsto
+      (fun r =>
+        MWZ.GeneralB.dimensionalValue D p X r -
+          (r / MWZ.ExchangeSingle.total D) ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z r)
+      MWZ.Spectrum.pos0 (nhds 0)
+def MWZ.GeneralB.Fourth : (ℝ → MWZ.Window.Mom) → (ℝ → MWZ.Window.Vec) → Prop :=
+fun X s =>
+  ∀ t ∈ MWZ.Link.full,
+    ∀ G ∈ (t.job 0).L.target,
+      MWZ.Window.useGraph (t.job 0).both G = true →
+        (t ∈ MWZ.Selection.selected MWZ.Selection.fourth MWZ.Link.full ↔
+          MWZ.Selection.SoftWire (fun q => MWZ.General.withSoft (MWZ.GeneralB.keep X q) (s q)) t G)
+def MWZ.ExchangeBox.PhysicalPath : (ℝ → MWZ.Window.Mom) → MWZ.Window.Mom → Prop :=
+fun X K =>
+  Filter.Tendsto X MWZ.Spectrum.pos0 (nhds K) ∧
+    ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, X q 0 + X q 1 + X q 2 + MWZ.Triad.ray q = 0
+structure MWZ.ExchangeSqueezed.Moving (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) : Prop
+number of parameters: 4
+fields:
+  MWZ.ExchangeSqueezed.Moving.radial : ∀ (k : ℝ), 0 < k → MWZ.Window.mag (s k) = k
+  MWZ.ExchangeSqueezed.Moving.close : ∀ᶠ (k : ℝ) in MWZ.Spectrum.pos0, i k + j k + s k = 0
+  MWZ.ExchangeSqueezed.Moving.scale : Filter.Tendsto (fun k => MWZ.Window.mag (i k)) MWZ.Spectrum.pos0 (nhds R)
+constructor:
+  MWZ.ExchangeSqueezed.Moving.mk {R : ℝ} {i j s : ℝ → MWZ.Window.Vec}
+    (radial : ∀ (k : ℝ), 0 < k → MWZ.Window.mag (s k) = k)
+    (close : ∀ᶠ (k : ℝ) in MWZ.Spectrum.pos0, i k + j k + s k = 0)
+    (scale : Filter.Tendsto (fun k => MWZ.Window.mag (i k)) MWZ.Spectrum.pos0 (nhds R)) :
+    MWZ.ExchangeSqueezed.Moving R i j s
+def MWZ.GeneralC.Uniform : MWZ.Window.Model → Prop :=
+fun p =>
+  ∀ (d D : ℝ),
+    0 < d →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            ∀ (i j s : MWZ.Window.Vec),
+              (MWZ.Window.mag i + MWZ.Window.mag j) / 2 ∈ Set.Icc d D →
+                i + j + s = 0 → MWZ.Window.mag s = q → MWZ.GeneralC.Estimate p ε q i j s
+def MWZ.General.Third : (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → Prop :=
+fun i j s =>
+  ∀ t ∈ MWZ.Selection.threeLedger,
+    ∀ G ∈ (t.job 0).L.target,
+      MWZ.Window.useGraph (t.job 0).both G = true →
+        (t ∈ MWZ.Selection.selected MWZ.Selection.third MWZ.Selection.threeLedger ↔
+          MWZ.Selection.SoftWire (fun q => MWZ.External.route (i q) (j q) (s q)) t G)
+structure MWZ.External.Physical (p : MWZ.Window.Model) (P : Bool → Clock.Wave) : Prop
+number of parameters: 2
+fields:
+  MWZ.External.Physical.growth : ∀ (b : Bool), Clock.Bulk.SoftRetarded.linearGrowth (P b)
+  MWZ.External.Physical.asymptote : ∀ (b : Bool),
+      Clock.Bulk.SoftRetarded.reads 1 p.l p.m (↑p.c) (Clock.BD.g p.l p.m) (P b)
+  MWZ.External.Physical.actual : ∀ (j : MWZ.Window.Vec),
+      0 < MWZ.Window.mag j →
+        ∀ (b : Bool),
+          ∀ t < 0,
+            Filter.Tendsto (fun w => MWZ.External.lineAt w p j false b t) Clock.Bulk.SoftRetarded.endFilter
+              (nhds (MWZ.External.pref p * Clock.Bulk.SoftRetarded.rescale (MWZ.Window.mag j) p.l (P b) t))
+constructor:
+  MWZ.External.Physical.mk {p : MWZ.Window.Model} {P : Bool → Clock.Wave}
+    (growth : ∀ (b : Bool), Clock.Bulk.SoftRetarded.linearGrowth (P b))
+    (asymptote : ∀ (b : Bool), Clock.Bulk.SoftRetarded.reads 1 p.l p.m (↑p.c) (Clock.BD.g p.l p.m) (P b))
+    (actual :
+      ∀ (j : MWZ.Window.Vec),
+        0 < MWZ.Window.mag j →
+          ∀ (b : Bool),
+            ∀ t < 0,
+              Filter.Tendsto (fun w => MWZ.External.lineAt w p j false b t) Clock.Bulk.SoftRetarded.endFilter
+                (nhds (MWZ.External.pref p * Clock.Bulk.SoftRetarded.rescale (MWZ.Window.mag j) p.l (P b) t))) :
+    MWZ.External.Physical p P
+MWZ.External.produce (p : MWZ.Window.Model) (hl : 0 < p.l) : ∃ P, MWZ.External.Physical p P
+structure MWZ.Selection.Proven : Prop
+number of parameters: 0
+fields:
+  MWZ.Selection.Proven.classes : MWZ.Window.Families
+  MWZ.Selection.Proven.relabel : MWZ.Selection.Orbits
+  MWZ.Selection.Proven.noFour : ∀ (I p : MWZ.Selection.Labels) (s : MWZ.Selection.Sides 1) (u : Equiv.Perm (Fin 1)),
+      ¬MWZ.Selection.fromWick I MWZ.Link.quartic s true p u
+  MWZ.Selection.Proven.noThree : ∀ (I p : MWZ.Selection.Labels) (s : MWZ.Selection.Sides 1) (u : Equiv.Perm (Fin 1)),
+      ¬MWZ.Selection.fromWick I MWZ.Selection.cubic s true p u
+  MWZ.Selection.Proven.double : MWZ.Selection.FourChecks MWZ.Selection.pair false MWZ.Link.blocksC
+  MWZ.Selection.Proven.single : MWZ.Selection.FourChecks MWZ.Selection.fourth true MWZ.Link.fullC
+  MWZ.Selection.Proven.squeezed : MWZ.Selection.Certified MWZ.Selection.third MWZ.Window.T MWZ.Window.cutD true
+        MWZ.Selection.triT ∧
+      MWZ.Selection.Certified MWZ.Selection.third MWZ.Window.U MWZ.Window.cutE true MWZ.Selection.triU
+  MWZ.Selection.Proven.ab : MWZ.Selection.Coverage 4 MWZ.Selection.pair MWZ.Link.ledger MWZ.Window.collapsed
+  MWZ.Selection.Proven.bc : MWZ.Selection.Coverage 4 MWZ.Selection.fourth MWZ.Link.full MWZ.Window.single
+  MWZ.Selection.Proven.tu : MWZ.Selection.Coverage 3 MWZ.Selection.third MWZ.Selection.threeLedger MWZ.Window.squeezed
+  MWZ.Selection.Proven.fourthPath : MWZ.Selection.ExternalPath 4 MWZ.Link.full
+  MWZ.Selection.Proven.thirdPath : MWZ.Selection.ExternalPath 3 MWZ.Selection.threeLedger
+  MWZ.Selection.Proven.counts : (MWZ.Selection.selected MWZ.Selection.pair MWZ.Link.ledger).length = 98 ∧
+      (MWZ.Selection.selected MWZ.Selection.fourth MWZ.Link.full).length = 112 ∧
+        (MWZ.Selection.selected MWZ.Selection.third MWZ.Selection.threeLedger).length = 28
+constructor:
+  MWZ.Selection.Proven.mk (classes : MWZ.Window.Families) (relabel : MWZ.Selection.Orbits)
+    (noFour :
+      ∀ (I p : MWZ.Selection.Labels) (s : MWZ.Selection.Sides 1) (u : Equiv.Perm (Fin 1)),
+        ¬MWZ.Selection.fromWick I MWZ.Link.quartic s true p u)
+    (noThree :
+      ∀ (I p : MWZ.Selection.Labels) (s : MWZ.Selection.Sides 1) (u : Equiv.Perm (Fin 1)),
+        ¬MWZ.Selection.fromWick I MWZ.Selection.cubic s true p u)
+    (double : MWZ.Selection.FourChecks MWZ.Selection.pair false MWZ.Link.blocksC)
+    (single : MWZ.Selection.FourChecks MWZ.Selection.fourth true MWZ.Link.fullC)
+    (squeezed :
+      MWZ.Selection.Certified MWZ.Selection.third MWZ.Window.T MWZ.Window.cutD true MWZ.Selection.triT ∧
+        MWZ.Selection.Certified MWZ.Selection.third MWZ.Window.U MWZ.Window.cutE true MWZ.Selection.triU)
+    (ab : MWZ.Selection.Coverage 4 MWZ.Selection.pair MWZ.Link.ledger MWZ.Window.collapsed)
+    (bc : MWZ.Selection.Coverage 4 MWZ.Selection.fourth MWZ.Link.full MWZ.Window.single)
+    (tu : MWZ.Selection.Coverage 3 MWZ.Selection.third MWZ.Selection.threeLedger MWZ.Window.squeezed)
+    (fourthPath : MWZ.Selection.ExternalPath 4 MWZ.Link.full)
+    (thirdPath : MWZ.Selection.ExternalPath 3 MWZ.Selection.threeLedger)
+    (counts :
+      (MWZ.Selection.selected MWZ.Selection.pair MWZ.Link.ledger).length = 98 ∧
+        (MWZ.Selection.selected MWZ.Selection.fourth MWZ.Link.full).length = 112 ∧
+          (MWZ.Selection.selected MWZ.Selection.third MWZ.Selection.threeLedger).length = 28) :
+    MWZ.Selection.Proven
+MWZ.Selection.prove : MWZ.Selection.Proven
+structure MWZ.ExchangeDiff.OrderedEnds (p : MWZ.Window.Model) (k r : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.ExchangeDiff.OrderedEnds.fixed : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+      (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+          (∀ (x : ℝ),
+              0 < x →
+                Filter.Tendsto (MWZ.ExchangeDiff.subtracted p k r s x e) Filter.atBot
+                  (nhds (MWZ.ExchangeDiff.pastValue p k r s x e))) ∧
+            Filter.Tendsto (fun x => MWZ.ExchangeDiff.pastValue p k r s x e) MWZ.Spectrum.pos0
+              (nhds (MWZ.ExchangeDiff.damped p k r s e))) ∧
+        Filter.Tendsto (MWZ.ExchangeDiff.damped p k r s) MWZ.Spectrum.pos0 (nhds (MWZ.ExchangeDiff.residue p k r s)) ∧
+          MWZ.ExchangeDiff.residue p k r s = MWZ.ExchangeDiff.endValue p k r s ∧
+            ∀ (n : ℕ), MWZ.ExchangeDiff.restoredTree p k r n s = MWZ.ExchangeDiff.reading p k r n s
+  MWZ.ExchangeDiff.OrderedEnds.error : Filter.Tendsto (MWZ.ExchangeDiff.residue p k r) MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.ExchangeDiff.OrderedEnds.soft : ∀ (n : ℕ),
+      Filter.Tendsto
+        (fun s => MWZ.ExchangeDiff.restoredTree p k r n s - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m k k r r s))
+        MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.ExchangeDiff.OrderedEnds.mk {p : MWZ.Window.Model} {k r : ℝ}
+    (fixed :
+      ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+        (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+            (∀ (x : ℝ),
+                0 < x →
+                  Filter.Tendsto (MWZ.ExchangeDiff.subtracted p k r s x e) Filter.atBot
+                    (nhds (MWZ.ExchangeDiff.pastValue p k r s x e))) ∧
+              Filter.Tendsto (fun x => MWZ.ExchangeDiff.pastValue p k r s x e) MWZ.Spectrum.pos0
+                (nhds (MWZ.ExchangeDiff.damped p k r s e))) ∧
+          Filter.Tendsto (MWZ.ExchangeDiff.damped p k r s) MWZ.Spectrum.pos0 (nhds (MWZ.ExchangeDiff.residue p k r s)) ∧
+            MWZ.ExchangeDiff.residue p k r s = MWZ.ExchangeDiff.endValue p k r s ∧
+              ∀ (n : ℕ), MWZ.ExchangeDiff.restoredTree p k r n s = MWZ.ExchangeDiff.reading p k r n s)
+    (error : Filter.Tendsto (MWZ.ExchangeDiff.residue p k r) MWZ.Spectrum.pos0 (nhds 0))
+    (soft :
+      ∀ (n : ℕ),
+        Filter.Tendsto
+          (fun s =>
+            MWZ.ExchangeDiff.restoredTree p k r n s - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m k k r r s))
+          MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.ExchangeDiff.OrderedEnds p k r
+def MWZ.ExchangeAbel.Terminal : (ℝ → ℝ → ℂ) → ℝ → ℂ → Prop :=
+fun F v A =>
+  (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, Filter.Tendsto (F q) MWZ.Spectrum.pos0 (nhds (MWZ.Spectrum.pos0.limUnder (F q)))) ∧
+    Filter.Tendsto (MWZ.Triad.sample v fun q => MWZ.Spectrum.pos0.limUnder (F q)) MWZ.Spectrum.pos0 (nhds A)
+structure MWZ.ExchangeSingle.Combined (D : MWZ.Central.Data) (p : MWZ.Window.Model) (B : ℂ) (K : MWZ.Window.Mom)
+  (X : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 5
+fields:
+  MWZ.ExchangeSingle.Combined.first : MWZ.ExchangeSurface.CEquals p B X
+  MWZ.ExchangeSingle.Combined.second : MWZ.ExchangeSurface.CEquals p B (MWZ.Attach.cycle ∘ X)
+  MWZ.ExchangeSingle.Combined.third : MWZ.ExchangeSurface.CEquals p B (MWZ.Attach.cycle ∘ MWZ.Attach.cycle ∘ X)
+  MWZ.ExchangeSingle.Combined.placed : ∀ (v : ℝ),
+      (-v) ^ 2 = p.m ^ 2 →
+        MWZ.ExchangeSingle.Placed p B K X (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+          (D.z / MWZ.ExchangeSingle.total D) v
+  MWZ.ExchangeSingle.Combined.soft : Filter.Tendsto
+      (fun q => MWZ.ExchangeSingle.observable D p B X q - MWZ.ExchangeSingle.target D p q) MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.ExchangeSingle.Combined.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {B : ℂ} {K : MWZ.Window.Mom}
+    {X : ℝ → MWZ.Window.Mom} (first : MWZ.ExchangeSurface.CEquals p B X)
+    (second : MWZ.ExchangeSurface.CEquals p B (MWZ.Attach.cycle ∘ X))
+    (third : MWZ.ExchangeSurface.CEquals p B (MWZ.Attach.cycle ∘ MWZ.Attach.cycle ∘ X))
+    (placed :
+      ∀ (v : ℝ),
+        (-v) ^ 2 = p.m ^ 2 →
+          MWZ.ExchangeSingle.Placed p B K X (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+            (D.z / MWZ.ExchangeSingle.total D) v)
+    (soft :
+      Filter.Tendsto (fun q => MWZ.ExchangeSingle.observable D p B X q - MWZ.ExchangeSingle.target D p q)
+        MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.ExchangeSingle.Combined D p B K X
+def MWZ.ExchangeSingle.observable : MWZ.Central.Data → MWZ.Window.Model → ℂ → (ℝ → MWZ.Window.Mom) → ℝ → ℝ :=
+fun D p B X q =>
+  MWZ.ExchangeSingle.prefactor D p *
+    (MWZ.Spectrum.tone p.l q *
+        MWZ.Spectrum.pos0.limUnder
+          (MWZ.ExchangeSingle.integrated p B X (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+            (D.z / MWZ.ExchangeSingle.total D) q)).re
+def MWZ.ExchangeSingle.target : MWZ.Central.Data → MWZ.Window.Model → ℝ → ℝ :=
+fun D p q => q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q)
+def MWZ.ExchangeGradient.Combined : MWZ.Window.Model →
+  ℂ → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → ℝ → ℂ) → ℝ → Prop :=
+fun p B i j s U R =>
+  (∀ (v : ℝ),
+      v ^ 2 = p.m ^ 2 →
+        MWZ.ExchangeAbel.Terminal (MWZ.ExchangeGradient.integrated p B i j s U) v (MWZ.ExchangeGradient.total p R v)) ∧
+    Filter.Tendsto
+      (fun q =>
+        MWZ.ExchangeGradient.sumC p B i j s U q - ↑(q ^ (3 / 2) * Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m R R q))
+      MWZ.Spectrum.pos0 (nhds 0)
+def MWZ.ExchangeGradient.sumC : MWZ.Window.Model →
+  ℂ → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → ℝ → ℂ) → ℝ → ℂ :=
+fun p B i j s U q =>
+  MWZ.ExchangeGradient.oriented p B i j s U q + (starRingEnd ℂ) (MWZ.ExchangeGradient.oriented p B i j s U q)
+def MWZ.ExchangeSingle.integrated : MWZ.Window.Model → ℂ → (ℝ → MWZ.Window.Mom) → ℝ → ℝ → ℝ → ℝ → ℝ → ℂ :=
+fun p B X r t i q e =>
+  Clock.Bulk.SK.Triangle.norm r t i * MWZ.ExchangeDirect.released p B (MWZ.Attach.cycle ∘ MWZ.Attach.cycle ∘ X) e q +
+        Clock.Bulk.SK.Triangle.norm r t i *
+          (MWZ.ExchangeCharged.currentB p X q e + MWZ.ExchangeCharged.currentB p (MWZ.Attach.cycle ∘ X) q e +
+            MWZ.ExchangeCharged.currentB p (MWZ.Attach.cycle ∘ MWZ.Attach.cycle ∘ X) q e) +
+      MWZ.ExchangeSurface.sumE p B X r t i q e +
+    Clock.Bulk.SK.Triangle.norm r t i *
+      (MWZ.ExchangeCharged.currentC p (MWZ.Attach.cycle ∘ X) q e +
+          MWZ.ExchangeCharged.currentC p (MWZ.Attach.cycle ∘ MWZ.Attach.cycle ∘ X) q e +
+        MWZ.ExchangeCharged.currentC p X q e)
+def MWZ.ExchangeSqueezed.integratedU : MWZ.Window.Model →
+  ℂ → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → ℝ → ℂ :=
+fun p B i j s q e =>
+  MWZ.ExchangeSqueezed.partU p B i j s false q e + MWZ.ExchangeSqueezed.partU p B i j s true q e +
+    (MWZ.ExchangeSqueezed.partU p B j i s false q e + MWZ.ExchangeSqueezed.partU p B j i s true q e)
+def MWZ.Central.scale : MWZ.Window.Model → ℝ → MWZ.Window.Model :=
+fun p n =>
+  if h : 0 < n then
+    { α := p.α, Λ := p.Λ, c := p.c, l := n * p.l, M2 := (n * p.m) ^ 2 + 9 / 4 - (1 - p.c) * (n * p.l) ^ 2,
+      scale_pos := ⋯, principal := ⋯ }
+  else p
+structure MWZ.General.Protocol.Same (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (s : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.General.Protocol.Same.initial : ∀ (w : Clock.Bulk.Cutoffs),
+      MWZ.General.original w p K 0 =
+        MWZ.Sample.error p K s 0 0 w + MWZ.General.Protocol.two (MWZ.General.Protocol.windowed w) p K s +
+          MWZ.General.rest w p K
+  MWZ.General.Protocol.Same.applied : ∀ (w : Clock.Bulk.Cutoffs) (e r : ℝ),
+      MWZ.General.Protocol.fromTree w p K s e r = MWZ.General.adjusted w p K s e r
+  MWZ.General.Protocol.Same.result : ∃ L,
+      (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+          (∀ (r : ℝ),
+              0 < r →
+                Filter.Tendsto
+                  (fun y => MWZ.General.Protocol.fromTree (MWZ.Sector.clip (MWZ.ExchangeDiff.surface r) y) p K s e r)
+                  Filter.atBot (nhds (MWZ.General.stage p K s e r))) ∧
+            Filter.Tendsto (MWZ.General.stage p K s e) MWZ.Spectrum.pos0 (nhds (L e))) ∧
+        Filter.Tendsto L MWZ.Spectrum.pos0 (nhds (MWZ.General.read p K s))
+constructor:
+  MWZ.General.Protocol.Same.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {s : ℝ}
+    (initial :
+      ∀ (w : Clock.Bulk.Cutoffs),
+        MWZ.General.original w p K 0 =
+          MWZ.Sample.error p K s 0 0 w + MWZ.General.Protocol.two (MWZ.General.Protocol.windowed w) p K s +
+            MWZ.General.rest w p K)
+    (applied :
+      ∀ (w : Clock.Bulk.Cutoffs) (e r : ℝ),
+        MWZ.General.Protocol.fromTree w p K s e r = MWZ.General.adjusted w p K s e r)
+    (result :
+      ∃ L,
+        (∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0,
+            (∀ (r : ℝ),
+                0 < r →
+                  Filter.Tendsto
+                    (fun y => MWZ.General.Protocol.fromTree (MWZ.Sector.clip (MWZ.ExchangeDiff.surface r) y) p K s e r)
+                    Filter.atBot (nhds (MWZ.General.stage p K s e r))) ∧
+              Filter.Tendsto (MWZ.General.stage p K s e) MWZ.Spectrum.pos0 (nhds (L e))) ∧
+          Filter.Tendsto L MWZ.Spectrum.pos0 (nhds (MWZ.General.read p K s))) :
+    MWZ.General.Protocol.Same p K s
+def MWZ.General.Protocol.hard : (MWZ.General.Protocol.Term → ℂ) →
+  MWZ.Window.Model → MWZ.Window.Vec → MWZ.Window.Vec → Bool → MWZ.Moving.Block :=
+fun eval p i j q a v =>
+  have ref := fun b => eval (Sum.inl fun w => MWZ.Local.fp p (-b) b q w a v);
+  have d := fun b c => eval (Sum.inr (Sum.inl (MWZ.General.directFn p b c q a v, MWZ.General.counter p b c q a v)));
+  have m := fun b c => eval (Sum.inr (Sum.inr (MWZ.General.piece p b c q a v)));
+  MWZ.General.average2 (ref j) (ref i) + (d i j - MWZ.General.average2 (d (-j) j) (d (-i) i)) + (m i j - m (-j) j) +
+    (m j i - m (-i) i)
+def MWZ.General.Protocol.windowed : Clock.Bulk.Cutoffs → MWZ.General.Protocol.Term → ℂ :=
+fun w x =>
+  match x with
+  | Sum.inl F => F w
+  | Sum.inr (Sum.inl (F, ct)) => ∫ (t : ℝ), F t ∂MWZ.Window.window w + ct (-w.b)
+  | Sum.inr (Sum.inr F) => ∫ (t : ℝ), F w t ∂MWZ.Window.window w
+def MWZ.General.Protocol.switched : ℝ → ℝ → MWZ.General.Protocol.Term → ℂ :=
+fun e r x =>
+  match x with
+  | Sum.inl F => Clock.Bulk.SK.observation F e r
+  | Sum.inr (Sum.inl (F, ct)) => (∫ (x : ℝ) in r..r⁻¹, Clock.InIn.damping e x * ((-1 / ↑(-x)) ^ 4 * F (-x))) + ct r
+  | Sum.inr (Sum.inr F) =>
+    ∫ (t : ℝ) in Set.Iio 0,
+      Clock.InIn.damping e (-t) * (-1 / ↑t) ^ 4 * Clock.Bulk.SoftRetarded.endFilter.limUnder fun w => F w t
+def MWZ.General.Protocol.fromTree : Clock.Bulk.Cutoffs → MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℝ → ℝ → ℂ :=
+fun w p K s e r =>
+  MWZ.General.original w p K e - MWZ.General.reference w p K s e +
+    MWZ.General.Protocol.two (MWZ.General.Protocol.switched e r) p K s
+def MWZ.GeneralDiff.value : MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℂ :=
+fun p K u => MWZ.Spectrum.pos0.limUnder (MWZ.GeneralDiff.late p K u)
+def MWZ.GeneralB.normalized : MWZ.Central.Data → (ℝ → MWZ.Window.Mom) → ℝ → ℕ → MWZ.Window.Vec :=
+fun D X q n => (MWZ.ExchangeSingle.total D)⁻¹ • X (MWZ.ExchangeSingle.total D * q) n
+def MWZ.GeneralB.cyclicLedger : List MWZ.Window.Item :=
+MWZ.Window.attach MWZ.Attach.cyclic MWZ.Window.choicesB ++
+      MWZ.Window.attach MWZ.Attach.cyclic (MWZ.Window.choicesC true) ++
+    MWZ.Window.attach [[2, 0, 1, 3]] (List.map MWZ.Window.Pick.d MWZ.Window.bits) ++
+  MWZ.Window.attach MWZ.Attach.cyclic
+    (List.flatMap
+      (fun s => List.flatMap (fun x => List.map (fun y => MWZ.Window.Pick.e s x y) MWZ.Window.bits) MWZ.Window.bits)
+      MWZ.Window.bits)
+structure MWZ.CommonEnd.Verified (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
+  (pot : Clock.Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.CommonEnd.Verified.auxiliary : MWZ.Orders.Complete D p g pot
+  MWZ.CommonEnd.Verified.surfaces : MWZ.CommonSurface.Verified D p g pot
+  MWZ.CommonEnd.Verified.lines : MWZ.CommonEnd.Lines p
+  MWZ.CommonEnd.Verified.collapsed : ∀ (X : ℝ → MWZ.Window.Mom), MWZ.General.Path D.k D.t X → MWZ.CommonA.Common D p X
+  MWZ.CommonEnd.Verified.single : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        MWZ.CommonEnd.Fourth D p (MWZ.GeneralB.frame X s) ∧
+          ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            let K := MWZ.GeneralB.frame X s q;
+            MWZ.CommonEnd.Placement p K q ∧
+              MWZ.CommonEnd.Placement p (MWZ.Attach.cycle K) q ∧
+                MWZ.CommonEnd.Placement p (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q
+  MWZ.CommonEnd.Verified.squeezed : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          MWZ.CommonEnd.Third p R i j s ∧
+            ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonEnd.BranchC p i j s q ∧ MWZ.CommonEnd.BranchC p j i s q
+constructor:
+  MWZ.CommonEnd.Verified.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (auxiliary : MWZ.Orders.Complete D p g pot) (surfaces : MWZ.CommonSurface.Verified D p g pot)
+    (lines : MWZ.CommonEnd.Lines p)
+    (collapsed : ∀ (X : ℝ → MWZ.Window.Mom), MWZ.General.Path D.k D.t X → MWZ.CommonA.Common D p X)
+    (single :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          MWZ.CommonEnd.Fourth D p (MWZ.GeneralB.frame X s) ∧
+            ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              let K := MWZ.GeneralB.frame X s q;
+              MWZ.CommonEnd.Placement p K q ∧
+                MWZ.CommonEnd.Placement p (MWZ.Attach.cycle K) q ∧
+                  MWZ.CommonEnd.Placement p (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q)
+    (squeezed :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            MWZ.CommonEnd.Third p R i j s ∧
+              ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonEnd.BranchC p i j s q ∧ MWZ.CommonEnd.BranchC p j i s q) :
+    MWZ.CommonEnd.Verified D p g pot
+structure MWZ.CommonEnd.Placement (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (q : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonEnd.Placement.branches : MWZ.CommonEnd.BranchB p K q
+  MWZ.CommonEnd.Placement.interior : ∀ (o : Option Bool) (a : Bool), MWZ.CommonRay.Anchored p K q o a
+constructor:
+  MWZ.CommonEnd.Placement.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {q : ℝ}
+    (branches : MWZ.CommonEnd.BranchB p K q)
+    (interior : ∀ (o : Option Bool) (a : Bool), MWZ.CommonRay.Anchored p K q o a) : MWZ.CommonEnd.Placement p K q
+structure MWZ.CommonEnd.Third (p : MWZ.Window.Model) (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) : Prop
+number of parameters: 5
+fields:
+  MWZ.CommonEnd.Third.real : MWZ.CommonOuter.ThirdSurface p R i j s
+  MWZ.CommonEnd.Third.wick : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonBC.WickC p p.BG i j s q ∧ MWZ.CommonBC.WickC p p.BG j i s q
+  MWZ.CommonEnd.Third.correction : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonTransport.Loss (MWZ.Orders.C.totalAt p p.BG i j s q) (MWZ.CommonOuter.atC p i j s q)
+        (MWZ.CommonOuter.offsetC p i j q)
+  MWZ.CommonEnd.Third.fixed : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.BoundaryAgreement.Joint (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+        (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)
+  MWZ.CommonEnd.Third.target : Filter.Tendsto
+      (fun q =>
+        MWZ.CommonEnd.thirdBD p i j s q -
+          ↑(q ^ (3 / 2) * Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+      MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.CommonEnd.Third.mk {p : MWZ.Window.Model} {R : ℝ} {i j s : ℝ → MWZ.Window.Vec}
+    (real : MWZ.CommonOuter.ThirdSurface p R i j s)
+    (wick : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonBC.WickC p p.BG i j s q ∧ MWZ.CommonBC.WickC p p.BG j i s q)
+    (correction :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonTransport.Loss (MWZ.Orders.C.totalAt p p.BG i j s q) (MWZ.CommonOuter.atC p i j s q)
+          (MWZ.CommonOuter.offsetC p i j q))
+    (fixed :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.BoundaryAgreement.Joint (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+          (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q))
+    (target :
+      Filter.Tendsto
+        (fun q =>
+          MWZ.CommonEnd.thirdBD p i j s q -
+            ↑(q ^ (3 / 2) *
+                Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+        MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonEnd.Third p R i j s
+structure MWZ.CommonEnd.Fourth (D : MWZ.Central.Data) (p : MWZ.Window.Model) (Z : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonEnd.Fourth.real : MWZ.CommonOuter.FourthSurface D p Z
+  MWZ.CommonEnd.Fourth.wick : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonBC.WickB p p.BG (Z q) q ∧
+        MWZ.CommonBC.WickB p p.BG (MWZ.Attach.cycle (Z q)) q ∧
+          MWZ.CommonBC.WickB p p.BG (MWZ.Attach.cycle (MWZ.Attach.cycle (Z q))) q
+  MWZ.CommonEnd.Fourth.correction : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonTransport.Loss (MWZ.BoundaryAgreement.realB D p (Z q) q) (MWZ.CommonOuter.fourth D p (Z q) q)
+        (MWZ.CommonOuter.offsetB D p Z q)
+  MWZ.CommonEnd.Fourth.fixed : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.BoundaryAgreement.Joint (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+        (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)
+  MWZ.CommonEnd.Fourth.target : ∀ (K : MWZ.Window.Mom),
+      MWZ.Central.route D K →
+        Filter.Tendsto
+          (fun q =>
+            MWZ.CommonEnd.singleBD D p Z q -
+              q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+          MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.CommonEnd.Fourth.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {Z : ℝ → MWZ.Window.Mom}
+    (real : MWZ.CommonOuter.FourthSurface D p Z)
+    (wick :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonBC.WickB p p.BG (Z q) q ∧
+          MWZ.CommonBC.WickB p p.BG (MWZ.Attach.cycle (Z q)) q ∧
+            MWZ.CommonBC.WickB p p.BG (MWZ.Attach.cycle (MWZ.Attach.cycle (Z q))) q)
+    (correction :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonTransport.Loss (MWZ.BoundaryAgreement.realB D p (Z q) q) (MWZ.CommonOuter.fourth D p (Z q) q)
+          (MWZ.CommonOuter.offsetB D p Z q))
+    (fixed :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.BoundaryAgreement.Joint (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+          (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q))
+    (target :
+      ∀ (K : MWZ.Window.Mom),
+        MWZ.Central.route D K →
+          Filter.Tendsto
+            (fun q =>
+              MWZ.CommonEnd.singleBD D p Z q -
+                q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+            MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonEnd.Fourth D p Z
+def MWZ.CommonEnd.Lines : MWZ.Window.Model → Prop :=
+fun p =>
+  ∀ (j : MWZ.Window.Vec),
+    0 < MWZ.Window.mag j →
+      ∀ (a : Bool),
+        ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0,
+          ∀ b < 0,
+            ∀ x ≤ b,
+              Filter.Tendsto
+                  (fun T =>
+                    (MWZ.CommonA.directLine p (MWZ.Window.mag j) false a θ T b (MWZ.LogPlane.edge x) -
+                          MWZ.External.particular p (MWZ.Window.mag j) x) /
+                        MWZ.External.softScale p (MWZ.Window.mag j) /
+                      MWZ.External.pref p)
+                  Filter.atBot (nhds (MWZ.CommonBC.centeredAt p j a b x)) ∧
+                Filter.Tendsto (fun T => MWZ.CommonA.directLine p (MWZ.Window.mag j) true a θ T b (MWZ.LogPlane.edge x))
+                  Filter.atBot (nhds (MWZ.CommonBC.reversedAt p j a b x))
+structure MWZ.CommonEnd.BranchB (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (q : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonEnd.BranchB.direct : ∀ (a : Bool),
+      MWZ.CommonEnd.Fits a (MWZ.CommonTransport.directLine p (MWZ.Triad.ray q) (fun d => MWZ.BDOrderBC.lightD p d K) a)
+  MWZ.CommonEnd.BranchB.mixed : ∀ (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonE p K a q)
+  MWZ.CommonEnd.BranchB.charged : ∀ (o : Option Bool) (a : Bool),
+      MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonCurrent p K q o a)
+  MWZ.CommonEnd.BranchB.ordered : ∀ (o : Option Bool) (a : Bool),
+      ∀ b < 0,
+        MWZ.CommonTransport.extension a (MWZ.CommonBC.commonCurrent p K q o a) b = MWZ.CommonRay.native p K q o a b
+constructor:
+  MWZ.CommonEnd.BranchB.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {q : ℝ}
+    (direct :
+      ∀ (a : Bool),
+        MWZ.CommonEnd.Fits a
+          (MWZ.CommonTransport.directLine p (MWZ.Triad.ray q) (fun d => MWZ.BDOrderBC.lightD p d K) a))
+    (mixed : ∀ (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonE p K a q))
+    (charged : ∀ (o : Option Bool) (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonCurrent p K q o a))
+    (ordered :
+      ∀ (o : Option Bool) (a : Bool),
+        ∀ b < 0,
+          MWZ.CommonTransport.extension a (MWZ.CommonBC.commonCurrent p K q o a) b = MWZ.CommonRay.native p K q o a b) :
+    MWZ.CommonEnd.BranchB p K q
+structure MWZ.CommonEnd.BranchC (p : MWZ.Window.Model) (i j s : ℝ → MWZ.Window.Vec) (q : ℝ) : Prop
+number of parameters: 5
+fields:
+  MWZ.CommonEnd.BranchC.direct : ∀ (a : Bool),
+      MWZ.CommonEnd.Fits a (MWZ.CommonTransport.directLine p (s q) (fun d => MWZ.BDOrderBC.lightC p d (i q) (j q)) a)
+  MWZ.CommonEnd.BranchC.gradient : ∀ (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonG p i j s a q)
+  MWZ.CommonEnd.BranchC.mixed : ∀ (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonU p i j s a q)
+constructor:
+  MWZ.CommonEnd.BranchC.mk {p : MWZ.Window.Model} {i j s : ℝ → MWZ.Window.Vec} {q : ℝ}
+    (direct :
+      ∀ (a : Bool),
+        MWZ.CommonEnd.Fits a (MWZ.CommonTransport.directLine p (s q) (fun d => MWZ.BDOrderBC.lightC p d (i q) (j q)) a))
+    (gradient : ∀ (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonG p i j s a q))
+    (mixed : ∀ (a : Bool), MWZ.CommonEnd.Fits a (MWZ.CommonBC.commonU p i j s a q)) : MWZ.CommonEnd.BranchC p i j s q
+def MWZ.CommonEnd.Fits : Bool → MWZ.CommonTransport.Kernel → Prop :=
+fun a U =>
+  ∀ b < 0,
+    Differentiable ℂ (MWZ.CommonTransport.extension a U b) ∧
+      (∀ e > 0,
+          ∀ x ≤ b, U e b x = Clock.InIn.damping e (-x) * MWZ.CommonTransport.extension a U b (MWZ.LogPlane.edge x)) ∧
+        ∀ (F : ℂ → ℂ),
+          Differentiable ℂ F →
+            (∀ e > 0, ∀ x ≤ b, U e b x = Clock.InIn.damping e (-x) * F (MWZ.LogPlane.edge x)) →
+              MWZ.CommonTransport.extension a U b = F
+def MWZ.CommonEnd.thirdBD : MWZ.Window.Model →
+  (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → ℂ :=
+fun p i j s q =>
+  have V :=
+    MWZ.Spectrum.tone p.l q *
+      (MWZ.ExchangeGradient.amplitude p * MWZ.CommonEnd.observe (MWZ.CommonTransport.rayC p i j s q));
+  V + (starRingEnd ℂ) V
+def MWZ.CommonEnd.singleBD : MWZ.Central.Data → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → ℝ → ℝ :=
+fun D p Z q =>
+  MWZ.ExchangeSingle.prefactor D p *
+    (MWZ.Spectrum.tone p.l q * MWZ.CommonEnd.observe (MWZ.CommonTransport.rayFourth D p (Z q) q)).re
+def MWZ.CommonEnd.observe : MWZ.Orders.Field → ℂ :=
+fun G => MWZ.Spectrum.pos0.limUnder fun θ => Clock.Bulk.future.limUnder (MWZ.Orders.past (G θ))
+structure MWZ.CommonA.Common (D : MWZ.Central.Data) (p : MWZ.Window.Model) (X : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonA.Common.atFixed : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.BoundaryAgreement.Joint (MWZ.CommonA.fromTree p (X s) s) (MWZ.CommonA.pure p (X s) s)
+        (MWZ.General.read p (X s) s)
+  MWZ.CommonA.Common.physical : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonA.value p (X s) s = MWZ.General.read p (X s) s
+  MWZ.CommonA.Common.wave : ∀ (n : ℕ),
+      Filter.Tendsto (fun s => MWZ.CommonA.value p (X s) s - MWZ.Central.A (MWZ.General.setS D s) p n) MWZ.Spectrum.pos0
+        (nhds 0)
+constructor:
+  MWZ.CommonA.Common.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {X : ℝ → MWZ.Window.Mom}
+    (atFixed :
+      ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.BoundaryAgreement.Joint (MWZ.CommonA.fromTree p (X s) s) (MWZ.CommonA.pure p (X s) s)
+          (MWZ.General.read p (X s) s))
+    (physical : ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonA.value p (X s) s = MWZ.General.read p (X s) s)
+    (wave :
+      ∀ (n : ℕ),
+        Filter.Tendsto (fun s => MWZ.CommonA.value p (X s) s - MWZ.Central.A (MWZ.General.setS D s) p n)
+          MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonA.Common D p X
+def MWZ.CommonA.pure : MWZ.Window.Model → MWZ.Window.Mom → ℝ → MWZ.Orders.Field :=
+fun p K s θ w => MWZ.BoundaryAgreement.rays p K s θ w + MWZ.CommonA.raysPair p K s θ w
+def MWZ.CommonA.fromTree : MWZ.Window.Model → MWZ.Window.Mom → ℝ → MWZ.Orders.Field :=
+fun p K s e W =>
+  MWZ.Tilt.sampled
+    (fun w =>
+      MWZ.General.original w p K e - (MWZ.General.reference w p K s e - MWZ.General.reference w p K s 0) -
+          (MWZ.GeneralOrder.wedge w p (MWZ.Order.sortedMom K) - MWZ.GeneralOrder.boundary w p (MWZ.Order.sortedMom K)) +
+        (MWZ.General.Protocol.two (MWZ.CommonA.shared e W) p K s - MWZ.General.cut w p K s))
+    W
+def MWZ.CommonOuter.shared : MWZ.Window.Model → MWZ.Window.Vec → (Bool → Clock.Wave) → ℂ → MWZ.Orders.Field :=
+fun p i L N e w =>
+  MWZ.ExchangeDirect.subtract p
+    (fun x => ∑ a, Clock.InIn.damping e (-x) * L a x * MWZ.CommonBC.centeredAt p i a w.2 x / ↑x ^ 4) N
+    (MWZ.Window.mag i) w
+def MWZ.CommonOuter.residueOuter : MWZ.Window.Model → ℂ :=
+fun p => Complex.I * MWZ.CommonBC.C p / (2 * ↑p.m) * (1 / MWZ.CommonBC.z p true ^ 2 - 1 / MWZ.CommonBC.z p false ^ 2)
+def MWZ.CommonOuter.adjust : MWZ.Window.Model → ℝ → ℂ → ℂ :=
+fun p k N => N * MWZ.CommonOuter.residueOuter p / MWZ.External.softScale p k
+def MWZ.CommonOuter.offsetB : MWZ.Central.Data → MWZ.Window.Model → (ℝ → MWZ.Window.Mom) → ℝ → ℂ :=
+fun D p Z q =>
+  Clock.Bulk.SK.Triangle.norm (D.x / MWZ.ExchangeSingle.total D) (D.y / MWZ.ExchangeSingle.total D)
+      (D.z / MWZ.ExchangeSingle.total D) *
+    MWZ.CommonOuter.adjust p q (MWZ.ExchangeDirect.constantAt (MWZ.Attach.cycle (MWZ.Attach.cycle (Z q))))
+def MWZ.CommonOuter.offsetC : MWZ.Window.Model → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → ℂ :=
+fun p i j q => MWZ.CommonOuter.adjust p q (MWZ.ExchangeArm.normC (i q) (j q))
+def MWZ.CommonOuter.atB : MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℝ → ℝ → ℝ → MWZ.Orders.Field :=
+fun p K r t u q =>
+  have Y := MWZ.Attach.cycle K;
+  have Z := MWZ.Attach.cycle Y;
+  fun e w =>
+  Clock.Bulk.SK.Triangle.norm r t u * MWZ.CommonOuter.sharedD p Z q e w +
+        Clock.Bulk.SK.Triangle.norm r t u *
+          (MWZ.CommonOuter.currentRow p K q none e w + MWZ.CommonOuter.currentRow p Y q none e w +
+            MWZ.CommonOuter.currentRow p Z q none e w) +
+      (MWZ.CommonOuter.neutralRow p K r t u q e w + MWZ.CommonOuter.neutralRow p Y t u r q e w +
+        MWZ.CommonOuter.neutralRow p Z u r t q e w) +
+    Clock.Bulk.SK.Triangle.norm r t u *
+      (MWZ.CommonOuter.pairRow p Y q e w + MWZ.CommonOuter.pairRow p Z q e w + MWZ.CommonOuter.pairRow p K q e w)
+def MWZ.CommonOuter.atC : MWZ.Window.Model →
+  (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → MWZ.Orders.Field :=
+fun p i j s q e w =>
+  MWZ.CommonOuter.sharedC p i j s q e w +
+      MWZ.CommonOuter.cut
+        (fun d b x => MWZ.CommonBC.commonG p i j s false q d b x + MWZ.CommonBC.commonG p i j s true q d b x) e w +
+    (MWZ.CommonOuter.cut (MWZ.CommonBC.commonU p i j s false q) e w +
+        MWZ.CommonOuter.cut (MWZ.CommonBC.commonU p i j s true q) e w +
+      (MWZ.CommonOuter.cut (MWZ.CommonBC.commonU p j i s false q) e w +
+        MWZ.CommonOuter.cut (MWZ.CommonBC.commonU p j i s true q) e w))
+structure MWZ.CommonOuter.FourthSurface (D : MWZ.Central.Data) (p : MWZ.Window.Model) (Z : ℝ → MWZ.Window.Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonOuter.FourthSurface.original : MWZ.BoundaryAgreement.Single D p Z
+  MWZ.CommonOuter.FourthSurface.correction : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonOuter.Change (MWZ.BoundaryAgreement.realB D p (Z q) q) (MWZ.CommonOuter.fourth D p (Z q) q)
+        (MWZ.CommonOuter.offsetB D p Z q)
+  MWZ.CommonOuter.FourthSurface.evaluation : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonOuter.Read (MWZ.CommonOuter.fourth D p (Z q) q)
+        (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)
+  MWZ.CommonOuter.FourthSurface.difference : Filter.Tendsto
+      (fun q => MWZ.CommonOuter.reading (MWZ.CommonOuter.fourth D p (Z q) q) - MWZ.BDOrderBC.valB D p Z q)
+      MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonOuter.FourthSurface.target : ∀ (K : MWZ.Window.Mom),
+      MWZ.Central.route D K →
+        Filter.Tendsto
+          (fun q =>
+            MWZ.CommonOuter.signalB D p Z q -
+              q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+          MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.CommonOuter.FourthSurface.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {Z : ℝ → MWZ.Window.Mom}
+    (original : MWZ.BoundaryAgreement.Single D p Z)
+    (correction :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonOuter.Change (MWZ.BoundaryAgreement.realB D p (Z q) q) (MWZ.CommonOuter.fourth D p (Z q) q)
+          (MWZ.CommonOuter.offsetB D p Z q))
+    (evaluation :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonOuter.Read (MWZ.CommonOuter.fourth D p (Z q) q)
+          (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q))
+    (difference :
+      Filter.Tendsto
+        (fun q => MWZ.CommonOuter.reading (MWZ.CommonOuter.fourth D p (Z q) q) - MWZ.BDOrderBC.valB D p Z q)
+        MWZ.Spectrum.pos0 (nhds 0))
+    (target :
+      ∀ (K : MWZ.Window.Mom),
+        MWZ.Central.route D K →
+          Filter.Tendsto
+            (fun q =>
+              MWZ.CommonOuter.signalB D p Z q -
+                q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+            MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonOuter.FourthSurface D p Z
+structure MWZ.CommonOuter.ThirdSurface (p : MWZ.Window.Model) (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) : Prop
+number of parameters: 5
+fields:
+  MWZ.CommonOuter.ThirdSurface.original : MWZ.BoundaryAgreement.Squeezed p R i j s
+  MWZ.CommonOuter.ThirdSurface.correction : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonOuter.Change (MWZ.Orders.C.totalAt p p.BG i j s q) (MWZ.CommonOuter.atC p i j s q)
+        (MWZ.CommonOuter.offsetC p i j q)
+  MWZ.CommonOuter.ThirdSurface.evaluation : ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+      MWZ.CommonOuter.Read (MWZ.CommonOuter.atC p i j s q)
+        (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)
+  MWZ.CommonOuter.ThirdSurface.difference : Filter.Tendsto
+      (fun q => MWZ.CommonOuter.reading (MWZ.CommonOuter.atC p i j s q) - MWZ.BDOrderBC.valC p p.BG i j s q)
+      MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonOuter.ThirdSurface.target : Filter.Tendsto
+      (fun q =>
+        MWZ.CommonOuter.signalC p i j s q -
+          ↑(q ^ (3 / 2) * Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+      MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.CommonOuter.ThirdSurface.mk {p : MWZ.Window.Model} {R : ℝ} {i j s : ℝ → MWZ.Window.Vec}
+    (original : MWZ.BoundaryAgreement.Squeezed p R i j s)
+    (correction :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonOuter.Change (MWZ.Orders.C.totalAt p p.BG i j s q) (MWZ.CommonOuter.atC p i j s q)
+          (MWZ.CommonOuter.offsetC p i j q))
+    (evaluation :
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonOuter.Read (MWZ.CommonOuter.atC p i j s q)
+          (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q))
+    (difference :
+      Filter.Tendsto
+        (fun q => MWZ.CommonOuter.reading (MWZ.CommonOuter.atC p i j s q) - MWZ.BDOrderBC.valC p p.BG i j s q)
+        MWZ.Spectrum.pos0 (nhds 0))
+    (target :
+      Filter.Tendsto
+        (fun q =>
+          MWZ.CommonOuter.signalC p i j s q -
+            ↑(q ^ (3 / 2) *
+                Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+        MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonOuter.ThirdSurface p R i j s
+def MWZ.CommonTransport.Loss : MWZ.Orders.Field → MWZ.Orders.Field → ℂ → Prop :=
+fun R S c => MWZ.Orders.Proven (fun e w => R e w - S e w) c
+def MWZ.CommonTransport.extension : Bool → MWZ.CommonTransport.Kernel → ℝ → MWZ.BDOrderBC.Hol :=
+fun a U => if h : MWZ.CommonRay.Has a U then Exists.choose h else fun x x_1 => 0
+def MWZ.CommonTransport.bend : Bool → MWZ.CommonTransport.Kernel → MWZ.Orders.Field :=
+fun a U θ w => MWZ.BDOrderBC.contour a (MWZ.CommonTransport.extension a U w.2) θ w.1 w.2
+def MWZ.CommonTransport.rayB : MWZ.Window.Model → MWZ.Window.Mom → ℝ → ℝ → ℝ → ℝ → MWZ.Orders.Field :=
+fun p K r t u q =>
+  have Y := MWZ.Attach.cycle K;
+  have Z := MWZ.Attach.cycle Y;
+  fun e w =>
+  Clock.Bulk.SK.Triangle.norm r t u *
+          MWZ.CommonTransport.tiltedDirect p (MWZ.Triad.ray q) (fun a => MWZ.BDOrderBC.lightD p a Z)
+            (MWZ.ExchangeDirect.constantAt Z) e w +
+        Clock.Bulk.SK.Triangle.norm r t u *
+          (MWZ.CommonTransport.rayCurrent p K q none e w + MWZ.CommonTransport.rayCurrent p Y q none e w +
+            MWZ.CommonTransport.rayCurrent p Z q none e w) +
+      (MWZ.CommonTransport.rayNeutral p K r t u q e w + MWZ.CommonTransport.rayNeutral p Y t u r q e w +
+        MWZ.CommonTransport.rayNeutral p Z u r t q e w) +
+    Clock.Bulk.SK.Triangle.norm r t u *
+      (MWZ.CommonTransport.rayPair p Y q e w + MWZ.CommonTransport.rayPair p Z q e w +
+        MWZ.CommonTransport.rayPair p K q e w)
+def MWZ.CommonTransport.rayC : MWZ.Window.Model →
+  (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → (ℝ → MWZ.Window.Vec) → ℝ → MWZ.Orders.Field :=
+fun p i j s q e w =>
+  MWZ.CommonTransport.tiltedDirect p (s q) (fun a => MWZ.BDOrderBC.lightC p a (i q) (j q))
+        (MWZ.ExchangeArm.normC (i q) (j q)) e w +
+      (MWZ.CommonTransport.bend false (MWZ.CommonBC.commonG p i j s false q) e w +
+        MWZ.CommonTransport.bend true (MWZ.CommonBC.commonG p i j s true q) e w) +
+    (MWZ.CommonTransport.bend false (MWZ.CommonBC.commonU p i j s false q) e w +
+        MWZ.CommonTransport.bend true (MWZ.CommonBC.commonU p i j s true q) e w +
+      (MWZ.CommonTransport.bend false (MWZ.CommonBC.commonU p j i s false q) e w +
+        MWZ.CommonTransport.bend true (MWZ.CommonBC.commonU p j i s true q) e w))
+structure MWZ.CommonRay.Anchored (p : MWZ.Window.Model) (K : MWZ.Window.Mom) (q : ℝ) (o : Option Bool) (a : Bool) : Prop
+number of parameters: 5
+fields:
+  MWZ.CommonRay.Anchored.interior : ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonRay.Inside p K q o a θ
+  MWZ.CommonRay.Anchored.physical : MWZ.BDOrderBC.Rel (MWZ.CommonOuter.cut (MWZ.CommonBC.commonCurrent p K q o a))
+      fun θ w => MWZ.BDOrderBC.contour a (MWZ.CommonRay.native p K q o a w.2) θ w.1 w.2
+  MWZ.CommonRay.Anchored.diff : ∀ b < 0, Differentiable ℂ (MWZ.CommonRay.native p K q o a b)
+  MWZ.CommonRay.Anchored.real : ∀ b < 0,
+      ∀ (e x : ℝ),
+        x ≤ b →
+          MWZ.CommonBC.commonCurrent p K q o a e b x =
+            Clock.InIn.damping e (-x) * MWZ.CommonRay.native p K q o a b (MWZ.LogPlane.edge x)
+  MWZ.CommonRay.Anchored.unique : ∀ b < 0,
+      ∀ (H : MWZ.BDOrderBC.Hol),
+        Differentiable ℂ H →
+          (∀ e > 0,
+              ∀ x ≤ b,
+                MWZ.CommonBC.commonCurrent p K q o a e b x = Clock.InIn.damping e (-x) * H (MWZ.LogPlane.edge x)) →
+            H = MWZ.CommonRay.native p K q o a b
+  MWZ.CommonRay.Anchored.curve : ∀ (w : Clock.Bulk.Cutoffs),
+      w.a < w.b →
+        ∀ (θ : ℝ),
+          MWZ.BDOrderBC.contour a (MWZ.CommonRay.native p K q o a w.b) θ w.a w.b =
+            ∫ (x : ℝ),
+              (MWZ.BDOrderBC.sloped w θ).jac a x *
+                MWZ.BDOrderBC.vol (MWZ.CommonRay.native p K q o a w.b)
+                  ((MWZ.BDOrderBC.sloped w θ).z a x) ∂MWZ.Window.window w
+constructor:
+  MWZ.CommonRay.Anchored.mk {p : MWZ.Window.Model} {K : MWZ.Window.Mom} {q : ℝ} {o : Option Bool} {a : Bool}
+    (interior : ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonRay.Inside p K q o a θ)
+    (physical :
+      MWZ.BDOrderBC.Rel (MWZ.CommonOuter.cut (MWZ.CommonBC.commonCurrent p K q o a)) fun θ w =>
+        MWZ.BDOrderBC.contour a (MWZ.CommonRay.native p K q o a w.2) θ w.1 w.2)
+    (diff : ∀ b < 0, Differentiable ℂ (MWZ.CommonRay.native p K q o a b))
+    (real :
+      ∀ b < 0,
+        ∀ (e x : ℝ),
+          x ≤ b →
+            MWZ.CommonBC.commonCurrent p K q o a e b x =
+              Clock.InIn.damping e (-x) * MWZ.CommonRay.native p K q o a b (MWZ.LogPlane.edge x))
+    (unique :
+      ∀ b < 0,
+        ∀ (H : MWZ.BDOrderBC.Hol),
+          Differentiable ℂ H →
+            (∀ e > 0,
+                ∀ x ≤ b,
+                  MWZ.CommonBC.commonCurrent p K q o a e b x = Clock.InIn.damping e (-x) * H (MWZ.LogPlane.edge x)) →
+              H = MWZ.CommonRay.native p K q o a b)
+    (curve :
+      ∀ (w : Clock.Bulk.Cutoffs),
+        w.a < w.b →
+          ∀ (θ : ℝ),
+            MWZ.BDOrderBC.contour a (MWZ.CommonRay.native p K q o a w.b) θ w.a w.b =
+              ∫ (x : ℝ),
+                (MWZ.BDOrderBC.sloped w θ).jac a x *
+                  MWZ.BDOrderBC.vol (MWZ.CommonRay.native p K q o a w.b)
+                    ((MWZ.BDOrderBC.sloped w θ).z a x) ∂MWZ.Window.window w) :
+    MWZ.CommonRay.Anchored p K q o a
+def MWZ.CommonRay.Inside : MWZ.Window.Model → MWZ.Window.Mom → ℝ → Option Bool → Bool → ℝ → Prop :=
+fun p K q o a θ =>
+  (∀ (d : Bool) (b : ℝ) (z : ℂ),
+      Filter.Tendsto (fun T => MWZ.CommonA.directLine p (MWZ.Window.mag (K 1)) true d θ T b z) Filter.atBot
+        (nhds (MWZ.CommonA.corner p (MWZ.Window.mag (K 1)) true d b z))) ∧
+    (∀ b < 0,
+        ∀ (z : ℂ),
+          Filter.Tendsto (fun T => MWZ.CommonRay.symbolic p K q o a θ T b z) Filter.atBot
+            (nhds (MWZ.CommonRay.native p K q o a b z))) ∧
+      ∀ (w : Clock.Bulk.Cutoffs),
+        ∀ x ≤ w.b,
+          Filter.Tendsto (fun T => MWZ.CommonRay.slopedKernel p K q o a θ x (MWZ.Sector.clip w T)) Filter.atBot
+            (nhds (MWZ.CommonRay.native p K q o a w.b ((MWZ.Sector.ray w θ).z a x)))
+def MWZ.CommonRay.native : MWZ.Window.Model → MWZ.Window.Mom → ℝ → Option Bool → Bool → ℝ → ℂ → ℂ :=
+fun p K q o a b z =>
+  MWZ.BDOrderBC.connected p K o a z
+    (MWZ.CommonRay.charged p o.isSome (MWZ.ExchangeCharged.diagonal K q o) (MWZ.ExchangeCharged.currentT K o) (K 1) a b
+      z)
+    (MWZ.CommonRay.softEnd p q a b z)
+structure MWZ.CommonBC.WickB (p : MWZ.Window.Model) (B : ℂ) (K : MWZ.Window.Mom) (q : ℝ) : Prop
+number of parameters: 4
+fields:
+  MWZ.CommonBC.WickB.direct : ∀ (a : Bool) (b x : ℝ),
+      x ≤ b →
+        b < 0 →
+          MWZ.CommonBC.WickEnd b (fun w => ↑p.Λ ^ 3 / ↑p.α * MWZ.CommonBC.stripD p B K q a x w)
+            (MWZ.BDOrderBC.lightD p a K x * MWZ.CommonBC.centeredAt p (MWZ.Triad.ray q) a b x)
+  MWZ.CommonBC.WickB.neutral : ∀ (a : Bool) (b x : ℝ),
+      x ≤ b →
+        b < 0 →
+          ∀ (e : ℝ),
+            MWZ.CommonBC.WickEnd b (fun w => Clock.InIn.damping e (-x) / ↑x ^ 4 * MWZ.CommonBC.stripE p B K q a x w)
+              (MWZ.CommonBC.commonE p K a q e b x)
+  MWZ.CommonBC.WickB.currents : ∀ (o : Option Bool) (a : Bool) (b x y : ℝ),
+      x ≤ b →
+        y ≤ b →
+          b < 0 →
+            MWZ.CommonBC.WickEnd b (MWZ.CommonBC.stripCurrent p B K q o a x y) (MWZ.CommonBC.rawAt p K q o a b x y)
+constructor:
+  MWZ.CommonBC.WickB.mk {p : MWZ.Window.Model} {B : ℂ} {K : MWZ.Window.Mom} {q : ℝ}
+    (direct :
+      ∀ (a : Bool) (b x : ℝ),
+        x ≤ b →
+          b < 0 →
+            MWZ.CommonBC.WickEnd b (fun w => ↑p.Λ ^ 3 / ↑p.α * MWZ.CommonBC.stripD p B K q a x w)
+              (MWZ.BDOrderBC.lightD p a K x * MWZ.CommonBC.centeredAt p (MWZ.Triad.ray q) a b x))
+    (neutral :
+      ∀ (a : Bool) (b x : ℝ),
+        x ≤ b →
+          b < 0 →
+            ∀ (e : ℝ),
+              MWZ.CommonBC.WickEnd b (fun w => Clock.InIn.damping e (-x) / ↑x ^ 4 * MWZ.CommonBC.stripE p B K q a x w)
+                (MWZ.CommonBC.commonE p K a q e b x))
+    (currents :
+      ∀ (o : Option Bool) (a : Bool) (b x y : ℝ),
+        x ≤ b →
+          y ≤ b →
+            b < 0 →
+              MWZ.CommonBC.WickEnd b (MWZ.CommonBC.stripCurrent p B K q o a x y) (MWZ.CommonBC.rawAt p K q o a b x y)) :
+    MWZ.CommonBC.WickB p B K q
+structure MWZ.CommonBC.WickC (p : MWZ.Window.Model) (B : ℂ) (i j s : ℝ → MWZ.Window.Vec) (q : ℝ) : Prop
+number of parameters: 6
+fields:
+  MWZ.CommonBC.WickC.plain : ∀ (a : Bool) (b x : ℝ),
+      x ≤ b →
+        b < 0 →
+          MWZ.CommonBC.WickEnd b
+            (fun w => MWZ.CommonBC.normThree p * MWZ.CommonBC.stripT p B (i q) (j q) (s q) a x none w)
+            (MWZ.BDOrderBC.lightC p a (i q) (j q) x * MWZ.CommonBC.centeredAt p (s q) a b x)
+  MWZ.CommonBC.WickC.gradient : ∀ (a : Bool) (b x : ℝ),
+      x ≤ b →
+        b < 0 →
+          ∀ (e : ℝ),
+            MWZ.CommonBC.WickEnd b
+              (fun w =>
+                Clock.InIn.damping e (-x) * (-1 / ↑x) ^ 4 * MWZ.CommonBC.normThree p *
+                  (MWZ.CommonBC.stripT p B (i q) (j q) (s q) a x (some false) w +
+                    MWZ.CommonBC.stripT p B (i q) (j q) (s q) a x (some true) w))
+              (MWZ.CommonBC.commonG p i j s a q e b x)
+  MWZ.CommonBC.WickC.mixed : ∀ (a : Bool) (b x : ℝ),
+      x ≤ b →
+        b < 0 →
+          ∀ (e : ℝ),
+            MWZ.CommonBC.WickEnd b
+              (fun w =>
+                Clock.InIn.damping e (-x) * MWZ.CommonBC.normThree p / ↑x ^ 4 *
+                  MWZ.CommonBC.stripU p B (i q) (j q) (s q) a x w)
+              (MWZ.CommonBC.commonU p i j s a q e b x)
+constructor:
+  MWZ.CommonBC.WickC.mk {p : MWZ.Window.Model} {B : ℂ} {i j s : ℝ → MWZ.Window.Vec} {q : ℝ}
+    (plain :
+      ∀ (a : Bool) (b x : ℝ),
+        x ≤ b →
+          b < 0 →
+            MWZ.CommonBC.WickEnd b
+              (fun w => MWZ.CommonBC.normThree p * MWZ.CommonBC.stripT p B (i q) (j q) (s q) a x none w)
+              (MWZ.BDOrderBC.lightC p a (i q) (j q) x * MWZ.CommonBC.centeredAt p (s q) a b x))
+    (gradient :
+      ∀ (a : Bool) (b x : ℝ),
+        x ≤ b →
+          b < 0 →
+            ∀ (e : ℝ),
+              MWZ.CommonBC.WickEnd b
+                (fun w =>
+                  Clock.InIn.damping e (-x) * (-1 / ↑x) ^ 4 * MWZ.CommonBC.normThree p *
+                    (MWZ.CommonBC.stripT p B (i q) (j q) (s q) a x (some false) w +
+                      MWZ.CommonBC.stripT p B (i q) (j q) (s q) a x (some true) w))
+                (MWZ.CommonBC.commonG p i j s a q e b x))
+    (mixed :
+      ∀ (a : Bool) (b x : ℝ),
+        x ≤ b →
+          b < 0 →
+            ∀ (e : ℝ),
+              MWZ.CommonBC.WickEnd b
+                (fun w =>
+                  Clock.InIn.damping e (-x) * MWZ.CommonBC.normThree p / ↑x ^ 4 *
+                    MWZ.CommonBC.stripU p B (i q) (j q) (s q) a x w)
+                (MWZ.CommonBC.commonU p i j s a q e b x)) :
+    MWZ.CommonBC.WickC p B i j s q
+def MWZ.CommonBC.centeredAt : MWZ.Window.Model → MWZ.Window.Vec → Bool → ℝ → ℝ → ℂ :=
+fun p i a b x =>
+  (MWZ.CommonBC.finite p i a b x - MWZ.External.particular p (MWZ.Window.mag i) x) /
+      MWZ.External.softScale p (MWZ.Window.mag i) /
+    MWZ.External.pref p
+def MWZ.CommonBC.commonCurrent : MWZ.Window.Model → MWZ.Window.Mom → ℝ → Option Bool → Bool → ℝ → ℝ → ℝ → ℂ :=
+fun p K q o a e b x =>
+  MWZ.Spectrum.pos0.limUnder fun d => ∫ (y : ℝ) in Set.Iic b, MWZ.CommonBC.densityAt p K q o a e b x d y
+def MWZ.CommonBC.finiteBody : MWZ.Window.Model → MWZ.Window.Vec → MWZ.Window.Vec → Bool → Clock.Wave → ℝ → ℝ → ℝ → ℂ :=
+fun p i j a W e b x =>
+  Clock.InIn.damping e (-x) * W x * MWZ.CommonBC.reversedAt p j a b x * MWZ.CommonBC.centeredAt p i a b x / ↑x ^ 4
+def MWZ.CommonBC.z : MWZ.Window.Model → Bool → ℂ :=
+fun p u => Clock.Δ (MWZ.FiniteCollapsed.index p.m u) + Clock.ix (-p.l)
+def MWZ.CommonBC.C : MWZ.Window.Model → ℂ :=
+fun p => -1 / 3 + 2 * Complex.I * (1 - ↑p.c) * ↑p.l * Clock.χ 1 p.l p.m
+structure MWZ.BoundaryAgreement.Joint (X Y : MWZ.Orders.Field) (v : ℂ) : Prop
+number of parameters: 3
+parents:
+  MWZ.BoundaryAgreement.Joint.toAgreement : MWZ.BoundaryAgreement.Agreement X Y v
+fields:
+  MWZ.BoundaryAgreement.Agreement.real : MWZ.Orders.Proven X v
+  MWZ.BoundaryAgreement.Agreement.diagonal : MWZ.Orders.Twice MWZ.Spectrum.pos0 MWZ.Spectrum.pos0
+      (fun e r => X e (MWZ.Orders.diagonal r)) v
+  MWZ.BoundaryAgreement.Agreement.common : ∃ L,
+      Filter.Tendsto L Clock.Bulk.future (nhds v) ∧
+        (∀ᶠ (r : ℝ) in Clock.Bulk.future,
+            MWZ.Orders.Twice MWZ.Spectrum.pos0 Filter.atBot (fun e T => X e (T, r)) (L r)) ∧
+          ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0,
+            ∀ᶠ (r : ℝ) in Clock.Bulk.future, Filter.Tendsto (fun T => Y θ (T, r)) Filter.atBot (nhds (L r))
+  MWZ.BoundaryAgreement.Agreement.contour : MWZ.BDOrderBC.BD Y v
+  MWZ.BoundaryAgreement.Joint.existsPast : ∀ᶠ (z : ℝ × ℝ) in MWZ.Spectrum.pos0 ×ˢ Clock.Bulk.future,
+      Filter.Tendsto (fun T => Y z.1 (T, z.2)) Filter.atBot (nhds (MWZ.Orders.past (Y z.1) z.2))
+  MWZ.BoundaryAgreement.Joint.joint : Filter.Tendsto (fun z => MWZ.Orders.past (Y z.1) z.2)
+      (MWZ.Spectrum.pos0 ×ˢ Clock.Bulk.future) (nhds v)
+constructor:
+  MWZ.BoundaryAgreement.Joint.mk {X Y : MWZ.Orders.Field} {v : ℂ} (toAgreement : MWZ.BoundaryAgreement.Agreement X Y v)
+    (existsPast :
+      ∀ᶠ (z : ℝ × ℝ) in MWZ.Spectrum.pos0 ×ˢ Clock.Bulk.future,
+        Filter.Tendsto (fun T => Y z.1 (T, z.2)) Filter.atBot (nhds (MWZ.Orders.past (Y z.1) z.2)))
+    (joint : Filter.Tendsto (fun z => MWZ.Orders.past (Y z.1) z.2) (MWZ.Spectrum.pos0 ×ˢ Clock.Bulk.future) (nhds v)) :
+    MWZ.BoundaryAgreement.Joint X Y v
+field notation resolution order:
+  MWZ.BoundaryAgreement.Joint, MWZ.BoundaryAgreement.Agreement
+structure MWZ.BoundaryAgreement.Agreement (X Y : MWZ.Orders.Field) (v : ℂ) : Prop
+number of parameters: 3
+fields:
+  MWZ.BoundaryAgreement.Agreement.real : MWZ.Orders.Proven X v
+  MWZ.BoundaryAgreement.Agreement.diagonal : MWZ.Orders.Twice MWZ.Spectrum.pos0 MWZ.Spectrum.pos0
+      (fun e r => X e (MWZ.Orders.diagonal r)) v
+  MWZ.BoundaryAgreement.Agreement.common : ∃ L,
+      Filter.Tendsto L Clock.Bulk.future (nhds v) ∧
+        (∀ᶠ (r : ℝ) in Clock.Bulk.future,
+            MWZ.Orders.Twice MWZ.Spectrum.pos0 Filter.atBot (fun e T => X e (T, r)) (L r)) ∧
+          ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0,
+            ∀ᶠ (r : ℝ) in Clock.Bulk.future, Filter.Tendsto (fun T => Y θ (T, r)) Filter.atBot (nhds (L r))
+  MWZ.BoundaryAgreement.Agreement.contour : MWZ.BDOrderBC.BD Y v
+constructor:
+  MWZ.BoundaryAgreement.Agreement.mk {X Y : MWZ.Orders.Field} {v : ℂ} (real : MWZ.Orders.Proven X v)
+    (diagonal : MWZ.Orders.Twice MWZ.Spectrum.pos0 MWZ.Spectrum.pos0 (fun e r => X e (MWZ.Orders.diagonal r)) v)
+    (common :
+      ∃ L,
+        Filter.Tendsto L Clock.Bulk.future (nhds v) ∧
+          (∀ᶠ (r : ℝ) in Clock.Bulk.future,
+              MWZ.Orders.Twice MWZ.Spectrum.pos0 Filter.atBot (fun e T => X e (T, r)) (L r)) ∧
+            ∀ᶠ (θ : ℝ) in MWZ.Spectrum.pos0,
+              ∀ᶠ (r : ℝ) in Clock.Bulk.future, Filter.Tendsto (fun T => Y θ (T, r)) Filter.atBot (nhds (L r)))
+    (contour : MWZ.BDOrderBC.BD Y v) : MWZ.BoundaryAgreement.Agreement X Y v
+structure MWZ.Orders.Complete (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) :
+  Prop
+number of parameters: 4
+fields:
+  MWZ.Orders.Complete.orders : MWZ.Orders.Verified D p g pot
+  MWZ.Orders.Complete.cut : ∀ {r m : ℝ} (c : Clock.Bulk.Cutoffs) (H : Clock.Bulk.Vacuum r m) (F G : Clock.Wave),
+      c.a ≤ c.b →
+        ContinuousOn F (Set.Icc c.a c.b) →
+          ContinuousOn G (Set.Icc c.a c.b) →
+            m ≠ 0 → MWZ.Orders.Four (MWZ.Orders.Outermost.outer c H F G) (Clock.Bulk.SK.OuterCut.source c r m F G)
+  MWZ.Orders.Complete.appendixB : ∀ (K : MWZ.Window.Mom),
+      MWZ.Central.route D K → MWZ.Orders.Four (MWZ.Orders.Windowed.fullB D p K) ↑(MWZ.Central.EqB D p)
+  MWZ.Orders.Complete.appendixC : ∀ (s : ℝ),
+      0 < s →
+        MWZ.Orders.Four (MWZ.Orders.Windowed.fullC Clock.Paper.AppendixC.Diagram.total D p s) ↑(MWZ.Central.EqC D p s)
+constructor:
+  MWZ.Orders.Complete.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (orders : MWZ.Orders.Verified D p g pot)
+    (cut :
+      ∀ {r m : ℝ} (c : Clock.Bulk.Cutoffs) (H : Clock.Bulk.Vacuum r m) (F G : Clock.Wave),
+        c.a ≤ c.b →
+          ContinuousOn F (Set.Icc c.a c.b) →
+            ContinuousOn G (Set.Icc c.a c.b) →
+              m ≠ 0 → MWZ.Orders.Four (MWZ.Orders.Outermost.outer c H F G) (Clock.Bulk.SK.OuterCut.source c r m F G))
+    (appendixB :
+      ∀ (K : MWZ.Window.Mom),
+        MWZ.Central.route D K → MWZ.Orders.Four (MWZ.Orders.Windowed.fullB D p K) ↑(MWZ.Central.EqB D p))
+    (appendixC :
+      ∀ (s : ℝ),
+        0 < s →
+          MWZ.Orders.Four (MWZ.Orders.Windowed.fullC Clock.Paper.AppendixC.Diagram.total D p s)
+            ↑(MWZ.Central.EqC D p s)) :
+    MWZ.Orders.Complete D p g pot
+structure MWZ.Orders.Verified (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) :
+  Prop
+number of parameters: 4
+fields:
+  MWZ.Orders.Verified.general : MWZ.General.Verified D p g pot
+  MWZ.Orders.Verified.free : ∀ (i : MWZ.Window.Vec),
+      0 < MWZ.Window.mag i →
+        ∀ (q a : Bool),
+          ∀ x < 0,
+            MWZ.Orders.Ribbon (fun w => MWZ.External.lineAt w p i q a x)
+              (Clock.Bulk.SoftRetarded.endFilter.limUnder fun w => MWZ.External.lineAt w p i q a x)
+  MWZ.Orders.Verified.soft : ∀ (q : ℝ),
+      0 < q →
+        ∀ (a : Bool),
+          ∀ t < 0,
+            MWZ.Orders.Ribbon (MWZ.Attach.endline p a t q)
+              (Clock.Bulk.SoftRetarded.endFilter.limUnder (MWZ.Attach.endline p a t q))
+  MWZ.Orders.Verified.collapsed : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+          MWZ.Orders.A.Inspection p (X q) q ∧
+            (∀ (n : ℕ), MWZ.Orders.Reference.retained p (X q) n) ∧
+              MWZ.Orders.Four (MWZ.Orders.A.fromTree p (X q) q) (MWZ.General.read p (X q) q)
+  MWZ.Orders.Verified.reference : ∀ (n : ℕ) (q : ℝ), 0 < q → MWZ.Orders.Reference.Inspection p (MWZ.Central.shape D) n q
+  MWZ.Orders.Verified.singleSoft : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+          let Y := MWZ.GeneralB.frame X s;
+          MWZ.Orders.B.Inspection p p.BG (Y q) q ∧
+            MWZ.Orders.Matched (MWZ.Orders.single D p Y q) (MWZ.GeneralB.sum D p Y q) ∧
+              MWZ.Orders.Four (MWZ.Orders.single D p Y q) (MWZ.Spectrum.pos0.limUnder (MWZ.GeneralB.sum D p Y q))
+  MWZ.Orders.Verified.threePoint : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            MWZ.Orders.C.Inspection p p.BG i j s q ∧
+              MWZ.Orders.Matched (MWZ.Orders.C.totalAt p p.BG i j s q) (MWZ.Orders.squeezed p i j s q) ∧
+                MWZ.Orders.Four (MWZ.Orders.C.totalAt p p.BG i j s q)
+                  (MWZ.Spectrum.pos0.limUnder (MWZ.Orders.squeezed p i j s q))
+constructor:
+  MWZ.Orders.Verified.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (general : MWZ.General.Verified D p g pot)
+    (free :
+      ∀ (i : MWZ.Window.Vec),
+        0 < MWZ.Window.mag i →
+          ∀ (q a : Bool),
+            ∀ x < 0,
+              MWZ.Orders.Ribbon (fun w => MWZ.External.lineAt w p i q a x)
+                (Clock.Bulk.SoftRetarded.endFilter.limUnder fun w => MWZ.External.lineAt w p i q a x))
+    (soft :
+      ∀ (q : ℝ),
+        0 < q →
+          ∀ (a : Bool),
+            ∀ t < 0,
+              MWZ.Orders.Ribbon (MWZ.Attach.endline p a t q)
+                (Clock.Bulk.SoftRetarded.endFilter.limUnder (MWZ.Attach.endline p a t q)))
+    (collapsed :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            MWZ.Orders.A.Inspection p (X q) q ∧
+              (∀ (n : ℕ), MWZ.Orders.Reference.retained p (X q) n) ∧
+                MWZ.Orders.Four (MWZ.Orders.A.fromTree p (X q) q) (MWZ.General.read p (X q) q))
+    (reference : ∀ (n : ℕ) (q : ℝ), 0 < q → MWZ.Orders.Reference.Inspection p (MWZ.Central.shape D) n q)
+    (singleSoft :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            let Y := MWZ.GeneralB.frame X s;
+            MWZ.Orders.B.Inspection p p.BG (Y q) q ∧
+              MWZ.Orders.Matched (MWZ.Orders.single D p Y q) (MWZ.GeneralB.sum D p Y q) ∧
+                MWZ.Orders.Four (MWZ.Orders.single D p Y q) (MWZ.Spectrum.pos0.limUnder (MWZ.GeneralB.sum D p Y q)))
+    (threePoint :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.Orders.C.Inspection p p.BG i j s q ∧
+                MWZ.Orders.Matched (MWZ.Orders.C.totalAt p p.BG i j s q) (MWZ.Orders.squeezed p i j s q) ∧
+                  MWZ.Orders.Four (MWZ.Orders.C.totalAt p p.BG i j s q)
+                    (MWZ.Spectrum.pos0.limUnder (MWZ.Orders.squeezed p i j s q))) :
+    MWZ.Orders.Verified D p g pot
+def MWZ.Orders.Four : MWZ.Orders.Field → ℂ → Prop :=
+fun F x =>
+  MWZ.Orders.Proven F x ∧
+    MWZ.Orders.Twice MWZ.Spectrum.pos0 MWZ.Spectrum.pos0 (fun e r => F e (MWZ.Orders.diagonal r)) x
+structure MWZ.Orders.Proven (F : MWZ.Orders.Field) (z : ℂ) : Prop
+number of parameters: 2
+fields:
+  MWZ.Orders.Proven.lateFirst : MWZ.Orders.Three MWZ.Spectrum.pos0 Filter.atBot Clock.Bulk.future
+      (fun e T r => F e (T, r)) z
+  MWZ.Orders.Proven.pastFirst : MWZ.Orders.Three MWZ.Spectrum.pos0 Clock.Bulk.future Filter.atBot
+      (fun e r T => F e (T, r)) z
+  MWZ.Orders.Proven.switchBeforeLate : MWZ.Orders.Three Clock.Bulk.future MWZ.Spectrum.pos0 Filter.atBot
+      (fun r e T => F e (T, r)) z
+  MWZ.Orders.Proven.joint : ∃ g,
+      Filter.Tendsto g MWZ.Spectrum.pos0 (nhds z) ∧
+        ∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0, Filter.Tendsto (F e) MWZ.Tilt.ends (nhds (g e))
+constructor:
+  MWZ.Orders.Proven.mk {F : MWZ.Orders.Field} {z : ℂ}
+    (lateFirst : MWZ.Orders.Three MWZ.Spectrum.pos0 Filter.atBot Clock.Bulk.future (fun e T r => F e (T, r)) z)
+    (pastFirst : MWZ.Orders.Three MWZ.Spectrum.pos0 Clock.Bulk.future Filter.atBot (fun e r T => F e (T, r)) z)
+    (switchBeforeLate : MWZ.Orders.Three Clock.Bulk.future MWZ.Spectrum.pos0 Filter.atBot (fun r e T => F e (T, r)) z)
+    (joint :
+      ∃ g,
+        Filter.Tendsto g MWZ.Spectrum.pos0 (nhds z) ∧
+          ∀ᶠ (e : ℝ) in MWZ.Spectrum.pos0, Filter.Tendsto (F e) MWZ.Tilt.ends (nhds (g e))) :
+    MWZ.Orders.Proven F z
+def MWZ.Orders.Three : Filter ℝ → Filter ℝ → Filter ℝ → (ℝ → ℝ → ℝ → ℂ) → ℂ → Prop :=
+fun a b c f z => ∃ g, Filter.Tendsto g a (nhds z) ∧ ∀ᶠ (x : ℝ) in a, MWZ.Orders.Twice b c (f x) (g x)
+def MWZ.Orders.Twice : Filter ℝ → Filter ℝ → (ℝ → ℝ → ℂ) → ℂ → Prop :=
+fun a b f z => ∃ g, Filter.Tendsto g a (nhds z) ∧ ∀ᶠ (x : ℝ) in a, Filter.Tendsto (f x) b (nhds (g x))
+def MWZ.Orders.diagonal : ℝ → ℝ × ℝ :=
+fun r => (-r⁻¹, -r)
+def MWZ.Orders.mean : (Clock.Bulk.Cutoffs → ℂ) → MWZ.Orders.Field :=
+fun F e w =>
+  have g := Clock.Bulk.SK.sampleAt F (-w.2);
+  Clock.InIn.damping e (-w.1) * g (-w.1) + ∫ (x : ℝ) in -w.2..-w.1, Clock.InIn.weightAt e x * g x
+structure MWZ.CommonEnd.Predictions (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad)
+  (pot : Clock.Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.CommonEnd.Predictions.all : MWZ.CommonEnd.Verified D p g pot
+  MWZ.CommonEnd.Predictions.a : ∀ (X : ℝ → MWZ.Window.Mom),
+      MWZ.General.Path D.k D.t X →
+        (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            MWZ.CommonEnd.Margin (MWZ.CommonA.fromTree p (X q) q) (MWZ.CommonA.pure p (X q) q)
+              (MWZ.General.read p (X q) q)) ∧
+          Filter.Tendsto
+            (fun q => MWZ.CommonA.value p (X q) q - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonEnd.Predictions.b : ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+      MWZ.GeneralB.Path D X s →
+        (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+            let Z := MWZ.GeneralB.frame X s;
+            MWZ.CommonEnd.Margin (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+              (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)) ∧
+          Filter.Tendsto
+            (fun q =>
+              MWZ.CommonEnd.singleBD D p (MWZ.GeneralB.frame X s) q -
+                q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+            MWZ.Spectrum.pos0 (nhds 0)
+  MWZ.CommonEnd.Predictions.c : ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+      0 < R →
+        MWZ.ExchangeSqueezed.Moving R i j s →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.CommonEnd.Margin (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+                (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)) ∧
+            Filter.Tendsto
+              (fun q =>
+                MWZ.CommonEnd.thirdBD p i j s q -
+                  ↑(q ^ (3 / 2) *
+                      Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+              MWZ.Spectrum.pos0 (nhds 0)
+constructor:
+  MWZ.CommonEnd.Predictions.mk {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+    (all : MWZ.CommonEnd.Verified D p g pot)
+    (a :
+      ∀ (X : ℝ → MWZ.Window.Mom),
+        MWZ.General.Path D.k D.t X →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              MWZ.CommonEnd.Margin (MWZ.CommonA.fromTree p (X q) q) (MWZ.CommonA.pure p (X q) q)
+                (MWZ.General.read p (X q) q)) ∧
+            Filter.Tendsto
+              (fun q =>
+                MWZ.CommonA.value p (X q) q - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+              MWZ.Spectrum.pos0 (nhds 0))
+    (b :
+      ∀ (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec),
+        MWZ.GeneralB.Path D X s →
+          (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+              let Z := MWZ.GeneralB.frame X s;
+              MWZ.CommonEnd.Margin (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+                (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)) ∧
+            Filter.Tendsto
+              (fun q =>
+                MWZ.CommonEnd.singleBD D p (MWZ.GeneralB.frame X s) q -
+                  q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+              MWZ.Spectrum.pos0 (nhds 0))
+    (c :
+      ∀ (R : ℝ) (i j s : ℝ → MWZ.Window.Vec),
+        0 < R →
+          MWZ.ExchangeSqueezed.Moving R i j s →
+            (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+                MWZ.CommonEnd.Margin (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+                  (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)) ∧
+              Filter.Tendsto
+                (fun q =>
+                  MWZ.CommonEnd.thirdBD p i j s q -
+                    ↑(q ^ (3 / 2) *
+                        Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+                MWZ.Spectrum.pos0 (nhds 0)) :
+    MWZ.CommonEnd.Predictions D p g pot
+structure MWZ.CommonEnd.Margin (F G : MWZ.Orders.Field) (v : ℂ) : Prop
+number of parameters: 3
+fields:
+  MWZ.CommonEnd.Margin.time : MWZ.BoundaryAgreement.Joint F G v
+  MWZ.CommonEnd.Margin.same : MWZ.BoundaryAgreement.JointMatch F G
+  MWZ.CommonEnd.Margin.physical : MWZ.Orders.Three Clock.Bulk.future MWZ.Spectrum.pos0 Filter.atBot
+      (fun b θ T => G θ (T, b)) v
+constructor:
+  MWZ.CommonEnd.Margin.mk {F G : MWZ.Orders.Field} {v : ℂ} (time : MWZ.BoundaryAgreement.Joint F G v)
+    (same : MWZ.BoundaryAgreement.JointMatch F G)
+    (physical : MWZ.Orders.Three Clock.Bulk.future MWZ.Spectrum.pos0 Filter.atBot (fun b θ T => G θ (T, b)) v) :
+    MWZ.CommonEnd.Margin F G v
+def MWZ.BoundaryAgreement.JointMatch : MWZ.Orders.Field → MWZ.Orders.Field → Prop :=
+fun X Y =>
+  ∀ᶠ (z : ℝ × ℝ) in MWZ.Spectrum.pos0 ×ˢ Clock.Bulk.future,
+    ∃ w,
+      MWZ.Orders.Twice MWZ.Spectrum.pos0 Filter.atBot (fun e T => X e (T, z.2)) w ∧
+        Filter.Tendsto (fun T => Y z.1 (T, z.2)) Filter.atBot (nhds w)
+def MWZ.BDOrderBC.contour : Bool → MWZ.BDOrderBC.Hol → ℝ → ℝ → ℝ → ℂ :=
+fun a F θ T t =>
+  (∫ (x : ℝ) in Real.log (-T)..Real.log (-t), MWZ.BDOrderBC.vol F (MWZ.BDOrderBC.pt a x θ)) +
+    ∫ (y : ℝ) in θ..0, MWZ.BDOrderBC.tangent a * MWZ.BDOrderBC.vol F (MWZ.BDOrderBC.pt a (Real.log (-t)) y)
+def Clock.InIn.damping : ℝ → ℝ → ℂ :=
+fun e x => Complex.exp (-↑e * ↑x) * (1 + ↑e * ↑x)
+def Clock.InIn.weightAt : ℝ → ℝ → ℂ :=
+fun e x => ↑e ^ 2 * ↑x * Complex.exp (-↑e * ↑x)

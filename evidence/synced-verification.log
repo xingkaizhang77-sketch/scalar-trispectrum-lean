@@ -1,0 +1,710 @@
++ /opt/homebrew/opt/python@3.15/bin/python3.15 -B sync.py
+Matched 2.8, A.21, B.7, B.11, B.13, B.16 and the full leading expressions in 3.32, 3.46, C.8 including the phase shift. Matched individual factors in 3.17, 3.27, 3.28, 3.42, 3.44, 3.45.
+Matched the finite-parameter signals in A.23–24, B.18–19 and C.6–7.
++ lake env lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lake build MWZ.GeneralRegression MWZ.CommonOrderReadings MWZ.SyncedPastBridge MWZ
+ℹ [7260/9076] Replayed MWZ.ExchangeSqueezedPathMomentsExpand
+info: MWZ/ExchangeSqueezedPathMomentsExpand.lean:37:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: MWZ/ExchangeSqueezedPathMomentsExpand.lean:46:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [7368/9076] Replayed MWZ.ExchangeChargedMoments
+info: MWZ/ExchangeChargedMoments.lean:72:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [7474/9076] Replayed MWZ.ExchangeSurfaceExpand
+info: MWZ/ExchangeSurfaceExpand.lean:53:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [7496/9076] Replayed MWZ.ExchangeGradientSum
+info: MWZ/ExchangeGradientSum.lean:41:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [7706/9076] Replayed Clock
+info: Clock.lean:145:0: 'Clock.InIn.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:146:0: 'Clock.InIn.mixed_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:147:0: 'Clock.InIn.ordered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:148:0: 'Clock.InIn.tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:149:0: 'Clock.BD.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:150:0: 'Clock.BD.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:151:0: 'Clock.BD.exchangeSK_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:152:0: 'Clock.Bulk.pair_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:153:0: 'Clock.Bulk.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:154:0: 'Clock.Bulk.triangle_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:155:0: 'Clock.Paper.reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:156:0: 'Clock.Bulk.SK.response_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:157:0: 'Clock.Paper.measured_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:158:0: 'Clock.Paper.pair_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:159:0: 'Clock.Paper.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:160:0: 'Clock.imaginary_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:161:0: 'Clock.BD.joint_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:162:0: 'Clock.BD.three_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:163:0: 'Clock.Paper.sum_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:164:0: 'Clock.Paper.collapsed_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:165:0: 'Clock.Paper.weighted_softAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:166:0: 'Clock.Paper.FiniteMatch.collapsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:167:0: 'Clock.Paper.FiniteMatch.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:168:0: 'Clock.Paper.FiniteMatch.squeezed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:169:0: 'Clock.AppendixA.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:170:0: 'Clock.AppendixA.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:171:0: 'Clock.AppendixA.tOsc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:172:0: 'Clock.AppendixA.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:173:0: 'Clock.Paper.collapsed_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:174:0: 'Clock.Paper.AppendixB.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:175:0: 'Clock.Paper.AppendixB.tOsc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:176:0: 'Clock.Paper.AppendixB.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:177:0: 'Clock.Paper.AppendixC.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:178:0: 'Clock.AppendixA.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:179:0: 'Clock.Paper.FiniteMatch.collapsed_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:180:0: 'Clock.Paper.FiniteMatch.collapsed_ordered_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:181:0: 'Clock.AppendixA.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:182:0: 'Clock.AppendixA.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:183:0: 'Clock.Paper.AppendixB.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:184:0: 'Clock.Paper.AppendixB.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:185:0: 'Clock.Paper.AppendixB.plus_rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:186:0: 'Clock.Paper.AppendixC.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:187:0: 'Clock.Paper.AppendixC.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:188:0: 'Clock.Paper.AppendixC.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:189:0: 'Clock.Bulk.SK.triangleLine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:190:0: 'Clock.Paper.shared_waveforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:191:0: 'Clock.Paper.uniform_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:192:0: 'Clock.Paper.waveforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:193:0: 'Clock.Paper.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:194:0: 'Clock.Paper.vertex_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:195:0: 'Clock.Paper.shared_dip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:196:0: 'Clock.Bulk.SK.PairFlux.window_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:197:0: 'Clock.Bulk.SK.PairFlux.same_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:198:0: 'Clock.Bulk.SK.CommonLate.raw_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:199:0: 'Clock.Bulk.SK.CommonLate.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:200:0: 'Clock.Bulk.SK.CommonLate.read_common_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:201:0: 'Clock.Bulk.SK.CommonLate.read_common_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:202:0: 'Clock.collapsed_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:203:0: 'Clock.soft_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8244/9076] Replayed MWZ.GeneralMoment
+info: MWZ/GeneralMoment.lean:50:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [8383/9076] Replayed MWZ.OrdersPower
+info: MWZ/OrdersPower.lean:34:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [8658/9076] Replayed MWZ.CommonBCMixed
+info: MWZ/CommonBCMixed.lean:71:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [8696/9076] Replayed MWZ.OrdersFlat
+info: MWZ/OrdersFlat.lean:50:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [8988/9076] Replayed MWZ.CommonBCAnchorLines
+info: MWZ/CommonBCAnchorLines.lean:76:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [9074/9076] Replayed MWZ
+info: MWZ.lean:67:0: Audited 25386 declarations in 1562 modules
+info: MWZ.lean:90:0: Input audit passed through 1198 local declarations
+info: MWZ.lean:122:0: 'MWZ.couplings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:123:0: 'MWZ.Action.rotate_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:124:0: 'MWZ.Action.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:125:0: 'MWZ.Action.effective_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:126:0: 'MWZ.Action.background_eom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:127:0: 'Clock.background' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:128:0: 'MWZ.Action.from_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:129:0: 'MWZ.Action.no_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:130:0: 'MWZ.Action.scale_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:131:0: 'MWZ.Action.scale_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:132:0: 'MWZ.Action.four_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:133:0: 'MWZ.Action.three_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:134:0: 'MWZ.Light.free_eom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:135:0: 'MWZ.Light.eom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:136:0: 'MWZ.Light.wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:137:0: 'MWZ.Light.external_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:138:0: 'MWZ.Dyson.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:139:0: 'MWZ.Dyson.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:140:0: 'MWZ.Dyson.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:141:0: 'MWZ.Dyson.to_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:142:0: 'MWZ.Dyson.to_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:143:0: 'MWZ.Dyson.to_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:144:0: 'MWZ.Dyson.to_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:145:0: 'MWZ.Higher.at_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:146:0: 'MWZ.Higher.at_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:147:0: 'MWZ.Higher.at_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:148:0: 'MWZ.Higher.at_bis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:149:0: 'MWZ.Higher.integrate_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:150:0: 'MWZ.Higher.two_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:151:0: 'MWZ.trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:152:0: 'MWZ.direct_sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:153:0: 'MWZ.single_sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:154:0: 'MWZ.squeezed_sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:155:0: 'MWZ.direct_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:156:0: 'MWZ.single_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:157:0: 'MWZ.squeezed_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:158:0: 'MWZ.waveforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:159:0: 'MWZ.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:160:0: 'MWZ.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:161:0: 'Clock.Paper.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:162:0: 'Clock.Paper.vertex_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:163:0: 'Clock.Paper.shared_dip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:165:0: 'MWZ.model_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:166:0: 'MWZ.shared_waveforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:167:0: 'MWZ.FiniteCollapsed.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:168:0: 'MWZ.FiniteCollapsed.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:169:0: 'MWZ.FiniteCollapsed.ordered_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:170:0: 'MWZ.FiniteCollapsed.ordered_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:171:0: 'MWZ.single_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:172:0: 'MWZ.finitePair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:173:0: 'MWZ.collapsed_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:174:0: 'MWZ.single_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:175:0: 'MWZ.pair_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:176:0: 'MWZ.Projected.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:178:0: 'MWZ.Window.from_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:179:0: 'MWZ.SectionSix.light_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:180:0: 'MWZ.SectionSix.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:182:0: 'MWZ.Original.from_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:183:0: 'MWZ.Original.action_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:184:0: 'MWZ.Original.direct_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:185:0: 'MWZ.Original.direct_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:186:0: 'MWZ.Original.sum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:187:0: 'MWZ.Window.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:188:0: 'MWZ.Window.internal_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:189:0: 'MWZ.Endpoints.hard_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:190:0: 'MWZ.Endpoints.soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:191:0: 'MWZ.Endpoints.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:192:0: 'MWZ.Original.Bridge.from_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:193:0: 'MWZ.Original.Bridge.ordered_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:194:0: 'MWZ.Original.Bridge.wightman' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:195:0: 'MWZ.Original.Bridge.late_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:196:0: 'MWZ.Original.Bridge.early_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:197:0: 'MWZ.Original.Bridge.upper_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:198:0: 'MWZ.Original.Bridge.Past.initial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:199:0: 'MWZ.Original.Bridge.raw_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:200:0: 'MWZ.Original.Bridge.weights_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:201:0: 'MWZ.Original.Bridge.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:202:0: 'MWZ.Original.Bridge.summed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:203:0: 'MWZ.Link.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:204:0: 'MWZ.Original.Bridge.ordered_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:205:0: 'MWZ.Original.Bridge.direct_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:206:0: 'MWZ.Original.Bridge.cubic_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:207:0: 'MWZ.Original.Bridge.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:208:0: 'MWZ.Link.common_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:209:0: 'MWZ.Original.Bridge.Raw.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:210:0: 'MWZ.Original.Bridge.Raw.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:211:0: 'MWZ.Original.Bridge.Raw.reads_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:212:0: 'MWZ.Original.Bridge.Raw.shared_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:213:0: 'MWZ.Original.Bridge.Raw.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:214:0: 'MWZ.Original.Bridge.Raw.all_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:215:0: 'MWZ.Original.Bridge.finite_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:216:0: 'MWZ.Original.Bridge.leading_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:217:0: 'MWZ.Original.Bridge.common_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:218:0: 'MWZ.Window.Split.jump_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:219:0: 'MWZ.Window.Split.ninety_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:220:0: 'MWZ.Link.bound_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:221:0: 'MWZ.Link.soft_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:222:0: 'MWZ.Link.remove_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:223:0: 'MWZ.Link.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:224:0: 'MWZ.Link.full_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:225:0: 'MWZ.Link.finite_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:226:0: 'MWZ.Link.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:227:0: 'MWZ.Link.tree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:228:0: 'MWZ.Link.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:229:0: 'MWZ.Window.Split.fixed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:230:0: 'MWZ.Window.Split.reduce_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:231:0: 'MWZ.Window.Split.physical_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:232:0: 'MWZ.Window.Split.future_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:233:0: 'MWZ.Window.Split.both_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:234:0: 'MWZ.Window.Split.raw_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:235:0: 'MWZ.Window.Split.nonlocal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:236:0: 'MWZ.Window.Split.local_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:237:0: 'MWZ.Window.Split.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:238:0: 'MWZ.Ray.physical_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:239:0: 'MWZ.Ray.damping' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:240:0: 'MWZ.Ray.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:241:0: 'MWZ.Ray.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:242:0: 'MWZ.Ray.rectangle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:243:0: 'MWZ.Ray.clock_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:244:0: 'MWZ.Ray.clock_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:245:0: 'MWZ.Window.Split.direct_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:246:0: 'MWZ.Link.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:247:0: 'MWZ.Link.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:248:0: 'MWZ.Link.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:250:0: 'MWZ.Central.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:251:0: 'MWZ.CommonOrder.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MWZ.lean:253:0: 'MWZ.SyncedPast.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9076 jobs).
++ lake env lean -DwarningAsError=true CentralAudit.lean
+Checked 4837 declarations across the central, selection and endpoint modules.
+Main closure: 9656 project declarations.
+Checked 793 selection dependencies. All three tree readouts use the cut without reference lists.
+Checked 381 physical dependencies without target coefficients.
+Checked 2212 input dependencies without manuscript targets.
+MWZ.General.main (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) (hg : g 0 = -1)
+  (ha : p.α ≠ 0) (hl : 0 < p.l) :
+  MWZ.General.Verified D p g pot ∧
+    (∀ (n : ℝ), 0 < n → MWZ.General.Verified D (MWZ.Central.scale p n) g pot) ∧
+      (p.m < p.l → ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : ℕ), MWZ.Central.Leading D p K j)
+MWZ.General.result {k l : ℝ} {p : MWZ.Window.Model} {X : ℝ → MWZ.Window.Mom} {P : Bool → Clock.Wave}
+  {g : MWZ.Action.Grad} {pot f v : Clock.Wave} (h : MWZ.Window.EOM p g pot f v) (bg : f 0 = p.BG)
+  (hp : MWZ.External.Physical p P) (ha : p.α ≠ 0) (hk : 0 < k) (hl : 0 < l) (ed : MWZ.ExchangeDiff.OrderedEnds p k l)
+  (path : MWZ.General.Path k l X) : MWZ.General.Result p k l X
+'MWZ.General.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Regression.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Regression.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+MWZ.Exchange.main (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave) (hg : g 0 = -1)
+  (ha : p.α ≠ 0) (hl : 0 < p.l) :
+  MWZ.Exchange.Verified D p g pot ∧
+    (∀ (n : ℝ), 0 < n → MWZ.Exchange.Verified D (MWZ.Central.scale p n) g pot) ∧
+      (p.m < p.l → ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : ℕ), MWZ.Central.Leading D p K j)
+'MWZ.Exchange.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Central.physical_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Central.fixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Central.joint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Central.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Selection.prove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Selection.kernels_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Selection.cube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Selection.channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ExchangeSingle.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ExchangeSqueezed.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ExchangeDiff.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ExchangeDiff.orderedEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.Path.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralC.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralOrder.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Protocol.same' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true BoundaryAudit.lean
+Proof-body traversal reached 11666 project declarations. Checked 47 mandatory dependencies.
+MWZ.CommonOrder.results (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave)
+  (hg : g 0 = -1) (ha : p.α ≠ 0) (hl : 0 < p.l) :
+  MWZ.CommonOrder.Verified D p g pot ∧
+    (∀ (n : ℝ), 0 < n → MWZ.CommonOrder.Verified D (MWZ.Central.scale p n) g pot) ∧
+      (p.m < p.l → ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : ℕ), MWZ.Central.Leading D p K j)
+MWZ.CommonOrder.Signals.a {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.CommonOrder.Signals r D p) (X : ℝ → MWZ.Window.Mom) :
+  MWZ.General.Path D.k D.t X →
+    (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonOrder.collapsed r p X q = MWZ.General.read p (X q) q) ∧
+      Filter.Tendsto
+          (fun q =>
+            MWZ.CommonOrder.collapsed r p X q - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+          MWZ.Spectrum.pos0 (nhds 0) ∧
+        ∀ (j : ℕ),
+          Filter.Tendsto (fun q => MWZ.CommonOrder.collapsed r p X q - MWZ.Central.A (MWZ.General.setS D q) p j)
+            MWZ.Spectrum.pos0 (nhds 0)
+MWZ.CommonOrder.Signals.b {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.CommonOrder.Signals r D p) (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec) :
+  MWZ.GeneralB.Path D X s →
+    (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        let Z := MWZ.GeneralB.frame X s;
+        MWZ.CommonOrder.rawB r D p Z q = MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q) ∧
+      Filter.Tendsto (MWZ.CommonOuter.offsetB D p (MWZ.GeneralB.frame X s)) MWZ.Spectrum.pos0 (nhds 0) ∧
+        Filter.Tendsto
+            (fun q =>
+              MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame X s) q -
+                q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+            MWZ.Spectrum.pos0 (nhds 0) ∧
+          ∀ (K : MWZ.Window.Mom),
+            MWZ.Central.route D K →
+              Filter.Tendsto
+                (fun q =>
+                  MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame X s) q -
+                    q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+                MWZ.Spectrum.pos0 (nhds 0)
+MWZ.CommonOrder.Signals.dimensionalB {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.CommonOrder.Signals r D p) (X : ℝ → MWZ.Window.Mom) :
+  MWZ.GeneralB.Dimensional D X →
+    Filter.Tendsto
+      (fun w =>
+        MWZ.CommonOrder.single r D p (MWZ.GeneralB.frame (MWZ.GeneralB.normalized D X) (MWZ.GeneralB.fourth D X))
+            (w / MWZ.ExchangeSingle.total D) -
+          (w / MWZ.ExchangeSingle.total D) ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z w)
+      MWZ.Spectrum.pos0 (nhds 0)
+MWZ.CommonOrder.Signals.c {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.CommonOrder.Signals r D p) (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) :
+  0 < R →
+    MWZ.ExchangeSqueezed.Moving R i j s →
+      (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+          MWZ.CommonOrder.rawC r p i j s q = MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q) ∧
+        Filter.Tendsto (MWZ.CommonOuter.offsetC p i j) MWZ.Spectrum.pos0 (nhds 0) ∧
+          Filter.Tendsto
+            (fun q =>
+              MWZ.CommonOrder.squeezed r p i j s q -
+                ↑(q ^ (3 / 2) *
+                    Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+            MWZ.Spectrum.pos0 (nhds 0)
+MWZ.CommonOrder.Signals.centralC {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.CommonOrder.Signals r D p) (i j s : ℝ → MWZ.Window.Vec) :
+  MWZ.ExchangeSqueezed.Moving D.k i j s →
+    Filter.Tendsto (fun q => MWZ.CommonOrder.squeezed r p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q)
+      MWZ.Spectrum.pos0 (nhds 0)
+'MWZ.CommonOrder.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+MWZ.CommonEnd.results (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave)
+  (hg : g 0 = -1) (ha : p.α ≠ 0) (hl : 0 < p.l) :
+  MWZ.CommonEnd.Predictions D p g pot ∧
+    (∀ (n : ℝ), 0 < n → MWZ.CommonEnd.Predictions D (MWZ.Central.scale p n) g pot) ∧
+      (p.m < p.l → ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : ℕ), MWZ.Central.Leading D p K j)
+MWZ.CommonEnd.Margin.physical {F G : MWZ.Orders.Field} {v : ℂ} (self : MWZ.CommonEnd.Margin F G v) :
+  MWZ.Orders.Three Clock.Bulk.future MWZ.Spectrum.pos0 Filter.atBot (fun b θ T => G θ (T, b)) v
+MWZ.CommonEnd.Predictions.a {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.CommonEnd.Predictions D p g pot) (X : ℝ → MWZ.Window.Mom) :
+  MWZ.General.Path D.k D.t X →
+    (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        MWZ.CommonEnd.Margin (MWZ.CommonA.fromTree p (X q) q) (MWZ.CommonA.pure p (X q) q)
+          (MWZ.General.read p (X q) q)) ∧
+      Filter.Tendsto
+        (fun q => MWZ.CommonA.value p (X q) q - ↑(Clock.TeX.collapsedFinite p.α p.Λ p.c p.l p.m D.k D.k D.t D.t q))
+        MWZ.Spectrum.pos0 (nhds 0)
+MWZ.CommonEnd.Predictions.b {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.CommonEnd.Predictions D p g pot) (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec) :
+  MWZ.GeneralB.Path D X s →
+    (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        let Z := MWZ.GeneralB.frame X s;
+        MWZ.CommonEnd.Margin (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+          (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)) ∧
+      Filter.Tendsto
+        (fun q =>
+          MWZ.CommonEnd.singleBD D p (MWZ.GeneralB.frame X s) q -
+            q ^ (3 / 2) * Clock.TeX.singleFinite p.α p.Λ p.c p.l p.m D.x D.y D.z (MWZ.ExchangeSingle.total D * q))
+        MWZ.Spectrum.pos0 (nhds 0)
+MWZ.CommonEnd.Predictions.c {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.CommonEnd.Predictions D p g pot) (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) :
+  0 < R →
+    MWZ.ExchangeSqueezed.Moving R i j s →
+      (∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+          MWZ.CommonEnd.Margin (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+            (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)) ∧
+        Filter.Tendsto
+          (fun q =>
+            MWZ.CommonEnd.thirdBD p i j s q -
+              ↑(q ^ (3 / 2) *
+                  Clock.TeX.squeezedFinite p.α p.Λ p.c p.l p.m (MWZ.Window.mag (i q)) (MWZ.Window.mag (j q)) q))
+          MWZ.Spectrum.pos0 (nhds 0)
+'MWZ.CommonEnd.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+MWZ.CommonEnd.main (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave)
+  (hg : g 0 = -1) (ha : p.α ≠ 0) (hl : 0 < p.l) :
+  MWZ.CommonEnd.Verified D p g pot ∧
+    (∀ (n : ℝ), 0 < n → MWZ.CommonEnd.Verified D (MWZ.Central.scale p n) g pot) ∧
+      (p.m < p.l → ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : ℕ), MWZ.Central.Leading D p K j)
+MWZ.CommonEnd.Verified.single {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.CommonEnd.Verified D p g pot) (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec) :
+  MWZ.GeneralB.Path D X s →
+    MWZ.CommonEnd.Fourth D p (MWZ.GeneralB.frame X s) ∧
+      ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+        let K := MWZ.GeneralB.frame X s q;
+        MWZ.CommonEnd.Placement p K q ∧
+          MWZ.CommonEnd.Placement p (MWZ.Attach.cycle K) q ∧
+            MWZ.CommonEnd.Placement p (MWZ.Attach.cycle (MWZ.Attach.cycle K)) q
+MWZ.CommonEnd.Verified.squeezed {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.CommonEnd.Verified D p g pot) (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) :
+  0 < R →
+    MWZ.ExchangeSqueezed.Moving R i j s →
+      MWZ.CommonEnd.Third p R i j s ∧
+        ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0, MWZ.CommonEnd.BranchC p i j s q ∧ MWZ.CommonEnd.BranchC p j i s q
+MWZ.CommonEnd.Verified.collapsed {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.CommonEnd.Verified D p g pot) (X : ℝ → MWZ.Window.Mom) :
+  MWZ.General.Path D.k D.t X → MWZ.CommonA.Common D p X
+MWZ.CommonA.Common.atFixed {D : MWZ.Central.Data} {p : MWZ.Window.Model} {X : ℝ → MWZ.Window.Mom}
+  (self : MWZ.CommonA.Common D p X) :
+  ∀ᶠ (s : ℝ) in MWZ.Spectrum.pos0,
+    MWZ.BoundaryAgreement.Joint (MWZ.CommonA.fromTree p (X s) s) (MWZ.CommonA.pure p (X s) s)
+      (MWZ.General.read p (X s) s)
+MWZ.CommonEnd.Fourth.fixed {D : MWZ.Central.Data} {p : MWZ.Window.Model} {Z : ℝ → MWZ.Window.Mom}
+  (self : MWZ.CommonEnd.Fourth D p Z) :
+  ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+    MWZ.BoundaryAgreement.Joint (MWZ.CommonOuter.fourth D p (Z q) q) (MWZ.CommonTransport.rayFourth D p (Z q) q)
+      (MWZ.BDOrderBC.valB D p Z q - MWZ.CommonOuter.offsetB D p Z q)
+MWZ.CommonEnd.Third.fixed {p : MWZ.Window.Model} {R : ℝ} {i j s : ℝ → MWZ.Window.Vec}
+  (self : MWZ.CommonEnd.Third p R i j s) :
+  ∀ᶠ (q : ℝ) in MWZ.Spectrum.pos0,
+    MWZ.BoundaryAgreement.Joint (MWZ.CommonOuter.atC p i j s q) (MWZ.CommonTransport.rayC p i j s q)
+      (MWZ.BDOrderBC.valC p p.BG i j s q - MWZ.CommonOuter.offsetC p i j q)
+MWZ.CommonTransport.all_loss {p : MWZ.Window.Model} {N : ℂ} {L P : Bool → Clock.Wave} {U : ℝ → Clock.Wave}
+  {i : MWZ.Window.Vec} (hp : MWZ.External.Physical p P) (ha : p.α ≠ 0) (hi : 0 < MWZ.Window.mag i)
+  (h : ∀ (e : ℝ), 0 < e → ∀ (a : Bool), MWZ.CommonOuter.Good p a (MWZ.Window.mag i) e (L a) N)
+  (l : ∀ (a : Bool), ∃ r, MWZ.BDOrderBC.Admits a r (L a) ∧ r < 0) (reg : ∀ (e : ℝ), Clock.Bulk.Reg (U e))
+  (eq :
+    ∀ (e x : ℝ),
+      x < 0 → U e x = ∑ a, Clock.InIn.damping e (-x) * L a x * MWZ.Triad.centered p a x (MWZ.Window.mag i) / ↑x ^ 4) :
+  MWZ.CommonTransport.Loss (fun e => MWZ.ExchangeDirect.subtract p (U e) N (MWZ.Window.mag i))
+    (MWZ.CommonOuter.shared p i L N) (MWZ.CommonOuter.adjust p (MWZ.Window.mag i) N)
+MWZ.CommonOuter.product (p : MWZ.Window.Model) (k : ℝ) (N : ℂ) {b : ℝ} (hb : b < 0) :
+  ∑ a, MWZ.CommonOuter.mainOuter p k a N b * MWZ.CommonBC.mainTail p k a b = N * MWZ.CommonOuter.residueOuter p
+'MWZ.CommonEnd.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonEnd.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonEnd.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonA.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonRay.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true SyncedPastAudit.lean
+Proof-body traversal reached 11835 project declarations. Checked 102 mandatory dependencies.
+MWZ.SyncedPast.complete (D : MWZ.Central.Data) (p : MWZ.Window.Model) (g : MWZ.Action.Grad) (pot : Clock.Wave)
+  (hg : g 0 = -1) (ha : p.α ≠ 0) (hl : 0 < p.l) :
+  MWZ.SyncedPast.Combined D p g pot ∧
+    (∀ (n : ℝ), 0 < n → MWZ.SyncedPast.Combined D (MWZ.Central.scale p n) g pot) ∧
+      (p.m < p.l → ∀ (K : MWZ.Window.Mom), MWZ.Central.route D K → ∀ (j : ℕ), MWZ.Central.Leading D p K j)
+MWZ.SyncedPast.Matches.a {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.SyncedPast.Matches r D p) (X : ℝ → MWZ.Window.Mom) :
+  MWZ.General.Path D.k D.t X →
+    (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q)) =ᶠ[MWZ.Spectrum.pos0]
+      MWZ.CommonOrder.collapsed r p X
+MWZ.SyncedPast.Matches.b {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.SyncedPast.Matches r D p) (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec) :
+  MWZ.GeneralB.Path D X s →
+    (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.fourth D p (MWZ.GeneralB.frame X s q) q)) =ᶠ[MWZ.Spectrum.pos0]
+      MWZ.CommonOrder.rawB r D p (MWZ.GeneralB.frame X s)
+MWZ.SyncedPast.Matches.c {r : MWZ.CommonOrder.Route} {D : MWZ.Central.Data} {p : MWZ.Window.Model}
+  (self : MWZ.SyncedPast.Matches r D p) (R : ℝ) (i j s : ℝ → MWZ.Window.Vec) :
+  0 < R →
+    MWZ.ExchangeSqueezed.Moving R i j s →
+      (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.squeezed p i j s q)) =ᶠ[MWZ.Spectrum.pos0]
+        MWZ.CommonOrder.rawC r p i j s
+MWZ.SyncedPast.Combined.a {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.SyncedPast.Combined D p g pot) (X : ℝ → MWZ.Window.Mom) :
+  MWZ.General.Path D.k D.t X →
+    ∀ (j : ℕ),
+      Filter.Tendsto
+        (fun q => MWZ.SyncedPast.read (MWZ.SyncedPast.collapsed p (X q) q) - MWZ.Central.A (MWZ.General.setS D q) p j)
+        MWZ.Spectrum.pos0 (nhds 0)
+MWZ.SyncedPast.Combined.b {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.SyncedPast.Combined D p g pot) (X : ℝ → MWZ.Window.Mom) (s : ℝ → MWZ.Window.Vec) :
+  MWZ.GeneralB.Path D X s →
+    ∀ (K : MWZ.Window.Mom),
+      MWZ.Central.route D K →
+        Filter.Tendsto
+          (fun q =>
+            MWZ.SyncedPast.signalB D p (MWZ.GeneralB.frame X s) q -
+              q ^ (3 / 2) * (MWZ.Central.B (MWZ.General.setR D (MWZ.ExchangeSingle.total D * q)) p K).re)
+          MWZ.Spectrum.pos0 (nhds 0)
+MWZ.SyncedPast.Combined.c {D : MWZ.Central.Data} {p : MWZ.Window.Model} {g : MWZ.Action.Grad} {pot : Clock.Wave}
+  (self : MWZ.SyncedPast.Combined D p g pot) (i j s : ℝ → MWZ.Window.Vec) :
+  MWZ.ExchangeSqueezed.Moving D.k i j s →
+    Filter.Tendsto (fun q => MWZ.SyncedPast.signalC p i j s q - ↑(q ^ (3 / 2)) * MWZ.Central.C D p q) MWZ.Spectrum.pos0
+      (nhds 0)
+'MWZ.SyncedPast.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true ConsumeSynced.lean
+'IntegrationTest.sameA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationTest.sameB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationTest.sameC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationTest.syncedA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationTest.syncedB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationTest.syncedC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationTest.sameScale' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true GeneralInputs.lean
+Wrote the typed dependency rows of 9656 project declarations.
++ lake env lean -DwarningAsError=true BoundaryInputs.lean
+Wrote the typed dependency rows of 11713 project declarations.
++ lake env lean -DwarningAsError=true SyncedPastInputs.lean
+Wrote the typed dependency rows of 11882 project declarations.
++ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B ../check-orders.py
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MWZ.Orders.completeMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.A.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.Reference.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.Reference.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.Windowed.all_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.Windowed.all_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.Outermost.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.B.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.C.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.Slit.split_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Orders.CPair.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralDiff.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.extraAdmits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.extraGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.extraInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.extraBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.vanishE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.vanishU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonBC.vanishG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonRay.rayE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonRay.rayU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.CommonRay.rayG' depends on axioms: [propext, Classical.choice, Quot.sound]
+27 axiom reports checked, 20 positive controls passed.
+REJECTED  01 late first  (Type mismatch)
+REJECTED  02 early first  (Type mismatch)
+REJECTED  03 switch before late  (Type mismatch)
+REJECTED  04 linked path  (Type mismatch)
+REJECTED  inner endpoint  (Type mismatch)
+REJECTED  single mean  (Type mismatch)
+REJECTED  two means  (Type mismatch)
+REJECTED  central difference  (Type mismatch)
+REJECTED  central waveform  (Type mismatch)
+REJECTED  ordered term  (Type mismatch)
+REJECTED  finite window B  (Type mismatch)
+REJECTED  finite window C  (Type mismatch)
+REJECTED  Appendix B  (Type mismatch)
+REJECTED  Appendix C  (Type mismatch)
+REJECTED  finite E  (Type mismatch)
+REJECTED  finite U  (Type mismatch)
+REJECTED  gradient pair  (Type mismatch)
+REJECTED  E ray  (Type mismatch)
+REJECTED  U ray  (Type mismatch)
+REJECTED  gradient ray  (Type mismatch)
+20 targeted mutations rejected.
++ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B check_boundaries.py
+REJECTED move past endpoint to zero in the linked path - Variant01OrdersCore.lean:102:2: error: Type mismatch
+REJECTED subtract the Abel density integral - Variant02OrdersAverage.lean:15:36: error: Tactic `rfl` failed: The left-hand side
+REJECTED reverse the past boundary sign in contour IBP - Variant03BoundaryFlatGreen.lean:112:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED subtract the restored collapsed contour pair - Variant04CommonABDFinal.lean:84:27: error: Application type mismatch: The argument
+REJECTED reverse the finite-surface tail - Variant05CommonBCExact.lean:41:88: error: unsolved goals
+REJECTED discard the antisymmetric pairing of the two exponents - Variant06CommonSourceProduct.lean:47:79: error: unsolved goals
+REJECTED wrong normalization of the common late residue - Variant07CommonOuterLimit.lean:76:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl =>
+REJECTED reverse the transport of the finite remainder - Variant08CommonTransportAll.lean:27:19: error: unsolved goals
+REJECTED drop the squeezed endpoint contribution at fixed momentum - Variant09CommonTransportSum.lean:75:2: error: Type mismatch
+REJECTED interchange the two BD tilt signs - Variant10CommonRayRead.lean:48:2: error: Type mismatch
+REJECTED reverse a charged placement on the tilted contour - Variant11CommonRayTotal.lean:83:59: error: Type mismatch
+REJECTED omit one hard assignment in a reversed mixed term - Variant12CommonRayTotal.lean:93:36: error: Application type mismatch: The argument
+REJECTED reverse the extracted squeezed amplitude on the contour - Variant13CommonEnd.lean:80:23: error: unsolved goals
+REJECTED wrong common-time correction in all fixed B readouts - Variant14CommonEnd.lean:74:30: error: Application type mismatch: The argument
+REJECTED flip the fixed-endpoint contour result - Variant15CommonReadouts.lean:59:10: error: Application type mismatch: The argument
+REJECTED reverse the appendix A comparison - Variant16CommonReadouts.lean:77:85: error: unsolved goals
+REJECTED double the physical soft momentum in appendix B - Variant17CommonReadouts.lean:89:84: error: unsolved goals
+REJECTED silently equate the two hard moduli in appendix C - Variant18CommonReadouts.lean:104:2: error: Type mismatch
+REJECTED transpose the real endpoints in route 01 - Variant19CommonOrderReadings.lean:49:29: error: Application type mismatch: The argument
+REJECTED approach the late endpoint from the wrong side in route 02 - Variant20CommonOrderReadings.lean:50:29: error: Application type mismatch: The argument
+REJECTED remove damping from the wrong side in route 03 - Variant21CommonOrderReadings.lean:51:36: error: Application type mismatch: The argument
+REJECTED collapse both endpoints to the late surface in route 04 - Variant22CommonOrderReadings.lean:52:24: error: Application type mismatch: The argument
+REJECTED substitute the real family for the BD contour - Variant23CommonOrderReadings.lean:53:22: error: Application type mismatch: The argument
+REJECTED reverse the fixed single-soft surface offset across all routes - Variant24CommonOrderReadings.lean:175:38: error: Application type mismatch: The argument
+REJECTED discard the squeezed surface offset before the soft limit - Variant25CommonOrderReadings.lean:180:38: error: Application type mismatch: The argument
+REJECTED change the collapsed momentum passed to the finite family - Variant26CommonOrderReadings.lean:166:2: error: unsolved goals
+REJECTED drop the hard energy scale from the finite single-soft family - Variant27CommonOrderReadings.lean:172:2: error: unsolved goals
+REJECTED change the squeezed momentum in the bridge to the finite family - Variant28CommonOrderReadings.lean:113:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+Rejected all 28 boundary source mutations.
++ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B check_central.py
+REJECTED drop B from four-point scan - Variant01SelectionScan.lean:140:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED include hard D unconditionally - Variant02SelectionScan.lean:140:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED wrong external soft leg - Variant03SelectionScan.lean:132:53: error: Tactic `decide` proved that the proposition
+REJECTED omit squeezed mixing - Variant04SelectionScan.lean:150:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED discard second C contraction - Variant05SelectionScan.lean:146:2: error: Tactic `rfl` failed: The left-hand side
+REJECTED duplicate C charge - Variant06SelectionOrbit.lean:60:2: error: Tactic `decide` proved that the proposition
+REJECTED wrong hard mixing leg in C - Variant07SelectionRead.lean:89:2: error: Tactic `decide` proved that the proposition
+REJECTED drop a squeezed placement after selection - Variant08SelectionRead.lean:158:2: error: Tactic `rfl` failed: The left-hand side
+REJECTED coincident flux sign - Variant09Wedge.lean:94:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED equal-time power - Variant10Contact.lean:75:52: error: unsolved goals
+REJECTED SK weight exchange - Variant11Joint.lean:72:41: error: unsolved goals
+REJECTED integer jet sign - Variant12Joint.lean:48:2: error: Tactic `rfl` failed: The left-hand side
+REJECTED nonlocal conjugation - Variant13Joint.lean:72:41: error: unsolved goals
+REJECTED series readout sign - Variant14Read.lean:25:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED squeezed momentum - Variant15Signals.lean:126:2: error: unsolved goals
+REJECTED omit a hard mixing time in the shared cutoff - Variant16ExchangeWeight.lean:66:36: error: Application type mismatch: The argument
+REJECTED incorrect charge in the regulated arm - Variant17ExchangeAll.lean:89:6: error: Type mismatch
+REJECTED exchange BD phase sectors - Variant18ExchangePast.lean:31:2: error: Type mismatch
+REJECTED reverse sign of the squeezed Wick kernel - Variant19ExchangeArmWick.lean:39:2: error: Type mismatch
+REJECTED reverse sign of the four-point Wick kernel - Variant20ExchangeBoxWick.lean:116:40: error: Type mismatch
+REJECTED wrong SK subtraction of the constant hard test - Variant21ExchangeReference.lean:32:2: error: ring failed, ring expressions not equal
+REJECTED reverse Taylor subtraction at the late boundary - Variant22ExchangeDirectBase.lean:33:2: error: Type mismatch
+REJECTED wrong sign of endpoint logarithm - Variant23ExchangeFP.lean:115:81: error: unsolved goals
+REJECTED wrong contact residue - Variant24ExchangeUnit.lean:89:57: error: unsolved goals
+REJECTED wrong direct squeezed SK sum - Variant25ExchangeArmFP.lean:52:4: error: Type mismatch
+REJECTED wrong direct single-soft SK sum - Variant26ExchangeDirectWick.lean:61:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED reverse the reference sign at fixed soft momentum - Variant27ExchangeDiffEnds.lean:77:2: error: Type mismatch
+REJECTED exchange the exact SK projections before removing the switch - Variant28ExchangeOrder.lean:47:4: error: Type mismatch: After simplification, term
+REJECTED opposite sign of the restored finite signal - Variant29ExchangeOrderSignal.lean:66:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED add the leading separated integral twice - Variant30ExchangeOrderRead.lean:43:96: error: unsolved goals
+REJECTED wrong soft frequency in squeezed post-Abel projection - Variant31ExchangeArmTerminal.lean:62:2: error: Tactic `apply` failed: could not unify the conclusion of `terminal n (sumProj_reads hp ha hR hv W)
+REJECTED change single-soft contact coefficient after removal of the switch - Variant32ExchangeDirectAbel.lean:66:15: error: Application type mismatch: The argument
+REJECTED reverse soft momentum routing under the mixed leg - Variant33ExchangeBoxInnerWick.lean:64:2: error: unsolved goals
+REJECTED wrong coefficient in the Green identity - Variant34ExchangeAbelFlux.lean:66:62: error: unsolved goals
+REJECTED wrong sign in the harmonic source - Variant35ExchangeAbelRoot.lean:28:68: error: unsolved goals
+REJECTED reverse one free soft power in the physical equation - Variant36ExchangeAbelDE.lean:58:54: error: unsolved goals
+REJECTED single-soft hard triangle - Variant37Large.lean:49:2: error: unsolved goals
+REJECTED opposite sign in the time-first collapsed waveform - Variant38ExchangeOrderedEnds.lean:93:71: error: unsolved goals
+REJECTED opposite residual when comparing switch and endpoint orders - Variant39ExchangeOrderedEnds.lean:131:21: error: Application type mismatch: The argument
+REJECTED subtract the squeezed mixed diagram - Variant40ExchangeGradientSum.lean:63:4: error: Type mismatch
+REJECTED reverse the squeezed gradient coefficient - Variant41ExchangeGradientSum.lean:28:71: error: unsolved goals
+REJECTED wrong sign of the restored squeezed waveform - Variant42ExchangeGradientSum.lean:61:30: error: unsolved goals
+REJECTED repeat a hard placement of diagram b - Variant43ExchangeSingleSum.lean:57:2: error: Type mismatch
+REJECTED reverse one placement of diagram c - Variant44ExchangeSingleSum.lean:57:2: error: Type mismatch
+REJECTED wrong sign of the restored single-soft waveform - Variant45ExchangeSingleWave.lean:60:73: error: unsolved goals
+REJECTED incorrect inner charged integral - Variant46ExchangeChargedResolve.lean:41:71: error: unsolved goals
+REJECTED wrong SK assignment in diagram b - Variant47ExchangeChargedWick.lean:38:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED wrong diagonal in the second contraction of diagram c - Variant48ExchangeCarrierVertex.lean:46:2: error: unsolved goals
+REJECTED reverse the charged Green identity - Variant49ExchangePinchDefect.lean:146:2: error: ring failed, ring expressions not equal
+REJECTED incorrect signed sum of the two branches of diagram e - Variant50ExchangeSurfaceECombine.lean:73:16: error: Application type mismatch: The argument
+REJECTED force the asymmetric transverse directions to be orthogonal - Variant51GeneralExample.lean:54:2: error: unsolved goals
+REJECTED force the third hard magnitude to the first pair's energy scale - Variant52GeneralPath.lean:54:13: error: Application type mismatch: The argument
+REJECTED leave a finite residual after removal of all cutoffs - Variant53GeneralDiffEnds.lean:47:13: error: Application type mismatch: The argument
+REJECTED reverse the sign of the individual Dyson vertex switches - Variant54GeneralDyson.lean:104:84: error: unsolved goals
+REJECTED double the diagonal in the finite collapsed waveform - Variant55GeneralSew.lean:130:60: error: unsolved goals
+REJECTED omit the frequency conjugation of the opposite charge - Variant56GeneralMixLimits.lean:69:2: error: Type mismatch
+REJECTED swap the two soft powers at a moving hard end - Variant57GeneralEnd.lean:126:2: error: Type mismatch: After simplification, term
+REJECTED reverse the spatial gradient contraction in the direct density - Variant58GeneralDirect.lean:33:99: error: unsolved goals
+REJECTED reverse the ordering correction at the conserved quartet - Variant59GeneralProjection.lean:107:62: error: unsolved goals
+REJECTED add back the collapsed reference with the wrong sign - Variant60GeneralRecovery.lean:56:2: error: unsolved goals
+REJECTED reverse both projected hard arms after the time limits - Variant61GeneralReading.lean:123:57: error: Application type mismatch: The argument
+REJECTED opposite sign against the four actual hard magnitudes - Variant62GeneralComponents.lean:89:9: error: Application type mismatch: The argument
+REJECTED double the normalization of the squeezed mixed integral - Variant63GeneralScale.lean:26:80: error: unsolved goals
+REJECTED double the physical momentum in the moving squeezed formula - Variant64GeneralCActual.lean:82:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED change the absolute soft prefactor after conversion of units - Variant65GeneralPhysical.lean:69:83: error: unsolved goals
+REJECTED claim a negative uniform error tolerance - Variant66GeneralUniform.lean:114:16: error: Type mismatch: After simplification, term
+REJECTED lose one charge orientation of the physical single-soft waveform - Variant67GeneralScale.lean:11:215: error: unsolved goals
+REJECTED duplicate the cyclic representative of d - Variant68GeneralCyclic.lean:162:2: error: 'change' tactic failed, pattern
+REJECTED subtract instead of restoring the common hard kernels - Variant69GeneralPrescription.lean:67:66: error: unsolved goals
+REJECTED change the sign of the contact subtraction in the finite kernel list - Variant70GeneralPrescription.lean:47:52: error: unsolved goals
+Rejected all 70 source mutations.
++ lake env /opt/homebrew/opt/python@3.15/bin/python3.15 -B check_synced.py
+REJECTED reverse branch angle inside the incoming estimate - <stdin>:49:2: error: Tactic `apply` failed: could not unify the conclusion of `LE.le.trans
+REJECTED unpair the incoming lower bound and moving amplitude - <stdin>:49:26: error: unsolved goals
+REJECTED shift deepest charged cutoff independently in graph c - <stdin>:94:15: error: Application type mismatch: The argument
+REJECTED reverse the innermost conjugation - <stdin>:81:4: error: Type mismatch
+REJECTED move only the external soft mixing cutoff - <stdin>:94:15: error: Application type mismatch: The argument
+REJECTED move the outer integration cutoff only - <stdin>:76:11: error: Application type mismatch: The argument
+REJECTED reverse common late subtraction - <stdin>:51:2: error: Type mismatch
+REJECTED reverse soft angle only in the squeezed derivative kernel - <stdin>:97:52: error: linarith failed to find a contradiction
+REJECTED reverse second graph c link - <stdin>:59:2: error: Type mismatch
+REJECTED reverse one graph e cycle - <stdin>:79:2: error: Type mismatch
+REJECTED discard the hard-leg interchange in squeezed - <stdin>:88:90: error: Application type mismatch: The argument
+REJECTED use reflected branch in the finite charged integral - <stdin>:46:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECTED use the wrong opening angle at finite T - <stdin>:50:17: error: Application type mismatch: The argument
+REJECTED change the finite collapsed channel slope - <stdin>:32:2: error: Type mismatch
+REJECTED add the collapsed reference instead of subtracting - <stdin>:56:12: error: Application type mismatch: The argument
+REJECTED reverse collapsed hard-arm restoration - <stdin>:96:2: error: Type mismatch
+REJECTED move the past endpoint of the collapsed mixed arm - <stdin>:30:27: error: linarith failed to find a contradiction
+REJECTED send the signed past endpoint to the future - <stdin>:34:2: error: Type mismatch
+REJECTED reverse the finite signal sign in B - <stdin>:59:2: error: unsolved goals
+REJECTED reverse the finite signal sign in C - <stdin>:64:2: error: unsolved goals
+Rejected all 20 common-cutoff mutations.
+Central common-past, common-surface and contour verification passed.

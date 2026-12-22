@@ -1,0 +1,313 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+26b266e227a368523cbfbe8980a219065adcf47fd69fd243ac2cbd60a4cdb172  MWZ/GeneralMain.lean
+eb901116b0792d5daf3531d0d52d6f492fdce5e4a90b8b16b149d7ccb86d62b8  MWZ/GeneralPrescription.lean
+bc74601c538d6852ff2b90550893681b5e45ed2337cd0fb6f3e4309014b3e4d1  MWZ/GeneralRegression.lean
+GeneralPrescription-OK
+GeneralMain-OK
+'MWZ.General.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Path.pair_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.recover_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.third_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralDiff.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralOrder.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Regression.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Regression.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ExchangeSingle.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.ExchangeSqueezed.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.Central.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralC.varying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralOrder.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralOrder.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.Path.fourth_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.Path.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.dyson_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralScale.B_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralScale.C_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Rotated.wick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.compact_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralC.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.Path.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.Dimensional.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.GeneralB.Path.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Protocol.arm_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Protocol.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Protocol.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWZ.General.Protocol.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure MWZ.General.Verified (D : Central.Data) (p : Model) (g : Action.Grad) (pot : Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.General.Verified.paths : Inputs D p g pot
+  MWZ.General.Verified.projected : ∀ (X : ℝ → Mom),
+      General.Path D.k D.t X → PairSelection X ∧ ∀ᶠ (s : ℝ) in pos0, Recovery p (X s) s
+  MWZ.General.Verified.protocol : ∀ (X : ℝ → Mom), General.Path D.k D.t X → ∀ᶠ (s : ℝ) in pos0, Protocol.Same p (X s) s
+  MWZ.General.Verified.allHardBands : General.Uniform p
+  MWZ.General.Verified.orderedLimit : ∀ (X : ℝ → Mom),
+      General.Path D.k D.t X → GeneralOrder.Reference p X (Probe.Geometry.quad D.k D.t 0)
+  MWZ.General.Verified.movingReference : ∀ (X : ℝ → Mom),
+      General.Path D.k D.t X → GeneralOrder.MovingReference p X (Probe.Geometry.quad D.k D.t 0)
+  MWZ.General.Verified.units : ↑(ExchangeSingle.prefactor D p) *
+              SK.Triangle.norm (D.x / ExchangeSingle.total D) (D.y / ExchangeSingle.total D)
+                (D.z / ExchangeSingle.total D) *
+            Attach.norm p /
+          External.pref p =
+        2 / ↑(ExchangeSingle.total D) ^ 9 ∧
+      ExchangeGradient.amplitude p * (↑p.Λ ^ 2 / (Complex.I * ↑p.α)) / External.pref p = 1
+  MWZ.General.Verified.physicalB : ∀ (X : ℝ → Mom), GeneralB.Dimensional D X → GeneralB.PhysicalResult D p X
+  MWZ.General.Verified.cyclic : ∀ (X : ℝ → Mom) (s : ℝ → Vec),
+      GeneralB.Path D X s →
+        ∀ᶠ (q : ℝ) in pos0,
+          ∀ (w : Cutoffs),
+            orders (Selection.selected Selection.fourth Link.full) w p p.BG (withSoft (GeneralB.keep X q) (s q)) =
+              Window.integrals GeneralB.cyclicLedger w p (Attach.route (GeneralB.frame X s q) q)
+  MWZ.General.Verified.single : ∀ (X : ℝ → Mom) (s : ℝ → Vec),
+      GeneralB.Path D X s →
+        GeneralB.Fourth X s ∧
+          (∀ᶠ (q : ℝ) in pos0,
+              WickEquivalent (Attach.route (GeneralB.frame X s q) q) (withSoft (GeneralB.keep X q) (s q))) ∧
+            GeneralB.Signal D p (GeneralB.frame X s) ∧
+              ∀ (K : Mom),
+                Central.route D K →
+                  Tendsto
+                    (fun q =>
+                      ExchangeSingle.observable D p p.BG (GeneralB.frame X s) q -
+                        q ^ (3 / 2) * (Central.B (setR D (ExchangeSingle.total D * q)) p K).re)
+                    pos0 (𝓝 0)
+  MWZ.General.Verified.endsB : ∀ (X : ℝ → Mom) (s : ℝ → Vec),
+      GeneralB.Path D X s → ∀ᶠ (q : ℝ) in pos0, GeneralB.EndsAt p (GeneralB.frame X s q) q
+  MWZ.General.Verified.hardBandC : GeneralC.Uniform p
+  MWZ.General.Verified.squeezed : ∀ (R : ℝ) (i j s : ℝ → Vec),
+      0 < R →
+        ExchangeSqueezed.Moving R i j s →
+          Third i j s ∧
+            ExchangeGradient.Combined p p.BG i j s (ExchangeSqueezed.integratedU p p.BG i j s) R ∧
+              Tendsto
+                (fun q =>
+                  ExchangeGradient.sumC p p.BG i j s (ExchangeSqueezed.integratedU p p.BG i j s) q -
+                    ↑(q ^ (3 / 2) * TeX.squeezedFinite p.α p.Λ p.c p.l p.m (mag (i q)) (mag (j q)) q))
+                pos0 (𝓝 0)
+constructor:
+  MWZ.General.Verified.mk {D : Central.Data} {p : Model} {g : Action.Grad} {pot : Wave} (paths : Inputs D p g pot)
+    (projected : ∀ (X : ℝ → Mom), General.Path D.k D.t X → PairSelection X ∧ ∀ᶠ (s : ℝ) in pos0, Recovery p (X s) s)
+    (protocol : ∀ (X : ℝ → Mom), General.Path D.k D.t X → ∀ᶠ (s : ℝ) in pos0, Protocol.Same p (X s) s)
+    (allHardBands : General.Uniform p)
+    (orderedLimit :
+      ∀ (X : ℝ → Mom), General.Path D.k D.t X → GeneralOrder.Reference p X (Probe.Geometry.quad D.k D.t 0))
+    (movingReference :
+      ∀ (X : ℝ → Mom), General.Path D.k D.t X → GeneralOrder.MovingReference p X (Probe.Geometry.quad D.k D.t 0))
+    (units :
+      ↑(ExchangeSingle.prefactor D p) *
+                SK.Triangle.norm (D.x / ExchangeSingle.total D) (D.y / ExchangeSingle.total D)
+                  (D.z / ExchangeSingle.total D) *
+              Attach.norm p /
+            External.pref p =
+          2 / ↑(ExchangeSingle.total D) ^ 9 ∧
+        ExchangeGradient.amplitude p * (↑p.Λ ^ 2 / (Complex.I * ↑p.α)) / External.pref p = 1)
+    (physicalB : ∀ (X : ℝ → Mom), GeneralB.Dimensional D X → GeneralB.PhysicalResult D p X)
+    (cyclic :
+      ∀ (X : ℝ → Mom) (s : ℝ → Vec),
+        GeneralB.Path D X s →
+          ∀ᶠ (q : ℝ) in pos0,
+            ∀ (w : Cutoffs),
+              orders (Selection.selected Selection.fourth Link.full) w p p.BG (withSoft (GeneralB.keep X q) (s q)) =
+                Window.integrals GeneralB.cyclicLedger w p (Attach.route (GeneralB.frame X s q) q))
+    (single :
+      ∀ (X : ℝ → Mom) (s : ℝ → Vec),
+        GeneralB.Path D X s →
+          GeneralB.Fourth X s ∧
+            (∀ᶠ (q : ℝ) in pos0,
+                WickEquivalent (Attach.route (GeneralB.frame X s q) q) (withSoft (GeneralB.keep X q) (s q))) ∧
+              GeneralB.Signal D p (GeneralB.frame X s) ∧
+                ∀ (K : Mom),
+                  Central.route D K →
+                    Tendsto
+                      (fun q =>
+                        ExchangeSingle.observable D p p.BG (GeneralB.frame X s) q -
+                          q ^ (3 / 2) * (Central.B (setR D (ExchangeSingle.total D * q)) p K).re)
+                      pos0 (𝓝 0))
+    (endsB :
+      ∀ (X : ℝ → Mom) (s : ℝ → Vec),
+        GeneralB.Path D X s → ∀ᶠ (q : ℝ) in pos0, GeneralB.EndsAt p (GeneralB.frame X s q) q)
+    (hardBandC : GeneralC.Uniform p)
+    (squeezed :
+      ∀ (R : ℝ) (i j s : ℝ → Vec),
+        0 < R →
+          ExchangeSqueezed.Moving R i j s →
+            Third i j s ∧
+              ExchangeGradient.Combined p p.BG i j s (ExchangeSqueezed.integratedU p p.BG i j s) R ∧
+                Tendsto
+                  (fun q =>
+                    ExchangeGradient.sumC p p.BG i j s (ExchangeSqueezed.integratedU p p.BG i j s) q -
+                      ↑(q ^ (3 / 2) * TeX.squeezedFinite p.α p.Λ p.c p.l p.m (mag (i q)) (mag (j q)) q))
+                  pos0 (𝓝 0)) :
+    Verified D p g pot
+structure MWZ.General.Inputs (D : Central.Data) (p : Model) (g : Action.Grad) (pot : Wave) : Prop
+number of parameters: 4
+fields:
+  MWZ.General.Inputs.built : Exchange.Verified D p g pot
+  MWZ.General.Inputs.anyCollapsed : ∀ (X : ℝ → Mom), General.Path D.k D.t X → General.Result p D.k D.t X
+  MWZ.General.Inputs.A : ∀ (X : ℝ → Mom),
+      General.Path D.k D.t X →
+        ∀ (n : ℕ), Tendsto (fun q => General.read p (X q) q - Central.A (setS D q) p n) pos0 (𝓝 0)
+  MWZ.General.Inputs.B : ∀ (K : Mom) (X : ℝ → Mom),
+      Central.route D K →
+        ExchangeBox.PhysicalPath X K →
+          Tendsto
+            (fun q =>
+              ExchangeSingle.observable D p p.BG X q -
+                q ^ (3 / 2) * (Central.B (setR D (ExchangeSingle.total D * q)) p K).re)
+            pos0 (𝓝 0)
+  MWZ.General.Inputs.C : ∀ (i j s : ℝ → Vec),
+      ExchangeSqueezed.Moving D.k i j s →
+        Tendsto
+          (fun q =>
+            ExchangeGradient.sumC p p.BG i j s (ExchangeSqueezed.integratedU p p.BG i j s) q -
+              ↑(q ^ (3 / 2)) * Central.C D p q)
+          pos0 (𝓝 0)
+constructor:
+  MWZ.General.Inputs.mk {D : Central.Data} {p : Model} {g : Action.Grad} {pot : Wave}
+    (built : Exchange.Verified D p g pot)
+    (anyCollapsed : ∀ (X : ℝ → Mom), General.Path D.k D.t X → General.Result p D.k D.t X)
+    (A :
+      ∀ (X : ℝ → Mom),
+        General.Path D.k D.t X →
+          ∀ (n : ℕ), Tendsto (fun q => General.read p (X q) q - Central.A (setS D q) p n) pos0 (𝓝 0))
+    (B :
+      ∀ (K : Mom) (X : ℝ → Mom),
+        Central.route D K →
+          ExchangeBox.PhysicalPath X K →
+            Tendsto
+              (fun q =>
+                ExchangeSingle.observable D p p.BG X q -
+                  q ^ (3 / 2) * (Central.B (setR D (ExchangeSingle.total D * q)) p K).re)
+              pos0 (𝓝 0))
+    (C :
+      ∀ (i j s : ℝ → Vec),
+        ExchangeSqueezed.Moving D.k i j s →
+          Tendsto
+            (fun q =>
+              ExchangeGradient.sumC p p.BG i j s (ExchangeSqueezed.integratedU p p.BG i j s) q -
+                ↑(q ^ (3 / 2)) * Central.C D p q)
+            pos0 (𝓝 0)) :
+    Inputs D p g pot
+structure MWZ.General.Recovery (p : Model) (K : Mom) (s : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.General.Recovery.split : ∀ (w : Cutoffs), reference w p K s 0 = General.cut w p K s + rest w p K
+  MWZ.General.Recovery.full : ∀ (w : Cutoffs) (e : ℝ),
+      General.original w p K e = Sample.error p K s e 0 w + reference w p K s e
+  MWZ.General.Recovery.restored : ∀ (w : Cutoffs) (e x : ℝ),
+      adjusted w p K s e x = Sample.error p K s e 0 w + atEnds p K s e x
+  MWZ.General.Recovery.ends : ∃ L,
+      (∀ᶠ (e : ℝ) in pos0,
+          (∀ (x : ℝ), 0 < x → Tendsto (past p K s e x) atBot (𝓝 (stage p K s e x))) ∧
+            Tendsto (stage p K s e) pos0 (𝓝 (L e))) ∧
+        Tendsto L pos0 (𝓝 (General.read p K s))
+constructor:
+  MWZ.General.Recovery.mk {p : Model} {K : Mom} {s : ℝ}
+    (split : ∀ (w : Cutoffs), reference w p K s 0 = General.cut w p K s + rest w p K)
+    (full : ∀ (w : Cutoffs) (e : ℝ), General.original w p K e = Sample.error p K s e 0 w + reference w p K s e)
+    (restored : ∀ (w : Cutoffs) (e x : ℝ), adjusted w p K s e x = Sample.error p K s e 0 w + atEnds p K s e x)
+    (ends :
+      ∃ L,
+        (∀ᶠ (e : ℝ) in pos0,
+            (∀ (x : ℝ), 0 < x → Tendsto (past p K s e x) atBot (𝓝 (stage p K s e x))) ∧
+              Tendsto (stage p K s e) pos0 (𝓝 (L e))) ∧
+          Tendsto L pos0 (𝓝 (General.read p K s))) :
+    Recovery p K s
+structure MWZ.GeneralB.EndsAt (p : Model) (K : Mom) (q : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralB.EndsAt.first : GeneralB.HardAt p p.BG K q
+  MWZ.GeneralB.EndsAt.second : GeneralB.HardAt p p.BG (Attach.cycle K) q
+  MWZ.GeneralB.EndsAt.third : GeneralB.HardAt p p.BG (Attach.cycle (Attach.cycle K)) q
+  MWZ.GeneralB.EndsAt.direct : GeneralB.DirectAt p p.BG (Attach.cycle (Attach.cycle K)) q
+constructor:
+  MWZ.GeneralB.EndsAt.mk {p : Model} {K : Mom} {q : ℝ} (first : GeneralB.HardAt p p.BG K q)
+    (second : GeneralB.HardAt p p.BG (Attach.cycle K) q)
+    (third : GeneralB.HardAt p p.BG (Attach.cycle (Attach.cycle K)) q)
+    (direct : GeneralB.DirectAt p p.BG (Attach.cycle (Attach.cycle K)) q) : GeneralB.EndsAt p K q
+structure MWZ.GeneralB.Signal (D : Central.Data) (p : Model) (Z : ℝ → Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralB.Signal.abel : ∀ᶠ (q : ℝ) in pos0,
+      Tendsto (GeneralB.sum D p Z q) pos0 (𝓝 (pos0.limUnder (GeneralB.sum D p Z q)))
+  MWZ.GeneralB.Signal.complex : Tendsto (fun q => pos0.limUnder (GeneralB.sum D p Z q) - GeneralB.envelope D p q) pos0
+      (𝓝 0)
+  MWZ.GeneralB.Signal.finite : Tendsto (fun q => ExchangeSingle.observable D p p.BG Z q - ExchangeSingle.target D p q)
+      pos0 (𝓝 0)
+constructor:
+  MWZ.GeneralB.Signal.mk {D : Central.Data} {p : Model} {Z : ℝ → Mom}
+    (abel : ∀ᶠ (q : ℝ) in pos0, Tendsto (GeneralB.sum D p Z q) pos0 (𝓝 (pos0.limUnder (GeneralB.sum D p Z q))))
+    (complex : Tendsto (fun q => pos0.limUnder (GeneralB.sum D p Z q) - GeneralB.envelope D p q) pos0 (𝓝 0))
+    (finite : Tendsto (fun q => ExchangeSingle.observable D p p.BG Z q - ExchangeSingle.target D p q) pos0 (𝓝 0)) :
+    GeneralB.Signal D p Z
+structure MWZ.GeneralOrder.MovingReference (p : Model) (X : ℝ → Mom) (K : Mom) : Prop
+number of parameters: 3
+fields:
+  MWZ.GeneralOrder.MovingReference.reference : ∀ (n : ℕ), GeneralOrder.observed p K n = Central.orderedPart p K n
+  MWZ.GeneralOrder.MovingReference.released : ∀ᶠ (s : ℝ) in pos0,
+      0 < GeneralOrder.scaleRatio (X s) ∧
+        GeneralOrder.scaleRatio (X s) ≤ 1 ∧
+          ∀ (n : ℕ),
+            InIn.Evaluates (GeneralOrder.observed p (X s) n) (GeneralOrder.evaluated p (X s) n) ∧
+              ∀ (u : Bool),
+                Central.RatioRead p n u (GeneralOrder.scaleRatio (X s))
+                  (Central.regularValue p n u (GeneralOrder.scaleRatio (X s)))
+  MWZ.GeneralOrder.MovingReference.soft : ∀ (n : ℕ),
+      Tendsto (fun s => SK.abel (GeneralOrder.observed p (X s) n)) pos0 (𝓝 (Central.tailValue p K n))
+constructor:
+  MWZ.GeneralOrder.MovingReference.mk {p : Model} {X : ℝ → Mom} {K : Mom}
+    (reference : ∀ (n : ℕ), GeneralOrder.observed p K n = Central.orderedPart p K n)
+    (released :
+      ∀ᶠ (s : ℝ) in pos0,
+        0 < GeneralOrder.scaleRatio (X s) ∧
+          GeneralOrder.scaleRatio (X s) ≤ 1 ∧
+            ∀ (n : ℕ),
+              InIn.Evaluates (GeneralOrder.observed p (X s) n) (GeneralOrder.evaluated p (X s) n) ∧
+                ∀ (u : Bool),
+                  Central.RatioRead p n u (GeneralOrder.scaleRatio (X s))
+                    (Central.regularValue p n u (GeneralOrder.scaleRatio (X s))))
+    (soft :
+      ∀ (n : ℕ), Tendsto (fun s => SK.abel (GeneralOrder.observed p (X s) n)) pos0 (𝓝 (Central.tailValue p K n))) :
+    GeneralOrder.MovingReference p X K
+structure MWZ.General.Protocol.Same (p : Model) (K : Mom) (s : ℝ) : Prop
+number of parameters: 3
+fields:
+  MWZ.General.Protocol.Same.initial : ∀ (w : Cutoffs),
+      General.original w p K 0 = Sample.error p K s 0 0 w + Protocol.two (Protocol.windowed w) p K s + rest w p K
+  MWZ.General.Protocol.Same.applied : ∀ (w : Cutoffs) (e r : ℝ), Protocol.fromTree w p K s e r = adjusted w p K s e r
+  MWZ.General.Protocol.Same.result : ∃ L,
+      (∀ᶠ (e : ℝ) in pos0,
+          (∀ (r : ℝ),
+              0 < r →
+                Tendsto (fun y => Protocol.fromTree (Sector.clip (ExchangeDiff.surface r) y) p K s e r) atBot
+                  (𝓝 (stage p K s e r))) ∧
+            Tendsto (stage p K s e) pos0 (𝓝 (L e))) ∧
+        Tendsto L pos0 (𝓝 (General.read p K s))
+constructor:
+  MWZ.General.Protocol.Same.mk {p : Model} {K : Mom} {s : ℝ}
+    (initial :
+      ∀ (w : Cutoffs),
+        General.original w p K 0 = Sample.error p K s 0 0 w + Protocol.two (Protocol.windowed w) p K s + rest w p K)
+    (applied : ∀ (w : Cutoffs) (e r : ℝ), Protocol.fromTree w p K s e r = adjusted w p K s e r)
+    (result :
+      ∃ L,
+        (∀ᶠ (e : ℝ) in pos0,
+            (∀ (r : ℝ),
+                0 < r →
+                  Tendsto (fun y => Protocol.fromTree (Sector.clip (ExchangeDiff.surface r) y) p K s e r) atBot
+                    (𝓝 (stage p K s e r))) ∧
+              Tendsto (stage p K s e) pos0 (𝓝 (L e))) ∧
+          Tendsto L pos0 (𝓝 (General.read p K s))) :
+    Protocol.Same p K s
+Regression-Fields-Axioms-OK
+Matched 2.8, A.21, B.7, B.11, B.13, B.16 and the full leading expressions in 3.32, 3.46, C.8 including the phase shift. Matched individual factors in 3.17, 3.27, 3.28, 3.42, 3.44, 3.45.
+Matched the finite-parameter signals in A.23–24, B.18–19 and C.6–7.
