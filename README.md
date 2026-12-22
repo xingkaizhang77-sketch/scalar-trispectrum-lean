@@ -16,7 +16,7 @@ The formalization covers the following three configurations at tree level.
 | External single-soft trispectrum | $P=k_{123}/k_4$ | [(B.18)](main.tex#L255-L260)–[(B.19)](main.tex#L262-L272) | [(3.46)](main.tex#L108-L124) |
 | Squeezed bispectrum | $p=k_{12}/k_3$ | [(C.6)](main.tex#L276-L283)–[(C.7)](main.tex#L285-L291) | [(C.8)](main.tex#L293-L304) |
 
-Here $k_i=|\mathbf{k}_i|$, $k_{ij}=k_i+k_j$, $k_{123}=k_1+k_2+k_3$ and $k_s=|\mathbf{k}_1+\mathbf{k}_2|$. Equation numbers refer to the paper.
+Here $`k_i=|\mathbf{k}_i|`$, $`k_{ij}=k_i+k_j`$, $`k_{123}=k_1+k_2+k_3`$ and $`k_s=|\mathbf{k}_1+\mathbf{k}_2|`$. Equation numbers refer to the paper.
 
 ## Structure of the proof
 
@@ -101,4 +101,4 @@ The original Lean code and verification scripts in this repository are licensed 
 
 ### Third-party license
 
-The 25 PhyslibAlpha modules retain their original copyright notices and [Apache 2.0 license](LICENSE-Physlib.txt). Their source is available at the corresponding [Physlib revision](https://github.com/tririver/physlib/tree/11e40bac6b0256d9e72415e5aa101381f258175f).
+The 25 PhyslibAlpha modules retain their original copyright notices and [Apache 2.0 license](third_party/PhyslibAlpha/LICENSE). Their source is available at the corresponding [Physlib revision](https://github.com/tririver/physlib/tree/11e40bac6b0256d9e72415e5aa101381f258175f).
